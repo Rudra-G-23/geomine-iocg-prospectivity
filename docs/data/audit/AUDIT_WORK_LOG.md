@@ -14,3 +14,11 @@ Resource usage: one bounded GIS operation at a time; no full raster stack or dup
 Decision: preserve empty real feature allowlist; use fold-local validation reporting; defer merge until Phase 1A commit and clean primary worktree.
 AI usage: Codex coordinator plus read-only geological, GIS and ML research subagents; local tools and official web sources; elapsed time unknown.
 Handoff: see `AUDIT_HANDOFF.md`; coordinator should reconcile the primary GOAL/WORK_LOG only after merge.
+
+### 2026-12-02 UTC | Independent audit | Correct PDF discovery and integration context
+
+Status: corrected before merge.
+Objective: resolve an incorrect source-availability claim from the first audit entry.
+Observed evidence: original 10-page `GeoMine_Take-Home_Brief.pdf` and 3-page `GeoMine_JD_AI-ML_Engineer.pdf` are under ignored `.venv/problem-statement/`; direct text extraction used the existing temporary `/tmp/geomine-pdf-reader` package path. The brief, pp. 3 and 7, explicitly permits GA input/proxy layers and prohibits GA component/final maps as features or labels. The 2019 paper's statement that deposit points were excluded from map calculations does not override this rule. Phase 1A's `(0,0)` origin and the notebook's `(-2500000,-2500000)` origin define the same 5 km lattice but different ID strings.
+Correction: the preceding entry's claim that the original PDFs were unavailable was false; both were found and read. The scientific audit, feature matrix, handoff and knowledge source were corrected.
+Validation: no production grid module changed; pending merge review should preserve Phase 1A's real ID convention.

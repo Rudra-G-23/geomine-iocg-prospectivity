@@ -11,7 +11,7 @@ The coordinator owns `.agents/context/GOAL.md` and `.agents/context/WORK_LOG.md`
 - The readable focus-area polygon is stepped, area about 445,707 km², and contains 16 provisional records; 28 lie in the raster rectangle and 29 in the brief rectangle. Its modelling semantics remain unverified. Footprint selection should follow scientific scope/coverage, not positive count.
 - The `D3` FileGDB and TIFF grids differ in origin/dimensions. A 32 x 32 same-coordinate sample matched, but global equivalence and export cause are unknown. TIFF NoData and valid zero pixels were observed. Use a common aligned grid and explicit masks.
 - Notebooks 0-3 were re-executed without `--allow-errors` or stored exceptions. Notebook 2 now aligns grid geometry with IDs; notebook 3 now explains a held-out test row and reports fold-local validation. All model results are synthetic.
-- The original assignment/JD PDFs were not accessible in either worktree or the supplied 2019 archive during this audit. Obtain them for direct assessment-requirement verification.
+- The original assignment brief and job description were located under `.venv/problem-statement/` and read directly. Brief pp. 3 and 7 allow input/proxy layers while prohibiting GA component/final maps as model features or labels; preserve that rule even though the 2019 paper says deposit points were excluded from its map calculation.
 
 Append a WORK_LOG entry with the same evidence, commands and caveats. This is a handoff proposal, not authorization to pass the unresolved science gate.
 
@@ -21,7 +21,7 @@ Append a WORK_LOG entry with the same evidence, commands and caveats. This is a 
 |---|---|
 | `docs/data/audit/SCIENTIFIC_AUDIT.md`, `FEATURE_ELIGIBILITY.md`, `SPATIAL_VALIDATION_GUIDE.md` | Review with Phase 1A provenance, grid and test outputs; keep contradictory evidence explicit. |
 | `docs/data/docs/0_KNOWLEDGE_SOURCE.md` | Audit updates historical snapshot wording, datum sensitivity, mask/raster caveats and notebook status. |
-| Four existing notebooks | Teaching-only fixes. Ensure any Phase 1A code adopts the same grid origin and never treats synthetic metrics as real. Update the old pooled-metric summary in `docs/data/docs/3_NEXT_STEP.md` to identify it as a scale-mixing diagnostic during integration. |
+| Four existing notebooks | Teaching-only fixes. Phase 1A uses a `(0,0)` origin while the teaching notebook uses `(-2500000,-2500000)`; these produce identical 5 km boundaries but different ID strings. Use Phase 1A IDs for real joins and never treat synthetic metrics as real. Update the old pooled-metric summary in `docs/data/docs/3_NEXT_STEP.md` to identify it as a scale-mixing diagnostic during integration. |
 | `docs/data/audit/AUDIT_WORK_LOG.md` | Separate audit record; preserve append-only primary log through coordinator reconciliation. |
 
 ## Phase 1B recommendation
