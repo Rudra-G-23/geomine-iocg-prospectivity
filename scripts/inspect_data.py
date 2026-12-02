@@ -90,6 +90,8 @@ def raster_rows(gdb: Path, root: Path, role: str, component: str, leakage: str) 
         crs = (info or {}).get("coordinateSystem", {}).get("wkt", "")
         epsg = "EPSG:4283" if '"EPSG",4283' in crs else "unknown"
         name = dataset.rsplit(":", 1)[-1]
+        code = name.split("_", 1)[0].removeprefix("^").removeprefix("*")
+        component_name = {"S": "source", "D": "energy", "P": "pathway", "T": "deposition"}.get(code[:1], component)
         rows.append({
             "logical_id": f"{gdb.stem}:{name}", "source_path": rel(gdb, root), "identifier": portable_dataset,
             "dataset_type": "raster", "geometry_type": "", "feature_count": "", "field_names": "",
@@ -97,7 +99,7 @@ def raster_rows(gdb: Path, root: Path, role: str, component: str, leakage: str) 
             "dimensions": "x".join(map(str, (info or {}).get("size", []))),
             "resolution": json.dumps((info or {}).get("geoTransform", [])[1:6], separators=(",", ":")),
             "data_type": band.get("type", "unknown"), "units": "undocumented", "nodata": band.get("noDataValue", "unknown"),
-            "role": role, "component": component, "provenance": "VERIFIED_LOCAL; meaning requires criteria-table confirmation",
+            "role": role, "component": component_name, "provenance": "VERIFIED_LOCAL assessment mappable-proxy raster; criteria workbook and DOCX record derivation",
             "eligibility": leakage, "accessible_status": "metadata_read" if info else "metadata_failed",
             "method": "gdalinfo -json; no full raster read", "sample_full": "metadata_only", "error": error or root_error or "",
         })
@@ -122,7 +124,7 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--output", type=Path, default=ROOT / "docs" / "data")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs" / "data" / "archive")
     args = parser.parse_args()
     root, output = args.root.resolve(), args.output.resolve(); output.mkdir(parents=True, exist_ok=True)
     raw = root / "data" / "raw"; extracted = raw / "TISA_IOCG_Prospectivity"
@@ -130,9 +132,10 @@ def main() -> int:
     file_rows = archive_rows(archive, root)
     for path in [labels, criteria, extracted / "Metadata Statement180920.docx"]:
         file_rows.append({"parent_dataset": "local_extra", "path": rel(path, root), "extension": path.suffix.lower(), "role": "supporting_document" if path != labels else "label_workbook", "bytes": path.stat().st_size, "compressed_bytes": ""})
-    layers = raster_rows(extracted / "IOCG_Input_Data.gdb", root, "candidate_proxy", "unknown_pending_criteria", "EXCLUDED_PENDING_PROVENANCE")
+    layers = raster_rows(extracted / "IOCG_Input_Data.gdb", root, "assessment_mappable_proxy", "unknown_pending_criteria", "EXCLUDED_PENDING_PROVENANCE")
     layers += raster_rows(extracted / "IOCG_Prospectivity.gdb", root, "expert_comparison", "GA_assessment", "COMPARISON_ONLY")
-    layers.append({"logical_id":"IOCG_Prospectivity:TISA_Investigation_Area", "source_path":rel(extracted / "IOCG_Prospectivity.gdb",root), "identifier":"TISA_Investigation_Area", "dataset_type":"vector", "geometry_type":"unknown", "feature_count":"unknown", "field_names":"unknown", "crs":"unknown", "extent":"unknown", "dimensions":"", "resolution":"", "data_type":"", "units":"undocumented", "nodata":"", "role":"metadata_or_mask", "component":"unknown", "provenance":"VERIFIED_LOCAL driver warning", "eligibility":"EXCLUDED_PENDING_READ", "accessible_status":"unreadable_with_OpenFileGDB", "method":"ogrinfo and gdal vector info", "sample_full":"none", "error":"CDF file unhandled by OpenFileGDB; FileGDB driver required"})
+    mask = extracted / "IOCG_Prospectivity" / "TISA_Investigation_Area" / "TISA_Investigation_Area.shp"
+    layers.append({"logical_id":"IOCG_Prospectivity:TISA_Investigation_Area", "source_path":rel(mask,root), "identifier":"TISA_Investigation_Area", "dataset_type":"vector", "geometry_type":"Polygon", "feature_count":"1", "field_names":"OBJECTID,Descriptio,Label,SHAPE_Leng,SHAPE_Le_1,SHAPE_Ar_1,Shape_Le_2,Shape_Area", "crs":"EPSG:4283", "extent":"[133.5,-21.0,141.0,-15.0]", "dimensions":"", "resolution":"", "data_type":"", "units":"degrees (native CRS)", "nodata":"", "role":"study_footprint_mask", "component":"unknown", "provenance":"VERIFIED_LOCAL extracted Shapefile counterpart; FileGDB copy remains CDF-unreadable", "eligibility":"PERMITTED_MASK_PENDING_SEMANTIC_CONFIRMATION", "accessible_status":"readable_shapefile", "method":"pyogrio.read_info; no geometry mutation", "sample_full":"1 feature", "error":"OpenFileGDB CDF copy is unreadable in this environment"})
     fields: list[dict] = []
     workbook_summary = []
     for workbook, purpose in [(labels, "labels"), (criteria, "criteria")]:

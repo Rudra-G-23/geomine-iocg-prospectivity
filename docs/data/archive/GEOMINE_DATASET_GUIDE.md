@@ -17,6 +17,7 @@ Six required components (brief pp. 4–6): (A) reproducible feature/label pipeli
 | Appendix C | GA deposit classification | Companion documentation | Validate classification and any broader IOCG inclusion criteria | Not inspected; obtain from GA compilation catalogue |
 | IOCG assessment criteria table | GA main dataset documentation | Metadata/criteria documentation | Understand layer definitions, preprocessing and scientific weighting | Existence confirmed from catalogue; contents not inspected |
 
+### Dataset Download link  
 Download main: https://d28rz98at9flks.cloudfront.net/130587/130587_00_1.zip
 
 Download labels: https://d28rz98at9flks.cloudfront.net/149917/149917_01_1.xlsx

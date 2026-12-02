@@ -1,25 +1,25 @@
 # GeoMine Phase 0 handoff and Phase 1 proposal
 
-Status: Phase 0 discovery and education is complete as far as local evidence permits. This is an approval-gated plan, not authorisation to begin production development.
+Status: Phase 0.5 data access resolution and practical learning is complete as far as local evidence permits. This is an approval-gated plan, not authorisation to begin production development.
 
 ## 1. Executive summary
 
 The supplied sources are locally present and structurally usable, but not yet eligible for a prospectivity model. `data/raw/zip/130587_00_1.zip` is 102,321,657 bytes with 1,008 members and 5,293,311,299 uncompressed member bytes. Its extracted directory is 4.8 GB. It contains two File Geodatabases, a criteria workbook and a metadata DOCX. `data/raw/149917_01_1.xlsx` is 1,052,874 bytes.
 
-GDAL 3.12.2 reads metadata for 32 `IOCG_Input_Data.gdb` rasters and 10 `IOCG_Prospectivity.gdb` GA assessment rasters. The input rasters are Int32, 10,464 by 9,006 pixels, EPSG:4283, with an approximately 0.000833333 degree grid and rectangular extent 132.79468 to 141.51468 E and -21.69049 to -14.18549 N. The local criteria workbook maps `S`, `D`, `P`, and `T` to source, energy, pathway, and deposition. It does not by itself establish that the pre-normalised assessment rasters are permissible non-leaking inputs. The feature allowlist is therefore empty.
+GDAL 3.12.2 reads metadata for 32 `IOCG_Input_Data.gdb` rasters and 10 `IOCG_Prospectivity.gdb` GA assessment rasters. An absolute resolved FileGDB subdataset URI and bounded `gdal_translate -srcwin` read successfully returned real `D3_norm_int` pixels, 516 through 658, without reading a stack. The input rasters are Int32, 10,464 by 9,006 pixels, EPSG:4283, with an approximately 0.000833333 degree grid and rectangular extent 132.79468 to 141.51468 E and -21.69049 to -14.18549 N. Rasterio 1.5.2 cannot directly open that FileGDB because its driver registry lacks OpenFileGDB, but it can read a bounded GDAL-produced temporary TIFF and supplied TIFF counterparts. The criteria workbook and local metadata statement identify the inputs as assessment mappable proxies with documented buffers/cut-offs. Normalisation alone does not prove leakage, but label independence has not been demonstrated. The feature allowlist is therefore empty.
 
-The separate GA outputs, including `IOCG_Final` and GA component maps, are comparison-only. The `TISA_Investigation_Area` vector cannot be read by the local OpenFileGDB driver because of its CDF encoding, so the valid footprint remains unknown. The workbook datum is also unverified. These facts block valid point-to-grid snapping and mask filtering.
+The separate GA outputs, including `IOCG_Final` and GA component maps, are comparison-only. The FileGDB `TISA_Investigation_Area` copy is CDF-unreadable, but its supplied Shapefile counterpart is readable: one EPSG:4283 polygon, 133.5..141 E and -21..-15 N, labelled `Minerals FutureX focus area`. It is a candidate mask, not yet an approved modelling-mask rule. The workbook datum is also unverified. These facts block valid real point-to-grid snapping and mask filtering.
 
 The workbook does support a reproducible provisional label funnel: 1,094 named records, 1,069 numeric-coordinate records, 178 within the brief rectangle, and 29 exact `Iron oxide copper-gold` group records, split into 19 Tennant Creek-type and 10 Ernest Henry-type records. These are records, not positive cells.
 
 Start with these artifacts:
 
-- [Data dictionary](1_DATA_DICTONARY.md), [introduction](2_DATA_INTRO.md), and the machine-readable inventories in this directory.
-- [Inspection script](../../scripts/inspect_data.py), which re-runs metadata collection without copying rasters.
-- [Sample manifest](../../data/samples/phase0_sample_manifest.json), which intentionally records `BLOCKED_PHASE_0` rather than a fake feature table.
-- [Notebooks](../../notebooks/0_basic.ipynb) through [model mechanics](../../notebooks/3_mineral_prospectivity_model.ipynb). All ran cleanly, but notebook 3 is synthetic, non-metric teaching code only.
+- [Data dictionary](1_DATA_DICTONARY.md), [introduction](2_DATA_INTRO.md), and the machine-readable [inventory](../archive/inventory.json).
+- [Inspection script](../../../scripts/inspect_data.py), which re-runs metadata collection without copying rasters.
+- [Sample manifest](../../../data/samples/phase0_sample_manifest.json), which records `REAL_DATA_BLOCKED_SYNTHETIC_TEACHING_READY` and distinguishes the real-data gate from the synthetic teaching table.
+- [Notebooks](../../../notebooks/0_basic.ipynb) through [model mechanics](../../../notebooks/3_mineral_prospectivity_model.ipynb). All ran cleanly without `--allow-errors`. They contain real bounded raster access and projected-mask demonstrations. Notebook 3's geometric-mean baseline, logistic model, 50 km GroupKFold, AUC, capture, success curve and logit explanation use synthetic data only.
 
-Local resource observations: 7.0 GiB available RAM at preflight, 713 GB free disk, 6 CPUs, 4.8 GB extracted raw data, and approximately 27 seconds to execute the four bounded notebooks. The full feature-pipeline budget is unknown until the mask and approved features are established. No model metrics, targets, or scores exist.
+Local resource observations: 7.0 GiB available RAM at preflight, 713 GB free disk, 6 CPUs, 4.8 GB extracted raw data, and a subsequent clean four-notebook run within the bounded teaching workload. The full feature-pipeline budget is unknown until the mask and approved features are established. No real model metrics, targets, or scores exist. The synthetic teaching output is pooled out-of-fold AUC 0.801 and capture at 5/10/20% of 0.25/0.25/0.25, not a GA validation result.
 
 ## 2. Current repository audit
 
@@ -67,7 +67,7 @@ Initial resource guardrails: process one raster/window at a time, use 512 to 2,0
 
 | Stage | MUST task and output | Acceptance test | Estimate and risks | Fallback |
 | --- | --- | --- | --- | --- |
-| 1. Evidence gate | Read the local metadata DOCX and GA Appendix C/report; establish workbook datum, classification rule, licence, and whether each input raster is an independent raw proxy or a label-informed GA assessment derivative. Obtain a reader for `TISA_Investigation_Area` or a documented authoritative footprint. Write an allowlist decision record. | Every feature has source, units, component, raw-versus-derived status, NoData semantics, and explicit eligibility. Datum and mask have direct evidence. | 2-4 h. Main risk is an unavailable CDF-capable reader or inconclusive provenance. | Keep the allowlist empty and ask the owner/GA for the source/mask rather than infer from names or `Blank_raster`. |
+| 1. Evidence gate | Establish workbook datum and authorised class expansion; decide whether the readable `TISA_Investigation_Area.shp` focus polygon is the modelling mask; decide whether each assessment-derived proxy is label-independent enough to allow. Write an allowlist decision record. | Every feature has source, units, component, raw-versus-derived status, NoData semantics, and explicit eligibility. Datum and mask have direct evidence. | 2-4 h. Main risk is inconclusive provenance or no explicit mask decision. | Keep the allowlist empty and ask the owner/GA rather than infer from names or `Blank_raster`. |
 | 2. Labels and grid | Implement tested EPSG:3577 grid, projection, mask intersection, point snap, and `cell_id`. Generate a label-filter report. | Counts progress named -> numeric -> study bounds -> verified IOCG -> valid mask -> unique cells; no coordinate imputation; all IDs unique and positive cells are deduplicated. | 2-3 h. Risk: too few valid positives or datum ambiguity. | Retain the provisional counts and block modelling. |
 | 3. Features | Implement a one-command bounded feature build for only allowlisted layers. Use appropriate continuous/categorical resampling and fault distances, never deposit distances. Emit coverage flags and a Parquet manifest. | CRS, grid alignment, finite values, units, NoData, coverage, and no duplicate cell IDs verified; a fixture tests one feature per component. | 4-6 h. Risk: raster CDF access, NoData, memory. | Limit to a documented representative region while preserving the full-region contract. |
 | 4. Baseline and ML | Build a four-component 0-1 baseline and a regularised PU-aware logistic model only when every component has a real approved proxy. | Baseline decomposition is mathematically exact; no GA output/deposit-derived predictor; imputation/scaling fit in training folds only. | 3-4 h. Risk: incomplete components or sparse positives. | Demonstrate mechanics separately and label the full baseline blocked. |
@@ -79,7 +79,7 @@ MUST gates before any headline result: non-empty approved feature allowlist, ver
 
 ## 5. Owner decisions and learning checklist
 
-Decide whether to approve Stage 1 evidence resolution. The recommended next action is: review `1_DATA_DICTONARY.md`, then approve a targeted provenance and CDF/mask-resolution investigation. Do not commence Phase 1 implementation until this approval.
+Decide whether to approve Phase 1 evidence resolution. The recommended next action is: review `1_DATA_DICTONARY.md`, then approve a targeted provenance, datum and mask-semantics investigation. Do not commence Phase 1 implementation until this approval.
 
 Before approval, review: EPSG:4283 versus EPSG:3577, affine raster transforms and NoData, positive-unlabelled labels, spatial block validation, equal-area capture, and the distinction between GA comparison maps and independent proxy evidence.
 
@@ -87,7 +87,7 @@ Open questions for the owner or GA:
 
 1. Which document establishes the Appendix A coordinate datum and the permitted IOCG class expansion?
 2. Are the named `_norm_int` criterion rasters independent input evidence or already expert-assessment transformations that may encode label knowledge?
-3. What authoritative polygon or mask should define the analysis footprint when the local CDF layer cannot be read?
-4. Which small CDF-capable, project-local reader is acceptable if the existing OpenFileGDB driver remains insufficient?
+3. Does the readable `TISA_Investigation_Area.shp` polygon labelled `Minerals FutureX focus area` define the required modelling footprint?
+4. Which source-level provenance establishes that each assessment mappable proxy can be used independently of historical deposit knowledge?
 
 No Phase 1 pipeline, API, UI, LLM integration, deployment, model, score, target, or headline metric has been built in this phase.

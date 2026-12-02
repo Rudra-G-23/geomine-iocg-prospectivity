@@ -1,8 +1,11 @@
 # Data
-data/*
+data/raw/*
+*.pdf
+
 !data/samples/
 !data/samples/phase0_sample_manifest.json
-*.pdf
+!data/samples/synthetic_spatial_ml.parquet
+!data/raw/README.md
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

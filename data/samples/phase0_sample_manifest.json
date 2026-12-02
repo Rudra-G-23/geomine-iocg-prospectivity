@@ -1,11 +1,11 @@
 {
-  "status": "BLOCKED_PHASE_0",
-  "table_path": null,
+  "status": "REAL_DATA_BLOCKED_SYNTHETIC_TEACHING_READY",
+  "real_table_path": null,
+  "synthetic_teaching_table": "data/samples/synthetic_spatial_ml.parquet",
   "reason": [
-    "No input proxy has verified scientific provenance/eligibility.",
-    "Workbook coordinate datum is unverified.",
-    "Valid analysis footprint/mask is unverified.",
-    "IOCG records have not been snapped/deduplicated to 5 km cells."
+    "Real raster values are now accessible through bounded GDAL extraction, but final feature eligibility is owned by the provenance review.",
+    "The Shapefile candidate investigation-area mask is readable, but its modelling semantics and the workbook coordinate datum remain unresolved.",
+    "Real IOCG records have not been snapped and deduplicated into valid 5 km cells."
   ],
   "grid_contract": {
     "crs": "EPSG:3577",
@@ -16,7 +16,7 @@
     ],
     "id_format": "epsg3577_{column:05d}_{row:05d}"
   },
-  "label_source": "data/raw/149917_01_1.xlsx::Australia",
+  "real_label_source": "data/raw/149917_01_1.xlsx::Australia",
   "verified_record_filters": {
     "named_deposits": 1094,
     "numeric_coordinates": 1069,
@@ -24,14 +24,11 @@
     "exact_iocg_group_records": 29
   },
   "feature_allowlist": [],
-  "excluded_pending_provenance": [
-    "IOCG_Input_Data.gdb raster codes including D3_norm_int"
-  ],
   "comparison_only": [
-    "IOCG_Prospectivity.gdb GA component/final potential rasters"
+    "IOCG_Prospectivity GA component/final potential rasters"
   ],
   "not_model_features": [
     "deposit name, type, age, tonnage, coordinates, deposit distance"
   ],
-  "created_by": "notebooks/2_spatial_grid_and_feature_engineering.ipynb"
+  "synthetic_disclosure": "All geometry, proxy values and labels in synthetic_spatial_ml.parquet are generated for teaching; they are not GA evidence or a prospectivity result."
 }
