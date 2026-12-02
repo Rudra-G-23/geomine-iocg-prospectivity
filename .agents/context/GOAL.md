@@ -46,18 +46,18 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 
 ## Living state (coordinator may update from verified evidence)
 
-- Phase: 0 / not started
-- Last verified run: none
-- Raw files / paths: unknown until local discovery
-- Local environment and versions: unknown
-- Inventory: not started
-- Label count / footprint / grid: preliminary only (above); final unknown
-- Feature allowlist / exclusions: not established
-- Resource usage / runtime: unmeasured
-- Notebook status: not started
-- Decisions: start with 5 km exploratory grid; Polars-first; two specialized roles plus coordinator; no production implementation yet
-- Risks: FileGDB raster driver support, 8 GB memory, sparse positives, uncertain proxy provenance, missing-data bias, CRS correctness
-- Blockers / open questions: verify actual archive, available GDAL driver, Appendix C, mask and layer inventory; determine defensible four-component proxies
-- Next checkpoint: owner reviews Phase 0 findings and selects Phase 1 scope
+- Phase: 0 / discovery and education complete within verified local evidence (2026-12-02)
+- Last verified run: `python scripts/inspect_data.py` smoke test and four clean-kernel notebooks on 2026-12-02; see `docs/data/` and `notebooks/`
+- Raw files / paths: ZIP `data/raw/zip/130587_00_1.zip`; extracted `data/raw/TISA_IOCG_Prospectivity/`; labels `data/raw/149917_01_1.xlsx`
+- Local environment and versions: GDAL CLI 3.12.2; Python 3.13 project environment with Polars 2.2.0, Rasterio 1.5.2/GDAL 3.12.2, Pyogrio 0.13.0, GeoPandas 1.2.0, PyProj 3.8.0, notebook execution tools
+- Inventory: VERIFIED_LOCAL inventory has 1,008 archive/support members, 32 input rasters, 10 GA comparison rasters and one blocked vector; see `docs/data/inventory.json`
+- Label count / footprint / grid: VERIFIED_LOCAL provisional records 1,094 named -> 1,069 numeric -> 178 brief-bounds -> 29 exact IOCG group (19 Tennant Creek-type, 10 Ernest Henry-type). Datum, valid mask and deduplicated 5 km cells are blocked.
+- Feature allowlist / exclusions: allowlist empty. S/D/P/T code families map locally to source/energy/pathway/deposition, but assessment-derived normalised rasters remain excluded pending provenance/leakage review. GA outputs comparison-only; deposit attributes/locations are label-only.
+- Resource usage / runtime: extracted raw directory 4.8 GB, 713 GB free disk and 7.0 GiB available RAM at preflight; four bounded notebooks executed in about 27 seconds. Full ETL runtime and peak memory are unknown.
+- Notebook status: `0_basic`, `1_geospatial_data_exploration`, `2_spatial_grid_and_feature_engineering`, and `3_mineral_prospectivity_model` ran with zero output errors. They use real bounded orientation data and explicit blocks; no valid feature table, model metrics or score exists.
+- Decisions: start with a 5 km EPSG:3577 exploratory grid after approval; Polars-first; two specialised roles plus coordinator used; project-local Phase 0 dependencies pinned; no production implementation.
+- Risks: CDF vector/mask access, workbook datum, Appendix C classification, proxy provenance/leakage, sparse positives, missing-data bias, CRS correctness, and 8 GB resource budget.
+- Blockers / open questions: resolve a trustworthy study mask and label datum; read local DOCX/Appendix C and establish whether normalised rasters are eligible independent evidence; obtain a CDF-capable reader if necessary.
+- Next checkpoint: owner reviews `docs/data/3_NEXT_STEP.md` and explicitly approves or declines the Stage 1 evidence-resolution scope.
 
 When editing this section: include date, evidence paths, concise change and status (verified/inferred/blocked). Append the corresponding work-log entry. Do not change the stable objective or scientific rules to fit observed results.

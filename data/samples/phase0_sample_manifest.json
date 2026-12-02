@@ -1,0 +1,37 @@
+{
+  "status": "BLOCKED_PHASE_0",
+  "table_path": null,
+  "reason": [
+    "No input proxy has verified scientific provenance/eligibility.",
+    "Workbook coordinate datum is unverified.",
+    "Valid analysis footprint/mask is unverified.",
+    "IOCG records have not been snapped/deduplicated to 5 km cells."
+  ],
+  "grid_contract": {
+    "crs": "EPSG:3577",
+    "cell_size_m": 5000,
+    "origin_m": [
+      -2500000,
+      -2500000
+    ],
+    "id_format": "epsg3577_{column:05d}_{row:05d}"
+  },
+  "label_source": "data/raw/149917_01_1.xlsx::Australia",
+  "verified_record_filters": {
+    "named_deposits": 1094,
+    "numeric_coordinates": 1069,
+    "brief_bbox_records": 178,
+    "exact_iocg_group_records": 29
+  },
+  "feature_allowlist": [],
+  "excluded_pending_provenance": [
+    "IOCG_Input_Data.gdb raster codes including D3_norm_int"
+  ],
+  "comparison_only": [
+    "IOCG_Prospectivity.gdb GA component/final potential rasters"
+  ],
+  "not_model_features": [
+    "deposit name, type, age, tonnage, coordinates, deposit distance"
+  ],
+  "created_by": "notebooks/2_spatial_grid_and_feature_engineering.ipynb"
+}

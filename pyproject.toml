@@ -7,7 +7,20 @@ authors = [
     { name = "Rudra Prasad Bhuyan", email = "rudraprasadbhuyan999@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "geopandas>=1.1.0",
+    "ipykernel>=6.29.0",
+    "matplotlib>=3.9.0",
+    "nbclient>=0.10.0",
+    "nbformat>=5.10.0",
+    "openpyxl>=3.1.0",
+    "polars>=1.0.0",
+    "pyarrow>=17.0.0",
+    "pyogrio>=0.10.0",
+    "pyproj>=3.7.0",
+    "rasterio>=1.4.0",
+    "scikit-learn>=1.5.0",
+]
 
 [project.scripts]
 geomine-iocg-prospectivity = "geomine_iocg_prospectivity:main"

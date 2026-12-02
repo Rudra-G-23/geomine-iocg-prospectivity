@@ -1,5 +1,7 @@
 # Data
 data/*
+!data/samples/
+!data/samples/phase0_sample_manifest.json
 *.pdf
 
 # Byte-compiled / optimized / DLL files
