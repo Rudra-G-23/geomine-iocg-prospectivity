@@ -7,6 +7,12 @@ data/raw/*
 !data/samples/synthetic_spatial_ml.parquet
 !data/raw/README.md
 
+# Rebuilt local Phase 1A data and private deposit audit
+data/processed/*
+!data/processed/phase1a_manifest.json
+!data/processed/phase1a_schema.json
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -219,9 +225,6 @@ tempCodeRunnerFile.py
 
 # Ruff stuff:
 .ruff_cache/
-
-# Rebuilt local Phase 1A data and private deposit audit
-data/processed/
 
 # PyPI configuration file
 .pypirc
