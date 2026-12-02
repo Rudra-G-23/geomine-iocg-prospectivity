@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import time
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from shapely import contains_xy
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/TISA_IOCG_Prospectivity"
-FEATURES = ROOT / "docs/data/imgs/phase1a/phase1a_feature_allowlist.json"
+FEATURES = ROOT / "docs/phases/p1/others/phase1a_feature_allowlist.json"
 BRIEF_BOUNDS = (130.25, -22.55, 142.12, -13.11)
 GRID_CRS = "EPSG:3577"
 DATUMS = {"GDA94": "EPSG:4283", "GDA2020": "EPSG:7844", "WGS84": "EPSG:4326"}
@@ -40,7 +41,7 @@ def load_features() -> list[dict]:
     features = json.loads(FEATURES.read_text())["features"]
     for feature in features:
         name = feature["source_layer"]
-        if feature["eligibility"] != "PROVISIONAL_INPUT" or not name.endswith("_norm_int"):
+        if feature["eligibility"] != "PROVISIONAL_INPUT" or not re.fullmatch(r"(?:S[1-6][ab]?|D[1-3][a-d]?|P[1-4][ab]?|T[1-3](?:a|b[1-4]|c[1-4])?)_norm_int", name):
             raise ValueError(f"Ineligible feature: {name}")
         if feature["component"] not in "SDPT" or any(x in name.lower() for x in ("final", "iocg_c", "deposit")):
             raise ValueError(f"Prohibited feature: {name}")
@@ -58,7 +59,7 @@ def make_grid(polygon, resolution: int) -> tuple[pl.DataFrame, rasterio.Affine, 
     cc, rr = np.meshgrid(cols, rows)
     xx = (cc.ravel() + 0.5) * resolution
     yy = (rr.ravel() + 0.5) * resolution
-    # The focus polygon is axis-aligned; centroid inclusion makes edge-cell
+    # Centroid inclusion makes edge-cell
     # membership independent of raster NoData and deposit locations.
     inside = contains_xy(polygon, xx, yy)
     cc, rr, xx, yy = cc.ravel()[inside], rr.ravel()[inside], xx[inside], yy[inside]
@@ -145,6 +146,16 @@ def build(resolution: int, datum: str, output: Path) -> dict:
         raise ValueError("Duplicate grid cells")
     if table["known_iocg"].sum() != counts["unique_positive_cells"]:
         raise ValueError("Positive labels do not match grid")
+    comparison = table.select("cell_id")
+    comparison_sources = {}
+    for path in sorted((RAW / "IOCG_Prospectivity").glob("IOCG_Final*.tif")):
+        name = "expert_" + path.stem.lower()
+        comparison = comparison.join(extract_feature(path, transform, shape, table, name), on="cell_id", validate="1:1")
+        comparison_sources[name] = {"source": str(path.relative_to(ROOT)), "role": "comparison_only", "aggregation": "mean", "training_allowed": False}
+    if not comparison_sources:
+        raise ValueError("No GA final comparison maps found")
+    comparison.write_parquet(output / "phase1a_expert_comparison.parquet")
+    (output / "phase1a_expert_schema.json").write_text(json.dumps(comparison_sources, indent=2) + "\n")
     table.write_parquet(output / "phase1a_cells.parquet")
     audit.write_parquet(output / "phase1a_deposit_audit.parquet")
     schema = {"cell_id": {"type": "string", "units": None, "role": "identifier"},

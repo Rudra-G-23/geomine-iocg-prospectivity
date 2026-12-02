@@ -23,11 +23,15 @@
     "pathway_p3": 17830,
     "trap_t1b1": 17830
   },
-  "elapsed_seconds": 15.01,
+  "elapsed_seconds": 31.79,
   "files_bytes": {
     "phase1a_manifest.json": 797,
+    "phase1a_footprint_audit.parquet": 14675,
+    "phase1a_spatial_verification.json": 5589,
     "phase1a_cells.parquet": 318057,
+    "phase1a_expert_schema.json": 1069,
     "phase1a_schema.json": 5854,
-    "phase1a_deposit_audit.parquet": 5145
+    "phase1a_deposit_audit.parquet": 5145,
+    "phase1a_expert_comparison.parquet": 172196
   }
 }

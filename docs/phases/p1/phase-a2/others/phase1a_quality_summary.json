@@ -1,0 +1,110 @@
+{
+  "rows": 17830,
+  "columns": 22,
+  "features": [
+    "source_s6",
+    "driver_d3",
+    "pathway_p3",
+    "trap_t1b1"
+  ],
+  "positive_cells": 14,
+  "unlabelled_cells": 17816,
+  "blocks": 207,
+  "positive_blocks": [
+    {
+      "spatial_block_id": "r-42_c3",
+      "cells": 90,
+      "positives": 1
+    },
+    {
+      "spatial_block_id": "r-42_c4",
+      "cells": 100,
+      "positives": 4
+    },
+    {
+      "spatial_block_id": "r-43_c3",
+      "cells": 90,
+      "positives": 1
+    },
+    {
+      "spatial_block_id": "r-43_c4",
+      "cells": 100,
+      "positives": 8
+    }
+  ],
+  "positive_cells_with_any_zero": 14,
+  "example_rows": [
+    {
+      "cell_id": "r-456_c151",
+      "grid_row": -456,
+      "grid_col": 151,
+      "x_m": 757500.0,
+      "y_m": -2277500.0,
+      "longitude": 139.33746200862586,
+      "latitude": -21.002815301675405,
+      "spatial_block_id": "r-46_c15",
+      "source_s6": 666.0,
+      "coverage_source_s6": true,
+      "missing_source_s6": false,
+      "driver_d3": 388.0,
+      "coverage_driver_d3": true,
+      "missing_driver_d3": false,
+      "pathway_p3": 446.0,
+      "coverage_pathway_p3": true,
+      "missing_pathway_p3": false,
+      "trap_t1b1": 0.0,
+      "coverage_trap_t1b1": true,
+      "missing_trap_t1b1": false,
+      "known_iocg": false,
+      "label_status": "unlabelled"
+    },
+    {
+      "cell_id": "r-456_c152",
+      "grid_row": -456,
+      "grid_col": 152,
+      "x_m": 762500.0,
+      "y_m": -2277500.0,
+      "longitude": 139.38578661236178,
+      "latitude": -21.00023135667459,
+      "spatial_block_id": "r-46_c15",
+      "source_s6": 486.14849853515625,
+      "coverage_source_s6": true,
+      "missing_source_s6": false,
+      "driver_d3": 388.0,
+      "coverage_driver_d3": true,
+      "missing_driver_d3": false,
+      "pathway_p3": 446.0,
+      "coverage_pathway_p3": true,
+      "missing_pathway_p3": false,
+      "trap_t1b1": 0.0,
+      "coverage_trap_t1b1": true,
+      "missing_trap_t1b1": false,
+      "known_iocg": false,
+      "label_status": "unlabelled"
+    },
+    {
+      "cell_id": "r-456_c153",
+      "grid_row": -456,
+      "grid_col": 153,
+      "x_m": 767500.0,
+      "y_m": -2277500.0,
+      "longitude": 139.4341091003324,
+      "latitude": -20.997630456154866,
+      "spatial_block_id": "r-46_c15",
+      "source_s6": 333.0,
+      "coverage_source_s6": true,
+      "missing_source_s6": false,
+      "driver_d3": 388.0,
+      "coverage_driver_d3": true,
+      "missing_driver_d3": false,
+      "pathway_p3": 446.0,
+      "coverage_pathway_p3": true,
+      "missing_pathway_p3": false,
+      "trap_t1b1": 0.0,
+      "coverage_trap_t1b1": true,
+      "missing_trap_t1b1": false,
+      "known_iocg": false,
+      "label_status": "unlabelled"
+    }
+  ]
+}

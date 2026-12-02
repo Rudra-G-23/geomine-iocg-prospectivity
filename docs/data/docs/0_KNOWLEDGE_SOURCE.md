@@ -1155,3 +1155,7 @@ You do **not** need to upload the 5 GB data. This guide covers the actual known 
 The actual 5 GB dataset remains local. Keep the source data unchanged. The knowledge document can live at `docs/data/docs/KNOWLEDGE_SOURCE.md` (proposed path) in your repository; update verified facts as the real implementation advances. Do not use this document's teaching numbers as model evidence.
 
 **Attribution required by the assignment:** Contains data from Geoscience Australia, licensed under CC BY 4.0.
+
+## Phase 1A verification update (2026-12-02)
+
+See [final verification](../../phases/p1/docs/PHASE1A_FINAL_REPORT.md). A polygon is not its bounding rectangle: all ten Ernest Henry candidates have input coverage but fall outside the stepped supplied boundary. Valid zero is not NoData and is not proof that a mineral-system ingredient is absent. Multiplying incomplete proxies creates a zero veto. Four adjacent positive blocks do not provide four independent regions. Stored fine pixels do not establish effective source resolution. D2b is minor mafic rocks / 10 km; D2c is abundant mafic rocks / 30 km, corrected against the original workbook. Expert final maps are stored separately and excluded from training.

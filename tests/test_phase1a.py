@@ -4,6 +4,7 @@ import json
 import math
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import geopandas as gpd
@@ -82,6 +83,25 @@ class GridTests(unittest.TestCase):
             self.assertEqual(table.filter(pl.col("coverage_" + name) == pl.col("missing_" + name)).height, 0)
         for row in table.select("x_m", "y_m", "grid_row", "grid_col").iter_rows(named=True):
             self.assertEqual(p.grid_index(row["x_m"], row["y_m"], 5000), (row["grid_row"], row["grid_col"]))
+
+    def test_expert_baseline_isolation(self):
+        output = p.ROOT / "data/processed"
+        comparison = pl.read_parquet(output / "phase1a_expert_comparison.parquet")
+        cells = pl.read_parquet(output / "phase1a_cells.parquet")
+        self.assertEqual(comparison["cell_id"].to_list(), cells["cell_id"].to_list())
+        self.assertEqual(set(comparison.columns) & set(cells.columns), {"cell_id"})
+        schema = json.loads((output / "phase1a_expert_schema.json").read_text())
+        self.assertEqual(len(schema), 5)
+        self.assertTrue(all(not value["training_allowed"] for value in schema.values()))
+
+    def test_component_map_cannot_masquerade_as_input(self):
+        features = p.load_features()
+        features[0]["source_layer"] = "IOCG_C_S_norm_int"
+        with tempfile.TemporaryDirectory() as temp:
+            config = Path(temp) / "features.json"
+            config.write_text(json.dumps({"features": features}))
+            with patch.object(p, "FEATURES", config), self.assertRaises(ValueError):
+                p.load_features()
 
     def test_local_label_deduplication(self):
         mask = p.RAW / "IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp"

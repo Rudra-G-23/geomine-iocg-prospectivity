@@ -46,6 +46,8 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 
 ## Living state (coordinator may update from verified evidence)
 
+- 2026-12-02 final verification: NOT READY for Phase 1B. See `docs/phases/p1/docs/PHASE1A_FINAL_REPORT.md`. Reference table unchanged (17,830 cells, four provisional features, 14 positives); five expert maps now isolated in comparison Parquet. Nine tests pass; build 33.76 s / 887,640 KiB peak RSS. All ten Ernest Henry records have valid input pixels but are excluded by the stepped polygon. Criterion review: 29 unresolved, two excluded; no approved training features. Four adjacent positive blocks contain 1/4/1/8 positives. Fractional coverage and all-candidate grid statistics remain unfinished. This entry supersedes older path/status references below.
+
 - Phase: 1A / provisional real-data table built on 2026-12-02; Phase 1B model training remains approval-gated
 - Last verified run: `python scripts/inspect_data.py` regenerated the 43-row inventory; Phase 1A built a provisional real table; on 2026-12-02 the integrated repository passed seven Phase 1A unit tests and re-executed all four teaching notebooks without `--allow-errors` or stored exceptions. See the latest WORK_LOG entry.
 - Raw files / paths: ZIP `data/raw/zip/130587_00_1.zip`; extracted `data/raw/TISA_IOCG_Prospectivity/`; labels `data/raw/149917_01_1.xlsx`

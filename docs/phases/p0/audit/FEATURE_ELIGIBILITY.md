@@ -21,8 +21,8 @@ Key: `CANDIDATE` means a geological proxy with documented meaning but not yet cl
 | `D1b_norm_int` | energy | High-temperature I/A felsics; same lineage | Zircon temperature threshold 850 °C, 30 km buffer; unitless score | CANDIDATE; buffer/weight subjectively chosen |
 | `D1c_norm_int` | energy | Other I-type felsics; same lineage | 10 km buffer; unitless score | CANDIDATE; source classification to check |
 | `D2a_norm_int` | energy | Abundant mafic igneous rocks; Solid Geology/ASUD | 10 km buffer; unitless score | CANDIDATE; abundance and coverage to check |
-| `D2b_norm_int` | energy | Abundant mafic igneous rocks; same lineage | 30 km buffer; unitless score | CANDIDATE; subjective buffer to check |
-| `D2c_norm_int` | energy | Minor mafic igneous rocks; same lineage | 10 km buffer; unitless score | CANDIDATE; abundance and coverage to check |
+| `D2b_norm_int` | energy | Minor mafic igneous rocks; same lineage | 10 km buffer; unitless score | CANDIDATE; subjective buffer to check |
+| `D2c_norm_int` | energy | Abundant mafic igneous rocks; same lineage | 30 km buffer; unitless score | CANDIDATE; abundance and coverage to check |
 | `D2d_norm_int` | energy | Minor mafic igneous rocks; same lineage | 30 km buffer; unitless score | CANDIDATE; subjective buffer to check |
 | `D3_norm_int` | energy | Fast lower-crust velocity; AusREM seismic tomography | Source Vp >7.1 km/s above Moho; unitless score | CANDIDATE; broad geophysical resolution to check |
 | `P1_norm_int` | pathway | Faults; Solid Geology | 2.5 km buffer; unitless score | CANDIDATE; mapped fault coverage and uncertainty to check |
