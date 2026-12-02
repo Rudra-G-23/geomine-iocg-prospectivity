@@ -1,0 +1,187 @@
+"""Build a coverage-aware, 5 km IOCG evidence table from the supplied GA data."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import time
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import polars as pl
+import rasterio
+from pyproj import Transformer
+from rasterio.enums import Resampling
+from rasterio.transform import from_origin
+from rasterio.vrt import WarpedVRT
+from shapely import contains_xy
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data/raw/TISA_IOCG_Prospectivity"
+FEATURES = ROOT / "docs/data/imgs/phase1a/phase1a_feature_allowlist.json"
+BRIEF_BOUNDS = (130.25, -22.55, 142.12, -13.11)
+GRID_CRS = "EPSG:3577"
+DATUMS = {"GDA94": "EPSG:4283", "GDA2020": "EPSG:7844", "WGS84": "EPSG:4326"}
+
+
+def grid_index(x: float, y: float, resolution: int) -> tuple[int, int]:
+    """Assign points on a line to the cell above or to the right."""
+    return math.floor(y / resolution), math.floor(x / resolution)
+
+
+def cell_id(row: int, col: int) -> str:
+    return f"r{row}_c{col}"
+
+
+def load_features() -> list[dict]:
+    features = json.loads(FEATURES.read_text())["features"]
+    for feature in features:
+        name = feature["source_layer"]
+        if feature["eligibility"] != "PROVISIONAL_INPUT" or not name.endswith("_norm_int"):
+            raise ValueError(f"Ineligible feature: {name}")
+        if feature["component"] not in "SDPT" or any(x in name.lower() for x in ("final", "iocg_c", "deposit")):
+            raise ValueError(f"Prohibited feature: {name}")
+    if {f["component"] for f in features} != set("SDPT"):
+        raise ValueError("One or more mineral-system components are absent")
+    return features
+
+
+def make_grid(polygon, resolution: int) -> tuple[pl.DataFrame, rasterio.Affine, tuple[int, int]]:
+    xmin, ymin, xmax, ymax = polygon.bounds
+    col_min, col_max = math.floor(xmin / resolution), math.ceil(xmax / resolution)
+    row_min, row_max = math.floor(ymin / resolution), math.ceil(ymax / resolution)
+    cols = np.arange(col_min, col_max, dtype=np.int32)
+    rows = np.arange(row_min, row_max, dtype=np.int32)
+    cc, rr = np.meshgrid(cols, rows)
+    xx = (cc.ravel() + 0.5) * resolution
+    yy = (rr.ravel() + 0.5) * resolution
+    # The focus polygon is axis-aligned; centroid inclusion makes edge-cell
+    # membership independent of raster NoData and deposit locations.
+    inside = contains_xy(polygon, xx, yy)
+    cc, rr, xx, yy = cc.ravel()[inside], rr.ravel()[inside], xx[inside], yy[inside]
+    lon, lat = Transformer.from_crs(GRID_CRS, "EPSG:4326", always_xy=True).transform(xx, yy)
+    table = pl.DataFrame({
+        "cell_id": [cell_id(int(r), int(c)) for r, c in zip(rr, cc)],
+        "grid_row": rr, "grid_col": cc, "x_m": xx, "y_m": yy,
+        "longitude": lon, "latitude": lat,
+        "spatial_block_id": [cell_id(int(math.floor(y / 50000)), int(math.floor(x / 50000))) for x, y in zip(xx, yy)],
+    })
+    transform = from_origin(col_min * resolution, row_max * resolution, resolution, resolution)
+    return table, transform, (row_max - row_min, col_max - col_min)
+
+
+def extract_feature(path: Path, transform, shape: tuple[int, int], table: pl.DataFrame, name: str) -> pl.DataFrame:
+    with rasterio.open(path) as src:
+        if src.crs != rasterio.crs.CRS.from_epsg(4283) or src.nodata is None:
+            raise ValueError(f"Unexpected CRS or NoData: {path}")
+        with WarpedVRT(src, crs=GRID_CRS, transform=transform, width=shape[1], height=shape[0],
+                       resampling=Resampling.average, dtype="float32", nodata=src.nodata,
+                       warp_mem_limit=64) as vrt:
+            values = vrt.read(1, masked=True)
+            valid = ~np.ma.getmaskarray(values)
+            selected_row = (transform.f - table["y_m"].to_numpy()) / -transform.e - 0.5
+            selected_col = (table["x_m"].to_numpy() - transform.c) / transform.a - 0.5
+            r, c = np.rint(selected_row).astype(int), np.rint(selected_col).astype(int)
+            selected_valid = valid[r, c]
+            selected_values = values.data[r, c].astype(np.float32)
+            selected_values[~selected_valid] = np.nan
+            return pl.DataFrame({
+                "cell_id": table["cell_id"],
+                name: selected_values,
+                f"coverage_{name}": selected_valid,
+                f"missing_{name}": ~selected_valid,
+            }).with_columns(pl.col(name).fill_nan(None))
+
+
+def label_records(path: Path, polygon, resolution: int, datum: str) -> tuple[pl.DataFrame, pl.DataFrame, dict]:
+    raw = pd.read_excel(path, sheet_name="Australia", usecols=["Deposit", "Longitude", "Latitude", "Principal deposit group", "Principal deposit type"])
+    rows = pl.from_pandas(raw)
+    named = rows.filter(pl.col("Deposit").is_not_null() & (pl.col("Deposit").cast(pl.String).str.strip_chars() != ""))
+    numeric = named.with_columns(pl.col("Longitude").cast(pl.Float64, strict=False), pl.col("Latitude").cast(pl.Float64, strict=False)).filter(pl.col("Longitude").is_finite() & pl.col("Latitude").is_finite())
+    west, south, east, north = BRIEF_BOUNDS
+    bounded = numeric.filter(pl.col("Longitude").is_between(west, east) & pl.col("Latitude").is_between(south, north))
+    iocg = bounded.filter(pl.col("Principal deposit group") == "Iron oxide copper-gold")
+    types = iocg["Principal deposit type"].to_list()
+    x, y = Transformer.from_crs(DATUMS[datum], GRID_CRS, always_xy=True).transform(iocg["Longitude"].to_numpy(), iocg["Latitude"].to_numpy())
+    inside = contains_xy(polygon, x, y)
+    audited = iocg.with_columns(pl.Series("x_m", x), pl.Series("y_m", y), pl.Series("in_footprint", inside))
+    audited = audited.with_columns(pl.Series("cell_id", [cell_id(*grid_index(float(xx), float(yy), resolution)) for xx, yy in zip(x, y)]))
+    positive = audited.filter(pl.col("in_footprint"))["cell_id"].unique().sort()
+    counts = {
+        "named": named.height, "numeric_coordinates": numeric.height, "brief_bounds": bounded.height,
+        "iocg_group": iocg.height,
+        "tennant_creek_type": sum("Tennant Creek-type" in str(t) for t in types),
+        "ernest_henry_type": sum("Ernest Henry-type" in str(t) for t in types),
+        "inside_footprint": int(np.count_nonzero(inside)), "unique_positive_cells": positive.len(),
+    }
+    return pl.DataFrame({"cell_id": positive}), audited, counts
+
+
+def build(resolution: int, datum: str, output: Path) -> dict:
+    if resolution <= 0 or 50000 % resolution:
+        raise ValueError("Resolution must be positive and divide 50,000 metres")
+    start = time.perf_counter()
+    output.mkdir(parents=True, exist_ok=True)
+    mask_path = RAW / "IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp"
+    mask = gpd.read_file(mask_path)
+    if mask.crs.to_epsg() != 4283 or len(mask) != 1:
+        raise ValueError("Unexpected study-area geometry")
+    polygon = mask.to_crs(GRID_CRS).geometry.iloc[0]
+    table, transform, shape = make_grid(polygon, resolution)
+    features = load_features()
+    source_dir = RAW / "IOCG_Input_Data"
+    for feature in features:
+        name = feature["column"]
+        path = source_dir / f"{feature['source_layer']}.tif"
+        table = table.join(extract_feature(path, transform, shape, table, name), on="cell_id", how="left", validate="1:1")
+    labels_path = ROOT / "data/raw/149917_01_1.xlsx"
+    positives, audit, counts = label_records(labels_path, polygon, resolution, datum)
+    table = table.join(positives.with_columns(pl.lit(True).alias("known_iocg")), on="cell_id", how="left")
+    table = table.with_columns(pl.col("known_iocg").fill_null(False), pl.when(pl.col("known_iocg")).then(pl.lit("positive")).otherwise(pl.lit("unlabelled")).alias("label_status"))
+    if table["cell_id"].n_unique() != table.height:
+        raise ValueError("Duplicate grid cells")
+    if table["known_iocg"].sum() != counts["unique_positive_cells"]:
+        raise ValueError("Positive labels do not match grid")
+    table.write_parquet(output / "phase1a_cells.parquet")
+    audit.write_parquet(output / "phase1a_deposit_audit.parquet")
+    schema = {"cell_id": {"type": "string", "units": None, "role": "identifier"},
+              "grid_row": {"type": "integer", "units": None, "role": "grid"},
+              "grid_col": {"type": "integer", "units": None, "role": "grid"},
+              "x_m": {"type": "float", "units": "m EPSG:3577", "role": "location"},
+              "y_m": {"type": "float", "units": "m EPSG:3577", "role": "location"},
+              "longitude": {"type": "float", "units": "degrees EPSG:4326", "role": "location"},
+              "latitude": {"type": "float", "units": "degrees EPSG:4326", "role": "location"},
+              "spatial_block_id": {"type": "string", "units": "50 km block", "role": "validation"},
+              "known_iocg": {"type": "boolean", "units": None, "role": "label"},
+              "label_status": {"type": "string", "units": None, "role": "label"}}
+    for feature in features:
+        name = feature["column"]
+        source = str((source_dir / f"{feature['source_layer']}.tif").relative_to(ROOT))
+        schema[name] = {"type": "float32", "units": "GA normalised criterion units", "role": "provisional_predictor", "component": feature["component"], "source": source, "meaning": feature["parent"] + " criterion area mean", "modelling_eligibility": "PENDING_PROVENANCE"}
+        for prefix in ("coverage_", "missing_"):
+            schema[prefix + name] = {"type": "boolean", "units": None, "role": "coverage", "source": source, "meaning": ("Valid warped raster value" if prefix == "coverage_" else "No valid warped raster value"), "modelling_eligibility": "COVERAGE_INDICATOR"}
+    meanings = {"cell_id": "Stable fixed-origin grid identifier", "grid_row": "Northing index", "grid_col": "Easting index", "x_m": "Cell centroid easting", "y_m": "Cell centroid northing", "longitude": "Cell centroid longitude", "latitude": "Cell centroid latitude", "spatial_block_id": "50 km spatial validation group", "known_iocg": "At least one known IOCG deposit in cell", "label_status": "Positive or unlabelled status"}
+    for name, meaning in meanings.items():
+        schema[name].update({"meaning": meaning, "source": "derived_grid" if name not in ("known_iocg", "label_status") else str(labels_path.relative_to(ROOT)), "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL" if name in ("longitude", "latitude", "x_m", "y_m", "known_iocg", "label_status") else "INDEX_OR_VALIDATION_ONLY"})
+    (output / "phase1a_schema.json").write_text(json.dumps(schema, indent=2) + "\n")
+    stats = {"resolution_m": resolution, "datum_assumption": datum, "grid_origin_m": [0, 0], "footprint": str(mask_path.relative_to(ROOT)),
+             "cells": table.height, "labels": counts, "feature_coverage": {f["column"]: int(table[f"coverage_{f['column']}"].sum()) for f in features},
+             "elapsed_seconds": round(time.perf_counter() - start, 2), "files_bytes": {p.name: p.stat().st_size for p in output.glob("phase1a_*")}}
+    (output / "phase1a_manifest.json").write_text(json.dumps(stats, indent=2) + "\n")
+    return stats
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--resolution", type=int, default=5000)
+    parser.add_argument("--datum", choices=DATUMS, default="GDA94")
+    parser.add_argument("--output", type=Path, default=ROOT / "data/processed")
+    args = parser.parse_args()
+    print(json.dumps(build(args.resolution, args.datum, args.output), indent=2))
+
+
+if __name__ == "__main__":
+    main()
