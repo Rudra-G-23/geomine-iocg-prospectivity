@@ -5,7 +5,7 @@ Beginner's reference for `geomine-iocg-prospectivity` | AI/ML track | 2 December
 
 > Start here before changing any model or pipeline code. You already understand tabular machine learning. This guide teaches the unfamiliar world that comes before the training table: geology, geographical data, file formats, raster processing, labels and scientific validation.
 
-**Evidence key:** **REAL** = observed in the supplied workbook, repository inventory or saved notebook output; **CONCEPT** = general explanation; **EXAMPLE** = invented teaching numbers, not measurements; **PROPOSED** = design choice still to be implemented or approved; **UNKNOWN** = evidence not yet available. The repository reviewed is the uploaded `geomine-phase0-review(1).zip`, commit `d07c52befdeffbf1d62535eebc1b8adfde66edeb` on `feat/setup`. I re-read the files and actual deposit workbook; I did not rerun the local 5 GB data pipeline. The live branch may have changed since this snapshot.
+**Evidence key:** **REAL** = observed in the supplied workbook, repository inventory or saved notebook output; **CONCEPT** = general explanation; **EXAMPLE** = invented teaching numbers, not measurements; **PROPOSED** = design choice still to be implemented or approved; **UNKNOWN** = evidence not yet available. The original guide reviewed an earlier uploaded snapshot at commit `d07c52b`. The 2026-12-02 audit used the live repository at `01cd1eb` in a separate `fix/phase0-audit` worktree, read the original brief/JD under `.venv/problem-statement/`, reopened the local workbook/criteria metadata, and re-executed all four bounded notebooks. It did not build a full raster pipeline. See [scientific audit](../audit/SCIENTIFIC_AUDIT.md) for new evidence and unresolved decisions.
 
 ## Reading order
 
@@ -256,7 +256,7 @@ Earth is curved and not a perfect sphere. A **datum** specifies the reference mo
 
 Do not calculate 5 km by subtracting 5 from a longitude. Degrees are angles and a degree of longitude represents different ground distances at different latitudes. Australian Albers gives comparable cell areas; planar distances are useful approximations at our regional scale, but equal area does not mean perfectly distance-preserving.
 
-REAL from notebook 0: assuming GDA94 for the illustrative point `(136.0, -18.0)`, PyProj transforms it approximately to `(423551, -1928818)` metres in EPSG:3577. Negative northing is valid. The label workbook's datum is **UNKNOWN** in the inspected snapshot. Do not assume its datum simply because the input rasters are GDA94. GDA94 and GDA2020 differ by about 1.8 m around 2020 [S7]; a sensitivity check can quantify whether plausible datum choices change the 5 km cell assignment, especially near boundaries.
+REAL from notebook 0: assuming GDA94 for the illustrative point `(136.0, -18.0)`, PyProj transforms it approximately to `(423551, -1928818)` metres in EPSG:3577. Negative northing is valid. The label workbook's datum remains **UNKNOWN**. Do not assume its datum simply because the input rasters are GDA94. A bounded audit treated the 29 candidate IOCG record coordinates as GDA94 and then GDA2020: both choices produced 27 distinct 5 km cells, with zero changed record assignments under the proposed fixed origin. The largest shift was 1.768 m and the nearest point was 85.528 m from a cell edge. That result checks sensitivity to two plausible interpretations; it does not identify the workbook's true datum. WGS84 also needs a stated reference epoch for precise transformations. [Scientific audit](../audit/SCIENTIFIC_AUDIT.md) records the method and source [S7].
 
 ```python
 from pyproj import Transformer
@@ -997,10 +997,10 @@ Review snapshot: commit `d07c52b`. The following are findings from saved noteboo
 |---|---|---|
 | `0_basic.ipynb` | Coordinates, CRS, source metadata, Excel filtering, Parquet | Real label counts and bounded raster access |
 | `1_geospatial_data_exploration.ipynb` | Real criterion raster, stored values, criteria evidence, label profile | `D3` 256×256 bounded read and plot, 29 candidate records |
-| `2_spatial_grid_and_feature_engineering.ipynb` | Projection, geometry, spatial joins, IDs, table construction | Real candidate polygon + bounded grid demo (330 intersecting cells); 400-row **synthetic** feature table, 20 positive-like cells, 390 covered rows |
-| `3_mineral_prospectivity_model.ipynb` | Geometric mean, grouped CV, score/rank explanation | **Synthetic** only: pooled OOF AUC 0.801, capture 25% at each 5/10/20% area fraction; within-fold AUCs about 0.966–0.994. These are teaching results, not real IOCG validation. |
+| `2_spatial_grid_and_feature_engineering.ipynb` | Projection, geometry, spatial joins, IDs, table construction | Real candidate polygon + bounded, origin-aligned grid demo (342 intersecting cells); 400-row **synthetic** feature table, 20 positive-like cells, 390 covered rows |
+| `3_mineral_prospectivity_model.ipynb` | Geometric mean, grouped CV, score/rank explanation | **Synthetic** only: fold-local AUCs 0.966 to 0.994; pooled OOF AUC 0.801 and 25% capture at 5/10/20% area are cross-fold score-comparability diagnostics. No real IOCG validation. |
 
-The synthetic results demonstrate why the evaluation must be explained: pooled predictions from separate fold models can rank differently from predictions within each fold. They do not prove that the real model is accurate. All four notebooks had no stored Python exceptions in this snapshot, but GDAL warnings remain. The real mask-only demonstration creates grid polygons starting at the mask bounding region while IDs use a fixed origin; that teaching geometry must not be reused uncorrected as production grid geometry.
+The synthetic results demonstrate that predictions from separate fold models can have different numerical scales. Fold-local AUCs (0.966 to 0.994) are the teaching validation results; pooled OOF AUC 0.801 and pooled capture 0.25 are now labelled a cross-fold comparability diagnostic. They do not prove geological accuracy, especially because the synthetic labels were constructed from the same proxy columns. All four notebooks were re-executed without stored Python exceptions in the audit worktree; GDAL diagnostic text remains. The mask-only grid demonstration now snaps geometry and IDs to the same fixed origin, and the local explanation now selects a held-out row. See [validation guide](../audit/SPATIAL_VALIDATION_GUIDE.md).
 
 ### 13.1 Status of the real work
 
@@ -1017,7 +1017,7 @@ The synthetic results demonstrate why the evaluation must be explained: pooled p
 | Real baseline/ML scores, validation, ranked targets | Not built |
 | API, interactive map and AI analyst | Not built |
 
-The user can learn the concepts now without blocking on these unknowns. Later, do a bounded sensitivity/provenance investigation: verify the criteria rows, compare plausible label datum transforms and actual cell assignments, select a documented footprint independent of the labels, verify raster masks, and use an aligned canonical source. Report assumptions as assumptions. If insufficient independent geological evidence remains, document the blocker rather than claim a real validated model.
+The audit completed bounded datum and raster sensitivity checks but did not resolve the authoritative workbook datum, intended study mask or source-level feature independence. The focus-area polygon is stepped, not its bounding rectangle: 16 provisional IOCG records lie inside it, compared with 28 inside the input raster rectangle and 29 inside the broad brief bounds. These counts must not determine footprint choice. The FileGDB and TIFF `D3` grids differ in origin and dimensions, even though a bounded geospatially aligned 32 x 32 comparison matched every checked pixel. Valid zero scores exist, so do not fill missing pixels with zero. Review [scientific audit](../audit/SCIENTIFIC_AUDIT.md) and [feature matrix](../audit/FEATURE_ELIGIBILITY.md), then choose a footprint and canonical source based on scientific scope and coverage. If insufficient independent geological evidence remains, document the blocker rather than claim a real validated model.
 
 ### 13.2 What you should understand before approving implementation
 
@@ -1139,6 +1139,8 @@ The longer explanations are above. Use this section as a lookup index while read
 - **[S6] University of Adelaide:** [Geological characteristics of the Ernie Junior IOCG orebody, Mount Isa Inlier](https://digital.library.adelaide.edu.au/items/b23d1fc5-8b53-4f00-a32b-73d8415447d0). Background on Ernest Henry-style host rocks, alteration and mineralization.
 - **[S7] GA:** [Geocentric Datum of Australia 2020](https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/datums-projections/gda2020). Datum differences; does not establish the workbook datum.
 - **[S8] GDAL:** [OpenFileGDB raster driver](https://gdal.org/en/stable/drivers/raster/openfilegdb.html). Format, subdataset connection syntax and mask options.
+- **[S9] GA 2024 compilation report:** [Record 2024/61](https://d28rz98at9flks.cloudfront.net/149917/149917_00_0.pdf). Appendix descriptions; no workbook coordinate datum found in its extractable text.
+- **[S10] Phase 0 audit:** [scientific audit](../audit/SCIENTIFIC_AUDIT.md), [eligibility matrix](../audit/FEATURE_ELIGIBILITY.md), [validation guide](../audit/SPATIAL_VALIDATION_GUIDE.md). Local evidence and decisions, 2026-12-02.
 
 Software references for when you start implementing: [Rasterio windowed reading](https://rasterio.readthedocs.io/en/stable/topics/windowed-rw.html), [GeoPandas](https://geopandas.org/en/stable/), [PyProj](https://pyproj4.github.io/pyproj/stable/), [Shapely](https://shapely.readthedocs.io/), [Polars](https://docs.pola.rs/), [scikit-learn GroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html). These are learning resources, not evidence that code in this guide has been run.
 

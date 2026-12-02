@@ -19,7 +19,7 @@ Start with these artifacts:
 - [Sample manifest](../../../data/samples/phase0_sample_manifest.json), which records `REAL_DATA_BLOCKED_SYNTHETIC_TEACHING_READY` and distinguishes the real-data gate from the synthetic teaching table.
 - [Notebooks](../../../notebooks/0_basic.ipynb) through [model mechanics](../../../notebooks/3_mineral_prospectivity_model.ipynb). All ran cleanly without `--allow-errors`. They contain real bounded raster access and projected-mask demonstrations. Notebook 3's geometric-mean baseline, logistic model, 50 km GroupKFold, AUC, capture, success curve and logit explanation use synthetic data only.
 
-Local resource observations: 7.0 GiB available RAM at preflight, 713 GB free disk, 6 CPUs, 4.8 GB extracted raw data, and a subsequent clean four-notebook run within the bounded teaching workload. The full feature-pipeline budget is unknown until the mask and approved features are established. No real model metrics, targets, or scores exist. The synthetic teaching output is pooled out-of-fold AUC 0.801 and capture at 5/10/20% of 0.25/0.25/0.25, not a GA validation result.
+Local resource observations: 7.0 GiB available RAM at preflight, 713 GB free disk, 6 CPUs, 4.8 GB extracted raw data, and a subsequent clean four-notebook run within the bounded teaching workload. The full feature-pipeline budget is unknown until the mask and approved features are established. No real model metrics, targets, or scores exist. The synthetic teaching output has fold-local AUCs 0.966 to 0.994. Its pooled out-of-fold AUC 0.801 and capture at 5/10/20% of 0.25/0.25/0.25 mix scores from separately fitted fold models and are cross-fold comparability diagnostics, not GA validation results.
 
 ## 2. Current repository audit
 
