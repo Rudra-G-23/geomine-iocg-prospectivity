@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "dvc>=3.67.1",
     "geopandas>=1.1.0",
     "ipykernel>=6.29.0",
     "matplotlib>=3.9.0",

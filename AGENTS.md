@@ -12,6 +12,12 @@
 - Use Polars for tabular analysis, Parquet and summaries; GDAL/OpenFileGDB, Rasterio, Pyogrio, GeoPandas, Shapely and PyProj where appropriate for GIS operations. GeoPandas/pandas or NumPy are acceptable at spatial library/model interfaces; explain the conversion. No dependency additions just for decoration.
 - Never invent layers, metadata, units, coordinates, counts, labels, measurements, model metrics or successful execution. Separate VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED and UNVERIFIED. Cite local paths, layer/field names, commands, source links and access dates. Unknown is a valid result.
 
+## Dataset lineage and versioning
+- Maintain `docs/data/DATA_LINEAGE.md` as the human-readable map of each `data/` dataset to its source and creating phase/stage. Mark lineage as VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED or UNVERIFIED; do not infer a creating stage from folder names alone.
+- Use DVC for dataset versions. Keep DVC metadata (`.dvc` files, `dvc.yaml`, `.dvc/config`) in Git and data contents in DVC storage. Configure and document a remote before adding large raw data; never silently create a second full-size local copy or claim version tracking is active when `dvc status` cannot verify it.
+- For each derived dataset, record the producing command/code revision, input dataset versions or source hashes, parameters, output paths, and a manifest/schema. Keep raw sources immutable. Use `dvc repro` only for declared reproducible stages; do not make generated data appear reproducible without a successful run.
+- When changing data, update the lineage map and relevant stage manifest, then verify DVC status and the Git diff. Do not check large data contents into Git as a substitute for DVC.
+
 ## Scientific non-negotiables
 - Target IOCG in the specified Tennant Creek-Mount Isa region, not all mineral deposits. Positives are deduplicated known IOCG cells; others are unlabelled, not proven absent. Verify classifications and coordinate datum.
 - CRS: inspect originals; use EPSG:3577 or justified metric equal-area CRS for distances/grid; transform API/display coordinates explicitly. Preserve NoData/coverage flags and a common aligned grid. No treating missing data as true zero by default.
