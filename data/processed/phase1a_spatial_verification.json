@@ -1,0 +1,223 @@
+{
+  "status": "VERIFIED_LOCAL",
+  "polygon_crs": "EPSG:4283",
+  "polygon_valid": true,
+  "polygon_bounds_degrees": [
+    133.50000000039972,
+    -21.000000000199805,
+    140.99999999980025,
+    -14.999999999600277
+  ],
+  "assignment_bounds": [
+    130.25,
+    -22.55,
+    142.12,
+    -13.11
+  ],
+  "counts": {
+    "named": 1094,
+    "numeric_coordinates": 1069,
+    "brief_bounds": 178,
+    "iocg_group": 29,
+    "tennant_creek_type": 19,
+    "ernest_henry_type": 10,
+    "inside_footprint": 16,
+    "unique_positive_cells": 14
+  },
+  "selected_cell_records": 16,
+  "contains_covers_differences": 0,
+  "raster_point_coverage": [
+    {
+      "raster": "D1a_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D1b_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D1c_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D2a_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D2b_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D2c_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D2d_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "D3_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "P1_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "P2a_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "P2b_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "P3_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "P4_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S1b_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S2_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S3a_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S3b_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S4_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S5_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "S6_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1a_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1b1_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1b2_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1b3_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1b4_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1c1_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1c2_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1c3_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T1c4_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T2_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    },
+    {
+      "raster": "T3_norm_int.tif",
+      "valid_candidate_deposits": 28,
+      "total_candidate_deposits": 29
+    }
+  ],
+  "datum_sensitivity": [
+    {
+      "datum": "GDA94",
+      "maximum_shift_m": 0.0,
+      "changed_cell_assignments": 0,
+      "transform_description": "Australian Albers (with axis order normalized for visualization)",
+      "accuracy_m": -1.0
+    },
+    {
+      "datum": "GDA2020",
+      "maximum_shift_m": 1.7683612481319508,
+      "changed_cell_assignments": 0,
+      "transform_description": "Inverse of GDA94 to GDA2020 (1) + Australian Albers (with axis order normalized for visualization)",
+      "accuracy_m": 0.01
+    },
+    {
+      "datum": "WGS84",
+      "maximum_shift_m": 0.0,
+      "changed_cell_assignments": 0,
+      "transform_description": "unavailable until proj_trans is called",
+      "accuracy_m": -1.0
+    }
+  ],
+  "subtype_counts": [
+    {
+      "Principal deposit type": "Ernest Henry-type copper-gold",
+      "brief_bounds_records": 10,
+      "polygon_records": 0,
+      "selected_cell_records": 0
+    },
+    {
+      "Principal deposit type": "Tennant Creek-type copper-gold",
+      "brief_bounds_records": 19,
+      "polygon_records": 16,
+      "selected_cell_records": 16
+    }
+  ]
+}

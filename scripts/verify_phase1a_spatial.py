@@ -12,7 +12,7 @@ from pyproj import Transformer
 from shapely import Point, box
 from geomine_iocg_prospectivity.phase1a import ROOT, RAW, BRIEF_BOUNDS, DATUMS, GRID_CRS, label_records, grid_index, cell_id
 
-out = ROOT / 'docs/phases/p1/phase-a2/data/processed'
+out = ROOT / 'data/processed'
 images = ROOT / 'docs/phases/p1/phase-a2/imgs'
 images.mkdir(parents=True, exist_ok=True)
 mask = gpd.read_file(RAW / 'IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp')

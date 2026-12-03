@@ -12,6 +12,8 @@ data/processed/*
 !data/processed/README.md
 !data/processed/phase1a_manifest.json
 !data/processed/phase1a_schema.json
+!data/processed/phase1a_expert_schema.json
+!data/processed/phase1a_spatial_verification.json
 !data/processed/*.parquet.dvc
 
 

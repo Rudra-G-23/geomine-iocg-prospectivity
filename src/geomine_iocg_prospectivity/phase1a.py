@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
-import time
 from pathlib import Path
 
 import geopandas as gpd
@@ -28,6 +28,14 @@ GRID_CRS = "EPSG:3577"
 DATUMS = {"GDA94": "EPSG:4283", "GDA2020": "EPSG:7844", "WGS84": "EPSG:4326"}
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def grid_index(x: float, y: float, resolution: int) -> tuple[int, int]:
     """Assign points on a line to the cell above or to the right."""
     return math.floor(y / resolution), math.floor(x / resolution)
@@ -38,7 +46,12 @@ def cell_id(row: int, col: int) -> str:
 
 
 def load_features() -> list[dict]:
-    features = json.loads(FEATURES.read_text())["features"]
+    config = json.loads(FEATURES.read_text())
+    features = config["features"]
+    if config.get("training_features") != []:
+        raise ValueError("Training features require a separate approved modelling configuration")
+    if len({f["column"] for f in features}) != len(features):
+        raise ValueError("Duplicate feature columns")
     for feature in features:
         name = feature["source_layer"]
         if feature["eligibility"] != "PROVISIONAL_INPUT" or not re.fullmatch(r"(?:S[1-6][ab]?|D[1-3][a-d]?|P[1-4][ab]?|T[1-3](?:a|b[1-4]|c[1-4])?)_norm_int", name):
@@ -124,7 +137,6 @@ def label_records(path: Path, polygon, resolution: int, datum: str) -> tuple[pl.
 def build(resolution: int, datum: str, output: Path) -> dict:
     if resolution <= 0 or 50000 % resolution:
         raise ValueError("Resolution must be positive and divide 50,000 metres")
-    start = time.perf_counter()
     output.mkdir(parents=True, exist_ok=True)
     mask_path = RAW / "IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp"
     mask = gpd.read_file(mask_path)
@@ -148,7 +160,8 @@ def build(resolution: int, datum: str, output: Path) -> dict:
         raise ValueError("Positive labels do not match grid")
     comparison = table.select("cell_id")
     comparison_sources = {}
-    for path in sorted((RAW / "IOCG_Prospectivity").glob("IOCG_Final*.tif")):
+    expert_paths = sorted((RAW / "IOCG_Prospectivity").glob("IOCG_Final*.tif"))
+    for path in expert_paths:
         name = "expert_" + path.stem.lower()
         comparison = comparison.join(extract_feature(path, transform, shape, table, name), on="cell_id", validate="1:1")
         comparison_sources[name] = {"source": str(path.relative_to(ROOT)), "role": "comparison_only", "aggregation": "mean", "training_allowed": False}
@@ -171,16 +184,22 @@ def build(resolution: int, datum: str, output: Path) -> dict:
     for feature in features:
         name = feature["column"]
         source = str((source_dir / f"{feature['source_layer']}.tif").relative_to(ROOT))
-        schema[name] = {"type": "float32", "units": "GA normalised criterion units", "role": "provisional_predictor", "component": feature["component"], "source": source, "meaning": feature["parent"] + " criterion area mean", "modelling_eligibility": "PENDING_PROVENANCE"}
+        schema[name] = {"type": "float32", "units": "GA normalised criterion units", "role": "provisional_predictor", "component": feature["component"], "source": source, "meaning": feature["parent"] + " criterion area mean", "modelling_eligibility": "OWNER_APPROVAL_PENDING", "training_allowed": False}
         for prefix in ("coverage_", "missing_"):
             schema[prefix + name] = {"type": "boolean", "units": None, "role": "coverage", "source": source, "meaning": ("Valid warped raster value" if prefix == "coverage_" else "No valid warped raster value"), "modelling_eligibility": "COVERAGE_INDICATOR"}
     meanings = {"cell_id": "Stable fixed-origin grid identifier", "grid_row": "Northing index", "grid_col": "Easting index", "x_m": "Cell centroid easting", "y_m": "Cell centroid northing", "longitude": "Cell centroid longitude", "latitude": "Cell centroid latitude", "spatial_block_id": "50 km spatial validation group", "known_iocg": "At least one known IOCG deposit in cell", "label_status": "Positive or unlabelled status"}
     for name, meaning in meanings.items():
         schema[name].update({"meaning": meaning, "source": "derived_grid" if name not in ("known_iocg", "label_status") else str(labels_path.relative_to(ROOT)), "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL" if name in ("longitude", "latitude", "x_m", "y_m", "known_iocg", "label_status") else "INDEX_OR_VALIDATION_ONLY"})
     (output / "phase1a_schema.json").write_text(json.dumps(schema, indent=2) + "\n")
+    outputs = [output / name for name in ("phase1a_cells.parquet", "phase1a_deposit_audit.parquet", "phase1a_expert_comparison.parquet", "phase1a_schema.json", "phase1a_expert_schema.json")]
+    inputs = [labels_path, *sorted(mask_path.parent.glob(mask_path.stem + ".*")),
+              *(source_dir / f"{feature['source_layer']}.tif" for feature in features), *expert_paths]
     stats = {"resolution_m": resolution, "datum_assumption": datum, "grid_origin_m": [0, 0], "footprint": str(mask_path.relative_to(ROOT)),
              "cells": table.height, "labels": counts, "feature_coverage": {f["column"]: int(table[f"coverage_{f['column']}"].sum()) for f in features},
-             "elapsed_seconds": round(time.perf_counter() - start, 2), "files_bytes": {p.name: p.stat().st_size for p in output.glob("phase1a_*")}}
+             "feature_config": str(FEATURES.relative_to(ROOT)), "feature_config_sha256": hashlib.sha256(FEATURES.read_bytes()).hexdigest(),
+             "code_sha256": sha256_file(Path(__file__)),
+             "inputs": {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": sha256_file(p)} for p in inputs},
+             "outputs": {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": sha256_file(p)} for p in outputs}}
     (output / "phase1a_manifest.json").write_text(json.dumps(stats, indent=2) + "\n")
     return stats
 

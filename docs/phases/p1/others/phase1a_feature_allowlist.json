@@ -1,5 +1,7 @@
 {
-  "status": "provisional_geophysical_inputs_pending_independent_provenance_review",
+  "status": "extraction_reference_only_pending_owner_training_approval",
+  "training_features": [],
+  "eligibility_review": "docs/phases/p1/phase-a2/others/feature_eligibility_research.json",
   "features": [
     {"column": "source_s6", "source_layer": "S6_norm_int", "component": "S", "eligibility": "PROVISIONAL_INPUT", "aggregation": "mean", "parent": "AusLAMP mantle conductivity model"},
     {"column": "driver_d3", "source_layer": "D3_norm_int", "component": "D", "eligibility": "PROVISIONAL_INPUT", "aggregation": "mean", "parent": "AusREM crustal seismic tomography"},

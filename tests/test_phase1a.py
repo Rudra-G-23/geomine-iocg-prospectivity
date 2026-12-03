@@ -46,6 +46,8 @@ class GridTests(unittest.TestCase):
 
     def test_allowlist_has_four_safe_named_inputs(self):
         features = p.load_features()
+        config = json.loads(p.FEATURES.read_text())
+        self.assertEqual(config["training_features"], [])
         self.assertEqual({f["component"] for f in features}, set("SDPT"))
         self.assertFalse(any("final" in f["source_layer"].lower() for f in features))
         self.assertFalse(any("deposit" in f["source_layer"].lower() for f in features))
@@ -93,14 +95,24 @@ class GridTests(unittest.TestCase):
         schema = json.loads((output / "phase1a_expert_schema.json").read_text())
         self.assertEqual(len(schema), 5)
         self.assertTrue(all(not value["training_allowed"] for value in schema.values()))
+        manifest = json.loads((output / "phase1a_manifest.json").read_text())
+        self.assertEqual(manifest["outputs"]["data/processed/phase1a_expert_comparison.parquet"]["bytes"], (output / "phase1a_expert_comparison.parquet").stat().st_size)
+        self.assertEqual(manifest["outputs"]["data/processed/phase1a_expert_schema.json"]["sha256"], p.sha256_file(output / "phase1a_expert_schema.json"))
 
     def test_component_map_cannot_masquerade_as_input(self):
         features = p.load_features()
         features[0]["source_layer"] = "IOCG_C_S_norm_int"
         with tempfile.TemporaryDirectory() as temp:
             config = Path(temp) / "features.json"
-            config.write_text(json.dumps({"features": features}))
+            config.write_text(json.dumps({"features": features, "training_features": []}))
             with patch.object(p, "FEATURES", config), self.assertRaises(ValueError):
+                p.load_features()
+
+    def test_extraction_permission_does_not_grant_training(self):
+        with tempfile.TemporaryDirectory() as temp:
+            config = Path(temp) / "features.json"
+            config.write_text(json.dumps({"features": p.load_features(), "training_features": ["source_s6"]}))
+            with patch.object(p, "FEATURES", config), self.assertRaisesRegex(ValueError, "Training features"):
                 p.load_features()
 
     def test_local_label_deduplication(self):

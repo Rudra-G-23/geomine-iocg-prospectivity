@@ -11,16 +11,30 @@ This map describes the data currently present in `data/`. “Creating stage” m
 | `data/raw/149917_01_1.xlsx` | GA major Australian deposits workbook used as a candidate label source | Supplied source data, before repository analysis | VERIFIED_LOCAL: recorded in Phase 0 inventory and Phase 1A manifest. Official source: https://pid.geoscience.gov.au/dataset/ga/149917 |
 | `data/samples/synthetic_spatial_ml.parquet` | Small synthetic table for teaching spatial ML mechanics; not GA evidence | Phase 0 education/notebook stage | VERIFIED_LOCAL: `data/samples/phase0_sample_manifest.json` explicitly labels it synthetic and discloses its teaching purpose. It is generated, but the manifest does not identify a deterministic generator command/code revision: exact reproduction lineage is UNVERIFIED. |
 | `data/processed/phase1a_cells.parquet` | Provisional 5 km EPSG:3577 real-data feature and label table | Phase 1A provisional extraction stage | VERIFIED_LOCAL: `data/processed/phase1a_manifest.json`, `data/processed/phase1a_schema.json`, `docs/phases/p1/phase-a2/docs/PHASE1A_FINAL_REPORT.md`; build module `src/geomine_iocg_prospectivity/phase1a.py`. The table is provisional, not approved training data. |
-| `data/processed/phase1a_deposit_audit.parquet`, `phase1a_footprint_audit.parquet`, `phase1a_spatial_verification.json` | Phase 1A label, footprint and spatial audit outputs | Phase 1A verification/audit stage | VERIFIED_LOCAL: output names and byte counts in `data/processed/phase1a_manifest.json`; detailed results in Phase 1A final report. |
+| `data/processed/phase1a_deposit_audit.parquet`, `phase1a_footprint_audit.parquet`, `phase1a_spatial_verification.json` | Phase 1A label, footprint and spatial audit outputs | Phase 1A extraction and separate verification stages | VERIFIED_LOCAL: the builder manifest records the deposit audit; `scripts/verify_phase1a_spatial.py` produces the footprint audit and spatial verification JSON. |
 | `data/processed/phase1a_expert_comparison.parquet`, `phase1a_expert_schema.json` | Five GA expert potential maps isolated for comparison | Phase 1A comparison extraction stage | VERIFIED_LOCAL: manifest and schema identify comparison outputs; these maps are not model features or labels. |
 
-`data/processed/phase1a_manifest.json` currently lists eight generated files and their sizes. `data/processed/phase1a_schema.json` describes the provisional cell table. The sample manifest predates Phase 1A and its `real_table_path: null` status is historical; it must not be treated as current Phase 1A status.
+`data/processed/phase1a_manifest.json` lists the five outputs produced by the Phase 1A builder, with sizes and SHA-256 hashes, plus input file hashes and build configuration. The spatial verification files are produced separately by `scripts/verify_phase1a_spatial.py`. `data/processed/phase1a_schema.json` describes the provisional cell table. The sample manifest predates Phase 1A and its `real_table_path: null` status is historical; it must not be treated as current Phase 1A status.
 
 ## Current DVC status
 
 DVC 3.67.1 is a project dependency. Five Parquet datasets are DVC-tracked: four Phase 1A processed outputs and the synthetic teaching sample. Their `.dvc` pointer files are intended for Git; the contents are in the local `.dvc/cache`. `data/raw/` remains excluded and untouched. The JSON manifests and schemas remain Git-tracked.
 
 No shared DVC remote is configured. The local cache provides version storage on this machine, but does not back up or share dataset contents and a clean checkout on another machine cannot retrieve them until a remote is configured and the data is pushed. Set up a remote with adequate capacity before tracking large raw data; do not add the approximately 4.9 GB raw tree to a local cache without considering the extra storage. Verify changes with `uv run dvc status`; use `uv run dvc add <path>` for new datasets and commit the resulting pointer files alongside their manifests.
+
+### Clean-checkout recovery without paid storage
+
+The five tracked Parquet files cannot be pulled from a fresh checkout until a DVC remote contains their objects. To regenerate the Phase 1A files, obtain the two GA source downloads named in `.agents/context/GOAL.md` and extract the assessment archive to the paths documented in `data/raw/README.md`, preserving its internal names. Use the repository lockfile, then run from the repository root:
+
+```sh
+uv sync --frozen
+OMP_NUM_THREADS=1 POLARS_MAX_THREADS=2 uv run python -m geomine_iocg_prospectivity.phase1a
+OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=2 uv run python scripts/verify_phase1a_spatial.py
+OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=2 uv run python scripts/phase1a_quality.py
+uv run dvc status
+```
+
+The build writes the five files listed in `phase1a_manifest.json`; the spatial script writes the footprint audit and verification JSON. Compare the manifest's input hashes with the acquired sources and output hashes with the regenerated files. The code hash identifies the exact builder source. A changed source, dependency version or code revision can change Parquet bytes; inspect the discrepancy before running `uv run dvc add` to update a pointer. The separate synthetic teaching sample has no deterministic regeneration command and still requires its cached DVC object or a future reproducible generator. No remote or cross-machine DVC retrieval is claimed.
 
 ## Required record for future datasets
 

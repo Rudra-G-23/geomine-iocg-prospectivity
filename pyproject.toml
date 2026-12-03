@@ -11,16 +11,21 @@ dependencies = [
     "dvc>=3.67.1",
     "geopandas>=1.1.0",
     "ipykernel>=6.29.0",
+    "ipython>=9.19.1",
     "matplotlib>=3.9.0",
     "nbclient>=0.10.0",
     "nbformat>=5.10.0",
+    "numpy>=2.5.5",
     "openpyxl>=3.1.0",
+    "pandas>=3.1.2",
     "polars>=1.0.0",
     "pyarrow>=17.0.0",
     "pyogrio>=0.10.0",
     "pyproj>=3.7.0",
     "rasterio>=1.4.0",
     "scikit-learn>=1.5.0",
+    "seaborn>=0.13.2",
+    "wordcloud>=1.9.6",
 ]
 
 [project.scripts]

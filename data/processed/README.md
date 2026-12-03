@@ -1,5 +1,22 @@
 # `data/processed/` — Phase 1A provisional outputs
 
+## In plain language
+
+`data/processed/` contains data prepared from the original files in `data/raw/` so the project can inspect the study area, known IOCG deposit records, geological evidence layers, and data coverage together. These are derived working files, not the original source data. Here, **processed** means the source data has been selected, checked, aligned to a common 5 km grid, and saved in tables with supporting audit records. It does not mean the data has been approved for training a model or proven scientifically complete.
+
+The folder contains:
+
+- **`phase1a_cells.parquet`**: the main table, with one row per grid cell, location and validation-block identifiers, known-deposit labels, four provisional geological evidence values, and coverage flags.
+- **`phase1a_deposit_audit.parquet`**: a check of the candidate deposit records and how they were classified and assigned to cells.
+- **`phase1a_footprint_audit.parquet`**: checks of which candidate deposits fall inside the selected study footprint and whether source raster values are available at their locations.
+- **`phase1a_expert_comparison.parquet`**: Geoscience Australia expert-map values prepared as a comparison reference. These are not model inputs or labels.
+- **JSON files**: `phase1a_schema.json` explains the main table's columns; `phase1a_expert_schema.json` describes the comparison maps; `phase1a_manifest.json` records how the outputs were produced; and `phase1a_spatial_verification.json` records spatial and label checks.
+- **`.parquet.dvc` files**: small DVC tracking records for the Parquet datasets. They describe the data version; they are not the dataset contents.
+
+This folder matters because it makes the data used for later analysis inspectable and traceable: the main table, its labels, the audit results, and the comparison maps have distinct roles. The checks also expose limits that could otherwise be hidden, such as missing or uncertain coverage, the study-footprint assumption, and the small number and clustering of known deposits. The current Phase 1A review found **zero predictors approved for training**. The deposit labels mean “known deposit recorded here”; other cells are **unlabelled**, not confirmed deposit-free. Treat these outputs as provisional until the open scientific questions are resolved and the project owner approves the next phase.
+
+For exact filenames, counts, columns, provenance, caveats, and use guidance, see the inventory and sections below. The source data remains in `data/raw/`; the lineage map is `docs/data/DATA_LINEAGE.md`.
+
 > **STATUS: PROVISIONAL, NOT APPROVED TRAINING DATA.**
 > Everything in this directory is output of the **Phase 1A provisional real-data extraction stage**
 > (`src/geomine_iocg_prospectivity/phase1a.py`, run as
