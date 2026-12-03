@@ -1,9 +1,16 @@
 """Label-independent mineral-system scoring with explicit missing coverage."""
+
 from pathlib import Path
+
 import numpy as np
 import polars as pl
 
-COMPONENTS = {"source": "source_s6", "energy": "driver_d3", "pathway": "pathway_p3", "deposition": "trap_t1b1"}
+COMPONENTS = {
+    "source": "source_s6",
+    "energy": "driver_d3",
+    "pathway": "pathway_p3",
+    "deposition": "trap_t1b1",
+}
 
 
 def geometric_score(values):
@@ -21,9 +28,18 @@ def geometric_score(values):
 
 def score_baseline(frame):
     """Normalize documented 0-1000 criterion scores without fitted parameters."""
-    components = frame.select([pl.col(column).cast(pl.Float64).truediv(1000).alias(f"component_{name}") for name, column in COMPONENTS.items()])
+    components = frame.select(
+        [
+            pl.col(column).cast(pl.Float64).truediv(1000).alias(f"component_{name}")
+            for name, column in COMPONENTS.items()
+        ]
+    )
     scores = geometric_score(components.to_numpy())
-    return frame.select("cell_id").hstack(components).with_columns(pl.Series("baseline_score", scores, nan_to_null=True))
+    return (
+        frame.select("cell_id")
+        .hstack(components)
+        .with_columns(pl.Series("baseline_score", scores, nan_to_null=True))
+    )
 
 
 def run(root):

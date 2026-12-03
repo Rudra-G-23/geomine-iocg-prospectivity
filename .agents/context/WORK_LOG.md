@@ -212,3 +212,10 @@ AI usage: coordinator plus two delegated agents for engineering and footprint an
 **Summary:** Grouped Phase 1B figures, validation results and the serialized model under `figures/`, `results/` and `model/`, with a new folder README. Updated the reusable ML writer, both notebooks, report and live context links to the new paths.
 - **Validation:** Re-ran the ML writer and both notebooks; all 12 notebook code cells executed without stored errors. The 21 unit tests passed, report links resolve, `dvc status` is up to date and `git diff --check` passed. Fold metrics, assignments and target CSV bytes match the previous committed outputs.
 - **Decision:** Kept the feature eligibility configuration and main report at the package root so the dataset manifest and review entry point remain stable. No scientific method or dataset selection changed.
+
+### 2026-12-03 UTC | Coordinator | Add Ruff formatting and lint checks
+
+**Status:** Completed.
+**Summary:** Added Ruff to the project development dependencies and lockfile, configured Python 3.13 formatting and focused lint rules for Python files and notebooks, formatted the existing code, and documented commands in `README.md` and `AGENTS.md`. Preserved the pre-existing notebook 4 execution-count edit.
+- **Validation:** `uv run ruff check .` and `uv run ruff format --check .` pass; 21 unit tests pass; Phase 1B pipeline rebuilt successfully after source formatting. Fold assignments and validation metrics match the prior committed results. `dvc status` reports up to date; `git diff --check` passes.
+- **Reproducibility:** Regenerated Phase 1B manifest and validation summary so code hashes match the formatted modules. No Parquet DVC pointer changed.

@@ -103,7 +103,7 @@
       "capture_20": 0.8
     }
   ],
-  "runtime_seconds": 13.602010325999913,
+  "runtime_seconds": 12.593325598000092,
   "dataset_sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
   "method": "C=1 balanced logistic, standardization fitted inside training folds; no tuning; full unlabelled background; no calibrated probability",
   "additional_model": "Ten bagged logistic models per fold; fixed seeds 0-9; retain all training positives and sample up to 20 unlabelled cells per positive without replacement within each bag; average logits; no tuning",
@@ -121,7 +121,7 @@
     "sklearn_version": "1.9.1",
     "numpy_version": "2.5.5",
     "hashes": {
-      "src/geomine_iocg_prospectivity/spatial_ml.py": "0b4f8b5676b7a0fd0be459d397b537b4c31e888e967f882a77bcc39533191214",
+      "src/geomine_iocg_prospectivity/spatial_ml.py": "d71dc83aa4a0cf40bebb818dfd0aa5b1ec14e56b34bb885fe93593da58e39662",
       "data/processed/phase1b_cells.parquet": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
       "data/processed/phase1b_baseline.parquet": "b229528a6f194915de5f5f3ab8faffc00fc672286c7878ecfc18eb5902cd9551",
       "data/processed/phase1b_expert_comparison.parquet": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180"

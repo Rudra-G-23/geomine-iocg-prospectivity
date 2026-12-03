@@ -34,3 +34,16 @@ geomine-iocg-prospectivity = "geomine_iocg_prospectivity:main"
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+include = ["*.py", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "I"]

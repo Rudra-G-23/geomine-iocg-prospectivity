@@ -7,7 +7,7 @@
   ],
   "footprint": "union of all 31 input raster extents; complete core coverage at 25 subcell centres",
   "candidate_cells": 30678,
-  "coverage_helper_sha256": "b99adfe885c3723d1184ad9e214074bbbc4f2a87236c53b5afcf3fface20a5a1",
+  "coverage_helper_sha256": "f84614a33ac9147fe05ba3512985898795f2d020b1f96e7c73cbdd42ad95589e",
   "extent_sources": {
     "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1a_norm_int.tif": {
       "bounds": [
@@ -341,7 +341,7 @@
   },
   "feature_config": "docs/phases/p1/phase-b2/feature_eligibility.json",
   "feature_config_sha256": "daec157cbf208d6b481b44ac4faa7d329d9377fd31421b3a65af84b6825fdfab",
-  "code_sha256": "f27e8ced2f1df74cc1423ac81dbcb3a7f2d64266548f4f133d7dff475661d53d",
+  "code_sha256": "2d04edd8d2a114ee9cbbf8f885c60006b23dec71ff7ab34657e933a8e1933b7b",
   "inputs": {
     "data/raw/149917_01_1.xlsx": {
       "bytes": 1052874,

@@ -12,6 +12,8 @@
 - Use Polars for tabular analysis, Parquet and summaries; GDAL/OpenFileGDB, Rasterio, Pyogrio, GeoPandas, Shapely and PyProj where appropriate for GIS operations. GeoPandas/pandas or NumPy are acceptable at spatial library/model interfaces; explain the conversion. No dependency additions just for decoration.
 - Never invent layers, metadata, units, coordinates, counts, labels, measurements, model metrics or successful execution. Separate VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED and UNVERIFIED. Cite local paths, layer/field names, commands, source links and access dates. Unknown is a valid result.
 
+- For every Python or notebook change, run `uv run ruff format <changed files>` and `uv run ruff check <changed files>`. Before returning, run `uv run ruff format --check .` and `uv run ruff check .`; fix failures. Ruff configuration in `pyproject.toml` covers Python files and notebooks.
+
 ## Dataset lineage and versioning
 - Maintain `docs/data/DATA_LINEAGE.md` as the human-readable map of each `data/` dataset to its source and creating phase/stage. Mark lineage as VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED or UNVERIFIED; do not infer a creating stage from folder names alone.
 - Use DVC for dataset versions. Keep DVC metadata (`.dvc` files, `dvc.yaml`, `.dvc/config`) in Git and data contents in DVC storage. Configure and document a remote before adding large raw data; never silently create a second full-size local copy or claim version tracking is active when `dvc status` cannot verify it.

@@ -1,4 +1,5 @@
 """Run Phase 1B dataset, baseline, and spatial validation in order."""
+
 import os
 import subprocess
 import sys
