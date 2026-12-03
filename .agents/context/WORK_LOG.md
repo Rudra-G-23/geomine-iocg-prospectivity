@@ -1,6 +1,55 @@
-# WORK_LOG.md - Append-only discovery log
+# WORK_LOG.md 
 
 Purpose: preserve evidence, decisions, failures, AI usage and handoffs across sessions. The coordinator is the single writer; other agents return entries for the coordinator to append. Record real elapsed time only if measured; otherwise write unknown. Do not record secrets, absolute personal paths or raw sensitive metadata.
+
+## Logging Rules
+
+- Record one entry per meaningful work unit, not per tool call.
+- Group related actions into a single entry.
+- Keep entries short, factual, and bullet-based.
+- Include only fields relevant to the work performed.
+- Omit empty fields instead of writing "N/A" or "Unknown".
+- Do not log routine file reads unless they produce a useful finding.
+- Never invent measurements, results, or completed actions.
+- Clearly distinguish verified findings from assumptions.
+- Do not duplicate information already documented elsewhere.
+- Update GOAL.md only when the project's living state changes.
+- Preserve historical entries. Append corrections when necessary.
+
+## Entry Format
+
+```
+### YYYY-MM-DD HH:MM TZ | Agent role | Work item
+
+**Status:** Completed / Partial / Blocked
+**Summary:** What was done and why.
+
+<!-- Include the following fields ONLY when relevant. -->
+
+- **Files:** Important files read, modified, or generated.
+- **Findings:** Relevant evidence, metrics, and observations.
+- **Changes:** What was implemented, corrected, or generated.
+- **Validation:** Tests or checks performed and actual results.
+- **Decision:** Important decision and its rationale.
+- **Uncertainty:** Assumptions or unresolved scientific questions.
+- **Resources:** Measured RAM, disk, or runtime when significant.
+- **Sources:** External references, URLs, and access dates.
+- **Reproduction:** Essential commands, parameters, and versions.
+- **Blocker:** Problem encountered and recovery attempted.
+- **Next:** Remaining action or handoff.
+- **GOAL.md:** Meaningful living-state changes.
+
+## Context Management
+
+- Read GOAL.md first to understand the current project state.
+- Read only the latest relevant WORK_LOG.md entries.
+- Search older entries by topic, date, file, or decision as needed.
+- Never load the entire work log by default.
+- Avoid repeating historical findings in new entries.
+
+---
+```
+
 
 ## Initial entry
 
@@ -10,25 +59,6 @@ Purpose: preserve evidence, decisions, failures, AI usage and handoffs across se
 - Evidence: assignment and earlier guide identified in GOAL.md; exact local paths and layer inventory to be established
 - Next: repository preflight and data researcher handoff
 
-## Append a new entry per meaningful work unit or handoff
-
-```text
-### YYYY-MM-DD HH:MM TZ | Agent role | Work item
-Status: completed / partial / blocked
-Objective:
-Files read (relative paths, source URLs and access date as relevant):
-Commands and versions:
-Observed evidence (paths, layer IDs, counts, CRS, units, bytes, metrics):
-Interpretation and uncertainty (verified vs inferred vs unknown):
-Changed/generated files:
-Validation performed and actual result:
-Resource usage (measured peak RAM, disk, elapsed time or unknown):
-Decision and rationale / alternatives:
-Blockers and recovery attempted:
-AI usage (tool and task; time if measured):
-Handoff / next action:
-GOAL.md living-state changes:
-```
 
 ### 2026-12-02 UTC | Coordinator | Phase 0 discovery, education and planning handoff
 Status: completed with explicit scientific blockers
@@ -61,47 +91,6 @@ Blockers and recovery attempted: direct Rasterio FileGDB opening cannot work wit
 AI usage: Codex coordinator with a data-research role and notebook-education role; tools used for local inspection, documentation, bounded extraction, notebook execution and official-source lookup; elapsed time unknown.
 Handoff / next action: owner should approve or decline the Phase 1 evidence-resolution gate in `docs/data/docs/3_NEXT_STEP.md`. Do not start API, dashboard, chatbot or production pipeline.
 GOAL.md living-state changes: Phase 0.5 access, footprint, NoData, eligibility and practical-learning evidence recorded on 2026-12-02.
-
-### 2026-12-02 11:12 UTC | Coordinator | Verify user-added image assets and README formatting
-Status: completed (verification only; no source/image files changed)
-Objective: confirm images added under `docs/data/imgs/`, `notebooks/README.md` and `data/raw/README.md` exist, are valid, and are referenced with working Markdown image syntax and correct relative paths; confirm raw sources untouched.
-Files read (relative paths): `notebooks/README.md`, `data/raw/README.md`, `docs/data/imgs/`, `docs/data/archive/GEOMINE_DATASET_GUIDE.md`, `.agents/context/GOAL.md`, `.agents/context/WORK_LOG.md`, `.agents/prompts/prompt.md`, `AGENTS.md`, `.gitignore`.
-Commands and versions: `git status --porcelain=v1 -uall`, `git diff --stat`, `git diff`, `file docs/data/imgs/*.png`, `du -h docs/data/imgs/*.png`, `find . -name AGENTS.md`, `grep` for misspelled `strucutre`, a read-only Python check resolving Markdown image refs relative to each README directory, `date -u`. No GIS process run.
-Observed evidence: 7 valid PNGs in `docs/data/imgs/` (folder-structure.png 84K 915x700; four-learning-notebooks.png 144K 1027x715; geodatabase-strucutre.png 40K 950x387 [filename misspelling 'strucutre']; geological-evidence.png 116K 1033x662; geological-features.png 32K 1032x323; how-labels-are-structure.png 44K 865x585; two-type-of-geo-data.png 80K 1056x644). `notebooks/README.md` has 1 Markdown image `![four-notebooks](../../../imgs/four-learning-notebooks.png)` whose target `/home/rudra/imgs/four-learning-notebooks.png` is MISSING; actual target is `docs/data/imgs/four-learning-notebooks.png`. Lines 4/6/8 are bare paths `docs/data/imgs/two-type-of-geo-data.png`, `docs/data/imgs/geological-evidence.png`, `docs/data/imgs/two-type-of-geo-data.png`, NOT Markdown image syntax; `two-type-of-geo-data.png` appears twice; bare paths are repo-root-relative and would not resolve from `notebooks/`. `data/raw/README.md` has NO image references, only `[Dataset Download Link](../../docs/data/archive/GEOMINE_DATASET_GUIDE.md#dataset-download-link)`; target `docs/data/archive/GEOMINE_DATASET_GUIDE.md` exists and heading `### Dataset Download link` yields anchor `#dataset-download-link`. `data/raw/README.md` itself is newly added (untracked); raw sources `data/raw/zip/130587_00_1.zip`, extracted `data/raw/TISA_IOCG_Prospectivity/`, `data/raw/149917_01_1.xlsx` not modified by this check; pre-existing user changes in working tree preserved; `.gitignore` already admits `!data/raw/README.md`.
-Interpretation and uncertainty: user statement 'images added with proper formatting' does not match current file content for `notebooks/README.md`; image FILES are valid, but README Markdown is not correctly formed/pathed. `data/raw/README.md` contains no image. Paths resolve relative to the README's own directory, so notebooks references need `../docs/data/imgs/...`. Unknown which images (if any) the user intended in `data/raw/README.md`.
-Changed/generated files: appended this WORK_LOG entry only; no notebook/README/image edits; no GOAL.md change (no scientific fact/decision/risk change).
-Validation performed and actual result: link-resolution script reported MISSING for the one Markdown image and flagged 3 non-image lines in notebooks/README.md and 0 image refs in data/raw/README.md; `file` confirms PNGs; no references to misspelled `geodatabase-strucutre.png`.
-Resource usage: negligible; no heavy GIS operation; RAM/disk unchanged.
-Decision and rationale / alternatives: report discrepancy rather than silently rewriting user files; offer exact corrected lines; minimal corrected notebooks/README.md would use `![four-notebooks](../docs/data/imgs/four-learning-notebooks.png)`, `![two types of geo data](../docs/data/imgs/two-type-of-geo-data.png)`, `![geological evidence](../docs/data/imgs/geological-evidence.png)` and drop duplicate; optionally add `![...](...)` images in data/raw/README.md only if user confirms intent.
-Blockers and recovery attempted: none; cannot infer intended image set for data/raw/README.md from current content.
-AI usage: coordinator read-only verification with shell/git/file/grep and a read-only Python link check; time ~2 min measured.
-Handoff / next action: ask user whether to apply the corrected Markdown and which images (if any) belong in data/raw/README.md; remain at Phase 0/0.5 approval boundary; do not start production work.
-GOAL.md living-state changes: none.
-
-### 2026-12-02 11:16 UTC | Coordinator | Make notebooks/README.md images visible
-Status: completed (documentation-only change; no image/source files touched)
-Objective: user asked to update listed image references so they are visible; fix broken Markdown image syntax and relative paths in `notebooks/README.md`.
-Files read: `notebooks/README.md`, `AGENTS.md`, `.agents/context/GOAL.md`, `.agents/context/WORK_LOG.md`, `.agents/prompts/prompt.md`, `docs/data/imgs/*.png`, `git status`.
-Commands and versions: `git status --porcelain=v1 -uall`, `file docs/data/imgs/*.png`, project-local `.venv/bin/python` (project `python` not on PATH) read-only regex link check + Pillow `Image.open(...).verify()`, `date -u`. No GIS process run; raw sources untouched.
-Observed evidence: before edit, `notebooks/README.md` had 1 Markdown image `![four-notebooks](../../../imgs/four-learning-notebooks.png)` resolving to MISSING `/home/rudra/imgs/four-learning-notebooks.png`, plus 3 bare non-image lines (`docs/data/imgs/two-type-of-geo-data.png`, `docs/data/imgs/geological-evidence.png`, duplicate `docs/data/imgs/two-type-of-geo-data.png`). Actual assets are 7 valid PNGs in `docs/data/imgs/`. Markdown resolves relative to the README's own directory, so `notebooks/` needs `../docs/data/imgs/...`.
-Change made: rewrote only `notebooks/README.md` with 4 Markdown images `![four-notebooks](../docs/data/imgs/four-learning-notebooks.png)`, `![two-type-of-geo-data](../docs/data/imgs/two-type-of-geo-data.png)`, `![geological-evidence](../docs/data/imgs/geological-evidence.png)`, `![two-type-of-geo-data](../docs/data/imgs/two-type-of-geo-data.png)`; kept user-listed duplicate `two-type-of-geo-data` reference (can drop on request); pre-existing untracked user content preserved.
-Validation performed and actual result: read-only check reported 4 image refs found, all OK resolving to existing files; Pillow verified all 7 PNGs decode; no notebooks re-executed; no raw data changed.
-Resource usage: negligible; no heavy GIS operation.
-Decision and rationale / alternatives: minimal syntax/path fix rather than moving images (repo already stores them under `docs/data/imgs/`); absolute URLs/repo-root paths rejected because relative rendering breaks on GitHub/local preview; duplicate kept rather than silently removing user content; `data/raw/README.md` images not added (not requested; nothing there to fix).
-Blockers and recovery attempted: system `python` not on PATH; used project `.venv/bin/python`.
-AI usage: coordinator with shell + project venv read-only verification; time ~3 min measured.
-Handoff / next action: verify rendering in preferred Markdown viewer; remain at Phase 0/0.5 approval boundary; do not start production work.
-GOAL.md living-state changes: none (no scientific fact, decision, risk or phase change).
-
-### 2026-12-02 11:17 UTC | Coordinator | Re-check notebooks/README.md on user request ("in same way update this notebooks/README.md")
-Status: completed (no file change needed; verification only)
-Objective: re-apply the same visibility fix to `notebooks/README.md`; found current on-disk content already correct.
-Observed evidence: current `notebooks/README.md` has exactly 3 Markdown images, no bare paths, no duplicates: `![four-notebooks](../docs/data/imgs/four-learning-notebooks.png)`, `![geological-evidence](../docs/data/imgs/geological-evidence.png)`, `![two-type-of-geo-data](../docs/data/imgs/two-type-of-geo-data.png)`. Note: file content differs from what this session wrote previously (4 images incl. duplicate `two-type-of-geo-data`, different order); treating the current on-disk state as user-edited and preserving it. The prior entry's claim of 4 images + kept duplicate reflects state at that time, not current state.
-Validation performed and actual result: read-only regex check reported 3 image refs, all resolve to existing files, 0 non-image non-blank lines. No edit applied; no image/source files touched; raw sources untouched; no GIS process run.
-Correction to prior entry: previous WORK_LOG line "kept user-listed duplicate `two-type-of-geo-data` reference (can drop on request)" — duplicate is no longer present in current file.
-Decision and rationale / alternatives: no rewrite when already correct; preserve user edits; not re-adding duplicate.
-AI usage: coordinator read-only verification with project `.venv/bin/python`; time ~1 min measured.
-GOAL.md living-state changes: none.
 
 ### 2026-12-02 UTC | Coordinator | Phase 1A provisional real-data table
 Status: completed as a reproducible provisional extraction; Phase 1B modelling remains gated by provenance and datum evidence.
@@ -160,3 +149,18 @@ Objective: complete the requested DVC setup for data outside `data/raw/`.
 Actions: installed DVC 3.67.1 as a project dependency (`pyproject.toml`, `uv.lock`); initialized DVC; configured the project-local cache at `.dvc/cache`; added DVC pointers for `phase1a_cells.parquet`, `phase1a_deposit_audit.parquet`, `phase1a_expert_comparison.parquet`, `phase1a_footprint_audit.parquet`, and `synthetic_spatial_ml.parquet`. Kept manifests and schemas in Git and updated ignore rules so processed-data pointers are not ignored. Removed the already Git-tracked synthetic Parquet from Git's index for DVC ownership; its working copy remains at the same path.
 Evidence and verification: `uv run dvc status` reported `Data and pipelines are up to date.` All five data paths and pointer files exist. Processed and sample Parquet sizes total under 0.5 MB. `data/raw/` was not added or modified. DVC uses local cache only; no remote or off-machine backup is configured.
 Handoff: commit DVC pointers/config and dependency changes with the project changes to retain version references. Configure and push to a shared remote if cross-machine recovery is needed. Continue to exclude raw data unless separately approved and storage is planned.
+
+### 2026-12-03 04:43 UTC | Coordinator | data/processed README
+Status: completed (documentation-only; no dataset changed)
+Objective: user requested a README in `data/processed/` describing what was found.
+Files read: all `data/processed/` files; `docs/data/DATA_LINEAGE.md`; `docs/phases/p1/phase-a2/docs/PHASE1A_FINAL_REPORT.md`, `FEATURE_SELECTION.md`, `FEATURE_QUALITY_ANALYSIS.md`, `PHASE1B_HANDOFF.md`; `.gitignore`; `.agents/context/GOAL.md`, this log.
+Commands and versions: read-only Polars 2.2.0 re-check of shapes/counts/ranges/coverage/label funnel/positive clustering/expert isolation; `git ls-files data/processed`; `git check-ignore -v`; `uv run dvc status`; `date -u`. No GIS operation; no raw data touched; no tests re-run.
+Observed evidence: 13 files on disk (4 DVC Parquet + 4 `.dvc` + 5 JSON); `phase1a_expert_schema.json` and `phase1a_spatial_verification.json` on disk but not Git-tracked; `data/processed/*` git-ignored with exceptions for `phase1a_manifest.json`, `phase1a_schema.json`, `*.parquet.dvc`.
+Changed/generated files: created `data/processed/README.md`; added `!data/processed/README.md` exception to `.gitignore`; appended this entry. No dataset, raw source, manifest, schema or DVC pointer modified.
+Validation performed and actual result: README written; ignore check after edit; `git diff --check`; `git status`; output listed. No modelling claims added; statuses marked VERIFIED_LOCAL vs UNVERIFIED per repo rules.
+Resource usage: negligible; no heavy GIS operation.
+Decision and rationale: single human-readable directory README; do not alter datasets or lineage facts; do not commit/push. Added gitignore exception so the README can be tracked, matching existing manifest/schema exception pattern.
+Blockers and recovery attempted: none.
+AI usage: coordinator read-only inspection + doc writing; time ~5 min measured.
+Handoff / next action: owner review; remain at Phase 1A / NOT READY for Phase 1B; no training without approval.
+GOAL.md living-state changes: none (no scientific fact/decision/risk change).

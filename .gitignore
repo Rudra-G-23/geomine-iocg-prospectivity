@@ -9,6 +9,7 @@ data/raw/*
 
 # Rebuilt local Phase 1A data and private deposit audit
 data/processed/*
+!data/processed/README.md
 !data/processed/phase1a_manifest.json
 !data/processed/phase1a_schema.json
 !data/processed/*.parquet.dvc
