@@ -46,3 +46,13 @@ For every new or changed dataset, record:
 - manifest/schema and verification result, including DVC status once configured.
 
 Unknown provenance stays marked UNVERIFIED. Do not silently upgrade a provisional table to an approved modelling dataset.
+
+## Phase 1B frozen modelling dataset (2026-12-03)
+
+VERIFIED_LOCAL: `python -m geomine_iocg_prospectivity.phase1b_dataset` creates `data/processed/phase1b_cells.parquet`, `phase1b_deposit_audit.parquet`, and `phase1b_expert_comparison.parquet`; accompanying `phase1b_manifest.json`, `phase1b_schema.json` and `phase1b_expert_schema.json` identify source hashes, configuration, builder and coverage-helper hashes, extent geometry metadata and output hashes. The full union of all 31 input raster extents is the candidate footprint, without a brief-rectangle or TISA clip. Retained cells have valid area means and all 25 nearest-neighbour 1 km subcell samples in the four predeclared core criteria. This sampled coverage rule is not exact full-area support. Original Phase 1A TISA products and datum sensitivity outputs remain intact.
+
+The frozen result contains 30,380 equal-area 5 km cells, 25 positive cells from 27 covered records (17 Tennant Creek-type and ten Ernest Henry-type), across 12 positive-bearing 50 km blocks. Other cells are unlabelled. GDA94 remains a provisional workbook datum. The audit retains all numeric-coordinate IOCG workbook records, including outside-footprint records; `in_modelling_coverage` identifies the selected population. Feature selection and all 31 criterion decisions are in `docs/phases/p1/phase-b2/feature_eligibility.json`. GA assessment outputs are comparison-only. Three new Parquet pointers use the existing local DVC cache; no shared remote or cross-machine retrieval is claimed. Raw sources remain unchanged.
+
+## Phase 1B scoring and validation artifacts (2026-12-03)
+
+VERIFIED_LOCAL: `python -m geomine_iocg_prospectivity.baseline` reads the frozen `phase1b_cells.parquet`, divides S6/D3/P3/T1b1 by 1000 and writes `phase1b_baseline.parquet` with four component scores and the equal-weight geometric score. `python -m geomine_iocg_prospectivity.spatial_ml` reads the frozen cells, baseline and comparison Parquets, then writes `phase1b_predictions.parquet` and `phase1b_folds.parquet`. These three files have DVC pointers in the local cache. The [Phase 1B report](../phases/p1/phase-b2/PHASE1B_REPORT.md) and `validation_summary.json` record the actual model settings, source hashes, seed, folds and results. The model pickle, metrics CSVs, figures and target CSV are phase report artifacts in Git. They are derived from Phase 1B data, not raw inputs. No shared DVC remote is configured, so `dvc status` verifies only local state.

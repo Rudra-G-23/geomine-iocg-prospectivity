@@ -194,3 +194,14 @@ Decision and rationale: propose regional valid-data footprint because it reflect
 Outputs: `docs/phases/p1/phase-b1/PHASE1B_PLAN.md`, `FOOTPRINT_COMPARISON.md`, bounded analysis script, JSON and block CSV; Phase 1A engineering, manifest/schema, documentation and test repairs; updated GOAL living state and this appended log. Existing user changes to `data/processed/README.md`, prompt files and notebooks were preserved; no commit, push, raw modification or large download.
 Remaining decisions: owner approval of the regional footprint, sampled coverage rule and conditional feature eligibility. Source-level parent provenance and workbook datum remain disclosed uncertainties. Before modelling, freeze input versions and proposed folds, then run regional extraction and test actual shared support. DVC local cache is not cross-machine storage.
 AI usage: coordinator plus two delegated agents for engineering and footprint analysis; elapsed time not measured.
+
+### 2026-12-03 UTC | Coordinator | Phase 1B modelling and validation
+
+**Status:** Completed for owner review.
+**Summary:** Followed `.agents/prompts/p1/04-prompt-phase-b2.md` and recorded Abhirup's reviewer clarifications verbatim in `docs/phases/p1/phase-b2/SCIENTIFIC_DECISIONS.md` and GOAL living state. Built the full input-raster footprint with four geological criteria, retained the polygon reference, and ran geometric baseline, regional logistic and bagged logistic validation against a fixed GA expert map.
+- **Findings:** 30,380 cells; 27 covered IOCG records, 25 positive cells; 12 positive-bearing blocks. Baseline zeroes 29,319 cells, 19 positives. Logistic AUC west/east 0.447/0.474; bagged 0.595/0.774. Detailed fold captures, curves and limitations are in `docs/phases/p1/phase-b2/PHASE1B_REPORT.md`.
+- **Outputs:** Phase 1B Parquets, manifests, schema, DVC pointers, model pickle, two executed notebooks, figures, 20 spaced greenfield candidates and report. Raw inputs unchanged.
+- **Reproduction:** `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 POLARS_MAX_THREADS=2 .venv/bin/python scripts/run_phase1b.py`; provenance and hashes in `data/processed/phase1b_manifest.json` and phase report `validation_summary.json`.
+- **Uncertainty:** workbook coordinate datum, source-level feature provenance, regional/subtype confounding, sparse positives, zero-veto proxy failure, exact fractional raster coverage and cross-machine DVC retrieval remain unresolved.
+- **Validation:** 21 unit tests passed; both new notebooks executed all code cells with no stored errors; `dvc status` up to date and `git diff --check` passed.
+- **Next:** Owner reviews scientific findings before production API/UI/analyst development.

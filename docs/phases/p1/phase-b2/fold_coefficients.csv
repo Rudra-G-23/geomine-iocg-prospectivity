@@ -1,0 +1,9 @@
+fold,feature,standardized_coefficient
+west,source_s6,6.818060398101807
+west,driver_d3,2.6554598808288574
+west,pathway_p3,2.2080094814300537
+west,trap_t1b1,0.6393826007843018
+east,source_s6,-7.342168807983398
+east,driver_d3,1.7133638858795166
+east,pathway_p3,2.0816259384155273
+east,trap_t1b1,0.4287627637386322

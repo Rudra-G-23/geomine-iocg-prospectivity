@@ -240,3 +240,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Phase 1B reproducibility metadata
+!data/processed/phase1b_manifest.json
+!data/processed/phase1b_schema.json
+!data/processed/phase1b_expert_schema.json

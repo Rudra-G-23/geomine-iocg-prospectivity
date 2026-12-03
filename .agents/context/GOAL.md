@@ -46,6 +46,16 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 
 ## Living state (coordinator may update from verified evidence)
 
+- 2026-12-03 Phase 1B review checkpoint: full input-raster footprint yields 30,380 cells, 27 covered IOCG records and 25 positive cells across 12 positive-bearing blocks. Four selected geological proxies form a frozen table. Multiplicative baseline zeroes 29,319 cells including 19 positives. Regional logistic AUC is 0.447 west / 0.474 east; bagged logistic 0.595 / 0.774. See `docs/phases/p1/phase-b2/PHASE1B_REPORT.md` and `validation_summary.json` for full shared-support metrics. Two notebooks executed. Dataset, baseline, predictions and folds have DVC pointers in local cache, no remote. This entry supersedes historical Phase 1B gates below; API/UI/analyst still await review.
+
+- 2026-12-03 Phase B2 authorized and in progress. Reviewer decisions supplied verbatim by the owner:
+
+1. "Use the full study area covered by the input rasters, not just the TISA polygon, so the Ernest Henry-type deposits are included. Note your footprint choice and the deposit counts in your report."
+
+2. "Yes. GA's input and proxy rasters are fair to use as features; only GA's component and final prospectivity maps are excluded. If you think any input layer may carry deposit knowledge, flag it and explain how you handled it."
+
+  This supersedes historical training gates below. See `docs/phases/p1/phase-b2/SCIENTIFIC_DECISIONS.md`. Production API/UI/analyst work remains outside scope.
+
 - 2026-12-03 workbook EDA: `notebooks/Australian_Mineral_Deposits_EDA.ipynb` now reads `data/raw/149917_01_1.xlsx` directly and links to the guide's download section. Its 41 code cells executed in the project Python 3.13 environment with Polars 2.2.0 and zero stored errors; source SHA-256 is `615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca`. The embedded workbook was removed. This is exploratory analysis only; Phase 1B training remains gated.
 
 - 2026-12-03 Phase B1 planning: engineering closure rebuilt the Phase 1A reference with unchanged main Parquet hash; ten tests pass and `uv run dvc status` reports up to date for locally cached derived data. The single extraction configuration still grants no training permission. Regional brief-box coverage analysis proposes 30,380 5 km cells (759,500 km2), with 27 IOCG records in 25 unique cells across 12 positive-bearing 50 km blocks; the supplied polygon has 17,830 cells, 16 records and 14 unique positive cells across four blocks. The regional rule requires valid S6/D3/P3/T1b1 area means and 25 sampled valid locations per cell; it is sampled support, not exact full-area coverage. See `docs/phases/p1/phase-b1/PHASE1B_PLAN.md` and `FOOTPRINT_COMPARISON.md`. The proposed core S6/D3/P3/T1b1 eligibility is risk-based and still requires owner approval. No real-data model fitted, no remote DVC store, and Phase 1B modelling remains gated.

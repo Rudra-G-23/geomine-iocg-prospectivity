@@ -1,4 +1,15 @@
-# `data/processed/` — Phase 1A provisional outputs
+# Phase 1B current modelling outputs
+
+`phase1b_cells.parquet` is the 30,380-cell, 5 km EPSG:3577 frozen geological table: four selected predictors, explicit coverage flags and 25 known positive cells. `phase1b_deposit_audit.parquet` records deposit snapping and coverage, while `phase1b_expert_comparison.parquet` contains GA maps for comparison only. `phase1b_baseline.parquet`, `phase1b_predictions.parquet` and `phase1b_folds.parquet` contain scores and validation assignments. The adjacent manifest/schema JSONs and [Phase 1B report](../../docs/phases/p1/phase-b2/PHASE1B_REPORT.md) explain provenance, methods and limitations. Their `.dvc` files track Parquet versions in a local cache; no remote is configured. The Phase 1A files below remain the original polygon reference.
+
+# `data/processed/` - Phase 1A and Phase 1B outputs
+
+## Current Phase 1B dataset
+
+Reviewer-approved Phase 1B supersedes the historical Phase 1A training gate below. `phase1b_cells.parquet` contains 30,380 complete-coverage 5 km cells, 25 positive cells and four permitted geological core predictors. `phase1b_deposit_audit.parquet` records 27 covered IOCG records (17 Tennant Creek-type and ten Ernest Henry-type); use `in_modelling_coverage` to identify these among the national IOCG audit. `phase1b_expert_comparison.parquet` is isolated comparison-only evidence. The manifest and two schemas record inputs, code hashes, footprint and output roles. The full raster extent is used with four-core sampled support; the original TISA products remain available for sensitivity comparison. See `docs/phases/p1/phase-b2/feature_eligibility.json` and `docs/data/DATA_LINEAGE.md` for decisions and reproducibility. DVC stores these derived tables locally; there is no shared remote.
+
+## Historical Phase 1A description
+
 
 ## In plain language
 
@@ -18,7 +29,7 @@ This folder matters because it makes the data used for later analysis inspectabl
 For exact filenames, counts, columns, provenance, caveats, and use guidance, see the inventory and sections below. The source data remains in `data/raw/`; the lineage map is `docs/data/DATA_LINEAGE.md`.
 
 > **STATUS: PROVISIONAL, NOT APPROVED TRAINING DATA.**
-> Everything in this directory is output of the **Phase 1A provisional real-data extraction stage**
+> The `phase1a_*` files are outputs of the **Phase 1A provisional real-data extraction stage**
 > (`src/geomine_iocg_prospectivity/phase1a.py`, run as
 > `OMP_NUM_THREADS=1 POLARS_MAX_THREADS=2 .venv/bin/python -m geomine_iocg_prospectivity.phase1a`).
 > The project verdict is **"NOT READY for Phase 1B"** (`docs/phases/p1/phase-a2/docs/PHASE1A_FINAL_REPORT.md`):
