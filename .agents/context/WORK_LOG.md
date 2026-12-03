@@ -205,3 +205,10 @@ AI usage: coordinator plus two delegated agents for engineering and footprint an
 - **Uncertainty:** workbook coordinate datum, source-level feature provenance, regional/subtype confounding, sparse positives, zero-veto proxy failure, exact fractional raster coverage and cross-machine DVC retrieval remain unresolved.
 - **Validation:** 21 unit tests passed; both new notebooks executed all code cells with no stored errors; `dvc status` up to date and `git diff --check` passed.
 - **Next:** Owner reviews scientific findings before production API/UI/analyst development.
+
+### 2026-12-03 UTC | Coordinator | Organize Phase 1B review package
+
+**Status:** Completed.
+**Summary:** Grouped Phase 1B figures, validation results and the serialized model under `figures/`, `results/` and `model/`, with a new folder README. Updated the reusable ML writer, both notebooks, report and live context links to the new paths.
+- **Validation:** Re-ran the ML writer and both notebooks; all 12 notebook code cells executed without stored errors. The 21 unit tests passed, report links resolve, `dvc status` is up to date and `git diff --check` passed. Fold metrics, assignments and target CSV bytes match the previous committed outputs.
+- **Decision:** Kept the feature eligibility configuration and main report at the package root so the dataset manifest and review entry point remain stable. No scientific method or dataset selection changed.

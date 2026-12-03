@@ -90,7 +90,11 @@ def run():
     started = time.monotonic()
     data = ROOT/'data/processed'
     out = ROOT/'docs/phases/p1/phase-b2'
-    out.mkdir(exist_ok=True, parents=True)
+    figures = out / 'figures'
+    results = out / 'results'
+    models = out / 'model'
+    for directory in (figures, results, models):
+        directory.mkdir(exist_ok=True, parents=True)
     frame = pl.read_parquet(data/'phase1b_cells.parquet')
     base = pl.read_parquet(data/'phase1b_baseline.parquet')
     expert = pl.read_parquet(data/'phase1b_expert_comparison.parquet').select('cell_id', 'expert_iocg_final')
@@ -123,13 +127,13 @@ def run():
     for i, feature in enumerate(FEATURES):
         predicted = predicted.with_columns(pl.Series('contribution_'+feature, scaled[:,i]*full[-1].coef_[0,i]))
     predicted.write_parquet(data/'phase1b_predictions.parquet')
-    with (out/'logistic_model.pkl').open('wb') as stream:
+    with (models/'logistic_model.pkl').open('wb') as stream:
         pickle.dump(full,stream)
-    pl.DataFrame(rows).write_csv(out/'validation_metrics.csv')
-    pl.DataFrame(curves).write_csv(out/'success_curves.csv')
-    pl.DataFrame(coefficients).write_csv(out/'fold_coefficients.csv')
+    pl.DataFrame(rows).write_csv(results/'validation_metrics.csv')
+    pl.DataFrame(curves).write_csv(results/'success_curves.csv')
+    pl.DataFrame(coefficients).write_csv(results/'fold_coefficients.csv')
     predicted.select('cell_id','spatial_block_id','x_m','y_m','known_iocg','fold').write_parquet(data/'phase1b_folds.parquet')
-    predicted.filter(pl.col('known_iocg')).sort('ml_percentile').write_csv(out/'known_deposit_cell_scores.csv')
+    predicted.filter(pl.col('known_iocg')).sort('ml_percentile').write_csv(results/'known_deposit_cell_scores.csv')
     audit = pl.read_parquet(data/'phase1b_deposit_audit.parquet')
     import pandas as pd
     from pyproj import Transformer
@@ -147,18 +151,18 @@ def run():
             selected.append(int(i))
         if len(selected)==20:
             break
-    predicted.with_columns(pl.Series('nearest_known_iocg_m',distances))[selected].with_row_index('rank',offset=1).with_columns(pl.lit('High full-data logistic rank driven by permitted geological proxy combination; inspect source, energy, pathway and trap values').alias('reason')).write_csv(out/'greenfield_targets.csv')
+    predicted.with_columns(pl.Series('nearest_known_iocg_m',distances))[selected].with_row_index('rank',offset=1).with_columns(pl.lit('High full-data logistic rank driven by permitted geological proxy combination; inspect source, energy, pathway and trap values').alias('reason')).write_csv(results/'greenfield_targets.csv')
     for column, title in [('ml_percentile','Full-data logistic ranking (not held-out validation)'),('expert_iocg_final','Fixed GA expert comparison'),('oof_logit','Held-out logits: scales differ between regions')]:
-        map_plot(predicted,column,out/(column+'.png'),title)
-    map_plot(predicted.with_columns((pl.col('fold')=='east').cast(pl.Int8).alias('fold_number')),'fold_number',out/'spatial_folds.png','Two regional folds; 50 km training boundary buffer')
+        map_plot(predicted,column,figures/(column+'.png'),title)
+    map_plot(predicted.with_columns((pl.col('fold')=='east').cast(pl.Int8).alias('fold_number')),'fold_number',figures/'spatial_folds.png','Two regional folds; 50 km training boundary buffer')
     low = predicted.filter(pl.col('known_iocg')).sort('ml_percentile').head(10)
     fig, ax = plt.subplots(figsize=(8,5))
     ax.scatter(predicted['x_m'].to_numpy()/1000,predicted['y_m'].to_numpy()/1000,s=1,color='lightgray',rasterized=True)
     ax.scatter(low['x_m'].to_numpy()/1000,low['y_m'].to_numpy()/1000,c=low['ml_percentile'].to_numpy(),vmin=0,vmax=100,cmap='magma',s=45,edgecolors='black')
     ax.set(xlabel='Easting (km, EPSG:3577)',ylabel='Northing (km)',title='Ten known positive cells with lowest full-data ML percentiles',aspect='equal')
-    fig.tight_layout();fig.savefig(out/'low_score_known_deposits.png',dpi=150);plt.close(fig)
+    fig.tight_layout();fig.savefig(figures/'low_score_known_deposits.png',dpi=150);plt.close(fig)
     rank_ga = pl.Series(frame['expert_iocg_final']).rank('average').to_numpy()/common.sum()*100
-    map_plot(predicted.with_columns(pl.Series('rank_difference',percentile-rank_ga)),'rank_difference',out/'ml_ga_difference.png','ML minus GA full-map percentile')
+    map_plot(predicted.with_columns(pl.Series('rank_difference',percentile-rank_ga)),'rank_difference',figures/'ml_ga_difference.png','ML minus GA full-map percentile')
     fig, axes=plt.subplots(1,2,figsize=(11,4))
     c=pl.DataFrame(curves)
     for ax,name in zip(axes,['west','east']):
@@ -166,20 +170,20 @@ def run():
             sub=c.filter((pl.col('fold')==name)&(pl.col('model')==label))
             ax.plot(sub['area_fraction'],sub['capture'],label=label)
         ax.plot([0,1],[0,1],color='gray',linestyle=':');ax.set(title=name,xlabel='Fraction of shared evaluated area',ylabel='Fraction of positive cells captured');ax.legend()
-    fig.tight_layout();fig.savefig(out/'success_curves.png',dpi=150);plt.close(fig)
+    fig.tight_layout();fig.savefig(figures/'success_curves.png',dpi=150);plt.close(fig)
     fig,ax=plt.subplots(figsize=(8,4))
     for index,name in enumerate(['west','east']):
         vals=[r['auc_positive_vs_unlabelled'] for r in rows if r['fold']==name]
         ax.bar(np.arange(4)+index*.35,vals,.35,label=name)
-    ax.set_xticks(np.arange(4)+.175,['Logistic','Bagged logistic','Geological baseline','GA expert']);ax.set(ylabel='AUC against unlabelled',ylim=(0,1));ax.legend();fig.tight_layout();fig.savefig(out/'model_comparison.png',dpi=150);plt.close(fig)
+    ax.set_xticks(np.arange(4)+.175,['Logistic','Bagged logistic','Geological baseline','GA expert']);ax.set(ylabel='AUC against unlabelled',ylim=(0,1));ax.legend();fig.tight_layout();fig.savefig(figures/'model_comparison.png',dpi=150);plt.close(fig)
     fig,ax=plt.subplots(figsize=(8,4))
     for name in ['west','east']:
         ax.plot(FEATURES,[r['standardized_coefficient'] for r in coefficients if r['fold']==name],marker='o',label=name)
-    ax.axhline(0,color='gray');ax.set(ylabel='Coefficient per training standard deviation',title='Regional coefficient instability');ax.legend();fig.tight_layout();fig.savefig(out/'feature_contributions.png',dpi=150);plt.close(fig)
+    ax.axhline(0,color='gray');ax.set(ylabel='Coefficient per training standard deviation',title='Regional coefficient instability');ax.legend();fig.tight_layout();fig.savefig(figures/'feature_contributions.png',dpi=150);plt.close(fig)
     summary={'folds':fold_records,'metrics':rows,'runtime_seconds':time.monotonic()-started,'dataset_sha256':hashlib.sha256((data/'phase1b_cells.parquet').read_bytes()).hexdigest(),'method':'C=1 balanced logistic, standardization fitted inside training folds; no tuning; full unlabelled background; no calibrated probability','additional_model':'Ten bagged logistic models per fold; fixed seeds 0-9; retain all training positives and sample up to 20 unlabelled cells per positive without replacement within each bag; average logits; no tuning','tie_rule':'Fractional expected capture at exact area budget; uniform within boundary tie','target_exclusion_deposit_count':len(locations),'target_rule':'At least 10 km from every coordinate-valid workbook deposit across all commodities, at least 20 km between centroid targets; full-data ranking, not validated discoveries'}
     import sklearn
     summary['model_manifest'] = {'feature_order':FEATURES,'intercept':float(full[-1].intercept_[0]),'sklearn_version':sklearn.__version__,'numpy_version':np.__version__,'hashes':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),data/'phase1b_cells.parquet',data/'phase1b_baseline.parquet',data/'phase1b_expert_comparison.parquet']}}
-    (out/'validation_summary.json').write_text(json.dumps(summary,indent=2))
+    (results/'validation_summary.json').write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':

@@ -46,7 +46,7 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 
 ## Living state (coordinator may update from verified evidence)
 
-- 2026-12-03 Phase 1B review checkpoint: full input-raster footprint yields 30,380 cells, 27 covered IOCG records and 25 positive cells across 12 positive-bearing blocks. Four selected geological proxies form a frozen table. Multiplicative baseline zeroes 29,319 cells including 19 positives. Regional logistic AUC is 0.447 west / 0.474 east; bagged logistic 0.595 / 0.774. See `docs/phases/p1/phase-b2/PHASE1B_REPORT.md` and `validation_summary.json` for full shared-support metrics. Two notebooks executed. Dataset, baseline, predictions and folds have DVC pointers in local cache, no remote. This entry supersedes historical Phase 1B gates below; API/UI/analyst still await review.
+- 2026-12-03 Phase 1B review checkpoint: full input-raster footprint yields 30,380 cells, 27 covered IOCG records and 25 positive cells across 12 positive-bearing blocks. Four selected geological proxies form a frozen table. Multiplicative baseline zeroes 29,319 cells including 19 positives. Regional logistic AUC is 0.447 west / 0.474 east; bagged logistic 0.595 / 0.774. See `docs/phases/p1/phase-b2/PHASE1B_REPORT.md` and `results/validation_summary.json` for full shared-support metrics. Two notebooks executed. Dataset, baseline, predictions and folds have DVC pointers in local cache, no remote. This entry supersedes historical Phase 1B gates below; API/UI/analyst still await review.
 
 - 2026-12-03 Phase B2 authorized and in progress. Reviewer decisions supplied verbatim by the owner:
 
