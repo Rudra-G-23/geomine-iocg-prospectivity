@@ -4,7 +4,7 @@
 
 Build a reproducible, explainable, CPU-friendly IOCG mineral prospectivity prototype for the Tennant Creek-Mount Isa region of northern Australia. An exploration geologist needs to know where to explore next, why a cell ranks high or low, how much to trust the result, and what the data can answer in plain language. A score is a relative ranking, not a probability of an orebody, a reserve estimate, or proof of discovery.
 
-**Track:** AI/ML (proposed; confirm in final README). **Current phase:** Phase 0, discovery and education. **Owner environment:** 8 GB RAM WSL/Linux laptop, CPU, no paid services. The brief's reference is 16 GB RAM, about 25-30 focused hours over seven days, full pipeline under 30 minutes on that reference machine. Do not promise that performance on 8 GB before measurement. Prefer correctness and an honest smaller working prototype over stretch goals.
+**Track:** AI/ML (proposed; confirm in final README). **Current phase:** Phase 2, explanation and API, explicitly authorized by the owner on 2026-12-04. **Owner environment:** 8 GB RAM WSL/Linux laptop, CPU, no paid services. The brief's reference is 16 GB RAM, about 25-30 focused hours over seven days, full pipeline under 30 minutes on that reference machine. Do not promise that performance on 8 GB before measurement. Prefer correctness and an honest smaller working prototype over stretch goals.
 
 ## Authoritative inputs
 
@@ -45,6 +45,8 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 - Coordinator reports what actually worked, updates living state, and stops for owner approval.
 
 ## Living state (coordinator may update from verified evidence)
+
+- 2026-12-04 Phase 2 authorization: owner requested a new branch from `feat/data-pipeline` and directed implementation of `.agents/prompts/p2/01-prompt-phase-2.md`; branch `feat/phase-2-api` was created from that branch. E2 remains the selected development serving ranking, with `phase-b3-v1` config and 30,380 B3 cells. Phase 2 API and explanation implementation is complete: 36 tests pass, Ruff format/check pass, and local DVC status is up to date. Dockerfile exists but image build is untested. The map and AI analyst remain future work. See `docs/phases/p2/` for the current contract and handoff.
 
 - 2026-12-04 processed-data layout: derived files now live under `data/processed/phase-1a/`, `phase-1b/` and `phase-b3/` according to their creating phase. DVC pointer paths moved with their unchanged Parquet contents. Active code, notebooks and current lineage point to the new layout; original manifests retain historical flat output keys. See `data/processed/README.md` and the latest WORK_LOG entry.
 

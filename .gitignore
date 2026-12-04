@@ -21,6 +21,7 @@ data/processed/phase-b3/*
 !data/processed/phase-1a/*.parquet.dvc
 !data/processed/phase-1b/*.parquet.dvc
 !data/processed/phase-b3/*.parquet.dvc
+!data/processed/phase-b3/phase2_distance_manifest.json
 
 
 # Byte-compiled / optimized / DLL files

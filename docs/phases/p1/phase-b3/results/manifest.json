@@ -71,10 +71,11 @@
       "shared_positives": 10
     }
   ],
-  "serving_family": "bagged_logistic_development_candidate",
+  "serving_family": "expanded_geological_baseline",
   "selected_serving_family": "expanded_geological_baseline",
+  "selected_model_version": "phase-b3-v1",
   "selected_score_transform": "100 * product(component_maxima) ** 0.25",
-  "serving_intercept": -1.9813262829164437,
+  "evaluated_bagged_intercept": -1.9813262829164437,
   "target_exclusion_deposit_count": 1069,
   "target_rule": "10 km from any coordinate-valid workbook deposit; 20 km between targets; post-score only",
   "note": "Full-data bagged map is training-inclusive. Held-out model selection remains exploratory.",

@@ -1,0 +1,9 @@
+.git
+.venv
+.ruff_cache
+__pycache__
+data/raw
+data/samples
+data/processed/phase-1a
+data/processed/phase-1b
+notebooks

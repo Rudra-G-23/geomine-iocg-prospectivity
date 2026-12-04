@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_LOCAL",
+  "producer_command": "uv run python scripts/build_phase2_distances.py",
+  "producer_git_revision": "8a7ea92c2178a5d6ee83afd91c79599636dcc7cc",
+  "producer_code_sha256": "102336448f48bfc968eacddce7aaf322557a151c7fa1ba58ab99e6edf9dcfedb",
+  "serving_contract_code_sha256": "c6e93aada4788694d1d0d7890a2d4a5a188014c63cad70f09f08d0dfe6fda79b",
+  "inputs": {
+    "data/processed/phase-b3/phase_b3_cells.parquet": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+    "data/raw/149917_01_1.xlsx": "615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca"
+  },
+  "parameters": {
+    "deposit_sheet": "Australia",
+    "coordinate_fields": [
+      "Longitude",
+      "Latitude"
+    ],
+    "workbook_datum_assumption": "GDA94 / EPSG:4283 (unverified)",
+    "target_crs": "EPSG:3577",
+    "distance_unit": "metres",
+    "coordinate_valid_deposit_count": 1069,
+    "algorithm": "Euclidean nearest neighbour from cell centroid to deposit point",
+    "role": "Post-score target exclusion only; never a model predictor"
+  },
+  "output": {
+    "path": "data/processed/phase-b3/phase_b3_deposit_distances.parquet",
+    "sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+    "bytes": 257371,
+    "rows": 30380,
+    "schema": {
+      "cell_id": "String",
+      "nearest_coordinate_valid_workbook_deposit_m": "Float64"
+    }
+  }
+}

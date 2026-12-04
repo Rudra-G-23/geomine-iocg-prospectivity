@@ -32,6 +32,8 @@ This is the original 30,380-cell, four-feature regional experiment with 25 known
 ## Phase B3 - expanded experiment (`phase-b3/`)
 
 - `phase_b3_cells.parquet` - the same 30,380 cells with eight geological criteria, coverage flags, four updated component scores, the **selected** expanded-baseline score (`improved_baseline_score`) and percentile (`selected_percentile`). It also carries GA comparison values and exploratory bagged-logistic scores and contributions. The bagged model was evaluated but was not selected for serving.
+- `phase_b3_deposit_distances.parquet` - one nearest-distance value in metres for each of the 30,380 cells, measured from its centroid to the closest of 1,069 coordinate-valid records in the deposit workbook. It is used only after scoring to filter target candidates, never as a predictor. The workbook datum remains an unverified GDA94 assumption.
+- `phase2_distance_manifest.json` - Phase 2 distance producer command/revision, input and output hashes, schema, coordinate assumption and algorithm.
 
 The B3 feature definition is in `docs/phases/p1/phase-b3/feature_config_v1.json`. Its run manifest, metrics and target list are in `docs/phases/p1/phase-b3/results/`.
 

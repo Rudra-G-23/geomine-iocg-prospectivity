@@ -1,8 +1,8 @@
 # AGENTS.md - GeoMine repository instructions
 
 ## Read before acting
-- Read `GOAL.md`, `WORK_LOG.md`, and the current task in `prompt.md`. Locate the actual assignment PDF, job description, previous dataset guide, and raw files. Respect any narrower repository instructions.
-- The current phase is Phase 0: data discovery, education and planning. Implement only discovery scripts, documentation and exploratory notebooks. Stop for owner review before production pipeline, API, UI, LLM integration, or deployment.
+- Read `.agents/context/GOAL.md`, `.agents/context/WORK_LOG.md`, and the active prompt under `.agents/prompts/`. Locate the assignment PDFs under `.venv/problem-statement/`, the previous guide under `docs/data/archive/`, and the raw files. Respect any narrower repository instructions.
+- The owner authorized Phase 2 through `.agents/prompts/p2/01-prompt-phase-2.md`. Its scope is the serving contract, faithful explanation and FastAPI service. The map and LLM analyst await their later phases.
 - The brief is the authority for assessment requirements; actual local observations and official Geoscience Australia (GA) metadata are authorities for data facts. A prior AI-generated guide is a hypothesis source, not proof. Report conflicts rather than resolving them silently.
 
 ## Work safely and reproducibly
@@ -25,11 +25,10 @@
 - CRS: inspect originals; use EPSG:3577 or justified metric equal-area CRS for distances/grid; transform API/display coordinates explicitly. Preserve NoData/coverage flags and a common aligned grid. No treating missing data as true zero by default.
 - GA component/final potential maps are comparison-only; no use as features or labels. No known-deposit-derived model feature (including distance or density). Distance to deposits can be used after scoring for greenfield target selection.
 - Do not infer eligibility from names alone. Exclude unknown-provenance and label-derived proxies from training until resolved. Fit label-dependent preprocessing only within training folds. Spatial blocks >= 50 km; never use random CV for headline metrics. Report AUC against unlabelled/background, capture at 5/10/20% area, success-rate curve, and count of held-out deposits. Scores are rankings, not discovery probabilities.
-- The production prototype will need four geological components (source, energy, pathway, deposition), a transparent baseline, a data-driven model, explanations/coverage, a typed API, a map, and a tool-grounded analyst. Phase 0 must not claim those are complete.
+- The full prototype needs four geological components (source, energy, pathway, deposition), a transparent baseline, a data-driven model, explanations/coverage, a typed API, a map, and a tool-grounded analyst. Report only completed phases as delivered.
 
 ## Coordination and changes
-- Delegate to separate agents if the runtime supports them. Coordinator owns `GOAL.md`, `WORK_LOG.md` and `docs/data/3_NEXT_STEP.md`; data researcher owns inventory/dictionary/introduction; educator owns notebooks and small samples. Avoid overlapping file edits. If delegation is unavailable, run the same roles sequentially and say so.
-- Heavy notebooks wait for the data researcher's verified inventory and path/CRS/eligibility handoff. Coordinate resource use. Do not modify another agent's files without agreement.
-- Update `GOAL.md` living-state section when facts, decisions, risks or phase completion change. Do not rewrite the original problem, assessment requirements, leakage rules or approval boundary. Log evidence and reason for each material update in `WORK_LOG.md`; append, never erase prior entries.
-- For ambiguous requests, use the brief and repo context for harmless reversible defaults and record them. Ask only for material decisions or inaccessible inputs that cannot be resolved safely. Do not proceed past Phase 0 because a notebook runs.
+- Delegate separate, nonoverlapping workstreams when the runtime supports them and the task warrants it. Agree on file ownership and coordinate memory-heavy GIS work.
+- Update `.agents/context/GOAL.md` living-state section when facts, decisions, risks or phase completion change. Do not rewrite the original problem, assessment requirements or leakage rules. Log evidence and reason for each material update in `.agents/context/WORK_LOG.md`; append, never erase prior entries.
+- For ambiguous requests, use the brief and repo context for harmless reversible defaults and record them. Ask only for material decisions or inaccessible inputs that cannot be resolved safely. Do not infer authorization for a later phase from a successful notebook or test run.
 - Before returning: check actual outputs, notebook execution status, relative paths, data size, leakage, Git diff/status, and unfinished work. A partial result with precise blockers is preferable to fake completion. End with a brief report, suggested next action, and stop.
