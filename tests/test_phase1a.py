@@ -90,7 +90,7 @@ class GridTests(unittest.TestCase):
         self.assertIsNone(result["test"][1])
 
     def test_generated_table_schema_and_labels(self):
-        path = p.ROOT / "data/processed/phase1a_cells.parquet"
+        path = p.ROOT / "data/processed/phase-1a/phase1a_cells.parquet"
         if not path.exists():
             self.skipTest("Run the local Phase 1A build first")
         table = pl.read_parquet(path)
@@ -121,7 +121,7 @@ class GridTests(unittest.TestCase):
             )
 
     def test_expert_baseline_isolation(self):
-        output = p.ROOT / "data/processed"
+        output = p.ROOT / "data/processed/phase-1a"
         comparison = pl.read_parquet(output / "phase1a_expert_comparison.parquet")
         cells = pl.read_parquet(output / "phase1a_cells.parquet")
         self.assertEqual(comparison["cell_id"].to_list(), cells["cell_id"].to_list())
@@ -130,12 +130,18 @@ class GridTests(unittest.TestCase):
         self.assertEqual(len(schema), 5)
         self.assertTrue(all(not value["training_allowed"] for value in schema.values()))
         manifest = json.loads((output / "phase1a_manifest.json").read_text())
+        comparison_key = next(
+            key for key in manifest["outputs"] if key.endswith("/phase1a_expert_comparison.parquet")
+        )
+        schema_key = next(
+            key for key in manifest["outputs"] if key.endswith("/phase1a_expert_schema.json")
+        )
         self.assertEqual(
-            manifest["outputs"]["data/processed/phase1a_expert_comparison.parquet"]["bytes"],
+            manifest["outputs"][comparison_key]["bytes"],
             (output / "phase1a_expert_comparison.parquet").stat().st_size,
         )
         self.assertEqual(
-            manifest["outputs"]["data/processed/phase1a_expert_schema.json"]["sha256"],
+            manifest["outputs"][schema_key]["sha256"],
             p.sha256_file(output / "phase1a_expert_schema.json"),
         )
 

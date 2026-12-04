@@ -403,7 +403,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--resolution", type=int, default=5000)
     parser.add_argument("--datum", choices=DATUMS, default="GDA94")
-    parser.add_argument("--output", type=Path, default=ROOT / "data/processed")
+    parser.add_argument("--output", type=Path, default=ROOT / "data/processed/phase-1b")
     args = parser.parse_args()
     print(json.dumps(build(args.resolution, args.datum, args.output), indent=2))
 

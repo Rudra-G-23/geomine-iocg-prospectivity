@@ -24,7 +24,7 @@ from geomine_iocg_prospectivity.phase1a import (
     label_records,
 )
 
-out = ROOT / "data/processed"
+out = ROOT / "data/processed/phase-1a"
 images = ROOT / "docs/phases/p1/phase-a2/imgs"
 images.mkdir(parents=True, exist_ok=True)
 mask = gpd.read_file(RAW / "IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp")

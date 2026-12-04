@@ -23,7 +23,8 @@ import matplotlib.pyplot as plt
 
 CONFIG = ROOT / "docs/phases/p1/phase-b3/feature_config_v1.json"
 OUT = ROOT / "docs/phases/p1/phase-b3"
-DATA = ROOT / "data/processed"
+DATA = ROOT / "data/processed/phase-1b"
+B3_DATA = ROOT / "data/processed/phase-b3"
 ALLOWED = {
     "source_s6": "S6_norm_int",
     "source_s2": "S2_norm_int",
@@ -154,7 +155,7 @@ def main():
     config = load_config()
     results = OUT / "results"
     figures = OUT / "figures"
-    for path in (results, figures):
+    for path in (results, figures, B3_DATA):
         path.mkdir(parents=True, exist_ok=True)
     reference = pl.read_parquet(DATA / "phase1b_cells.parquet")
     frame = extract(reference, config)
@@ -254,7 +255,7 @@ def main():
     for i, name in enumerate(columns):
         output = output.with_columns(pl.Series(f"contribution_{name}", contribution[:, i]))
     output = output.with_columns(pl.lit(config["version"]).alias("model_version"))
-    output.write_parquet(DATA / "phase_b3_cells.parquet")
+    output.write_parquet(B3_DATA / "phase_b3_cells.parquet")
     with (results / "bagged_model.pkl").open("wb") as stream:
         pickle.dump(full_bags, stream)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
@@ -401,7 +402,7 @@ def main():
         "outputs": {
             str(p.relative_to(ROOT)): {"sha256": sha256_file(p), "bytes": p.stat().st_size}
             for p in (
-                DATA / "phase_b3_cells.parquet",
+                B3_DATA / "phase_b3_cells.parquet",
                 results / "bagged_model.pkl",
                 results / "metrics.csv",
                 results / "held_out_positive_ranks.csv",

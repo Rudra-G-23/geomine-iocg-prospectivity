@@ -119,7 +119,7 @@ def map_plot(frame, column, path, title):
 
 def run():
     started = time.monotonic()
-    data = ROOT / "data/processed"
+    data = ROOT / "data/processed/phase-1b"
     out = ROOT / "docs/phases/p1/phase-b2"
     figures = out / "figures"
     results = out / "results"

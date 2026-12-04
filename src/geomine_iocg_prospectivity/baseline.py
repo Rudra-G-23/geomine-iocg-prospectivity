@@ -45,9 +45,9 @@ def score_baseline(frame):
 def run(root):
     """Write component scores and maps from the frozen Phase 1B table."""
     root = Path(root)
-    frame = pl.read_parquet(root / "data/processed/phase1b_cells.parquet")
+    frame = pl.read_parquet(root / "data/processed/phase-1b/phase1b_cells.parquet")
     scored = score_baseline(frame)
-    scored.write_parquet(root / "data/processed/phase1b_baseline.parquet")
+    scored.write_parquet(root / "data/processed/phase-1b/phase1b_baseline.parquet")
     return scored
 
 

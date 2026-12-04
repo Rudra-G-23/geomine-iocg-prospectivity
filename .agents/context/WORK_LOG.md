@@ -227,3 +227,15 @@ Command: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 POLARS_MAX_THREADS=2 uv run p
 Artifacts: `data/processed/phase_b3_cells.parquet` with DVC pointer, versioned feature config, manifest, fixed-split metrics and curves, fold-relative positive ranks, selected baseline map, 20 spaced targets, and Phase 2 contract. The full-data bagged pickle is retained only as a comparison; its exact mean-logit contributions are stored in the cell artifact. Distances use all coordinate-valid workbook deposits across commodities and are post-score filters.
 Validation: 24 unit tests passed; notebooks 4 and 5 executed with no error outputs. Ruff format/check for changed Python and notebooks passed. Timed run 27.31 s wall, peak RSS 920,644 KiB. Local DVC status reported up to date. No commit, push, production API, UI or analyst work.
 Limitations: workbook coordinate datum remains assumed GDA94; source-level parent independence remains unverified; geographic subtype shift and only 25 positives limit claims; DVC has no shared remote. Next action: owner reviews B3 selection and Phase 2 handoff.
+
+### 2026-12-04 UTC | Coordinator | Organize processed datasets by creating phase
+
+Status: completed local file organization; no commit or push requested.
+Evidence: inventory of `data/processed/`, DVC pointers/status, active code, notebooks, tests and references. Moved Phase 1A outputs to `data/processed/phase-1a/`, Phase 1B outputs to `phase-1b/` and B3 output to `phase-b3/`, retaining original filenames and Parquet bytes. The prior detailed README is preserved in `docs/data/archive/PROCESSED_README_2026-12-03.md`; the new root README maps current roles and paths.
+Changes: updated active code readers/writers, notebook paths, tests, current reports, GOAL and DATA_LINEAGE. Original Phase 1A/B manifests remain unchanged historical records with flat-path output keys. The regenerated B3 manifest records current locations and hashes. Adjusted `.gitignore` to keep nested DVC pointers and schemas/manifests in Git while ignoring Parquet contents.
+Verification: `uv run dvc status` reports up to date; 24 unit tests pass; B3 experiment reran on the same 30,380 cells and 25 positives; notebooks 4 and 5 executed with zero errors. Raw sources and historical model results were not changed. DVC still has no shared remote.
+
+### 2026-12-04 UTC | Coordinator | Explain processed files and publish organization
+
+Status: processed-data guide expanded and repository publication requested by owner.
+Evidence: inspected all eleven Parquet schemas and row counts in the three phase folders before writing `data/processed/README.md`. The guide now explains every Parquet and JSON file in plain language, distinguishes historical and current footprints, and states the DVC/GitHub availability limit. The phase-folder move, active path updates and B3 manifest were verified in the preceding entry.

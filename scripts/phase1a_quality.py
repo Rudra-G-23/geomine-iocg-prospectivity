@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    table = pl.read_parquet(ROOT / "data/processed/phase1a_cells.parquet")
-    schema = json.loads((ROOT / "data/processed/phase1a_schema.json").read_text())
+    table = pl.read_parquet(ROOT / "data/processed/phase-1a/phase1a_cells.parquet")
+    schema = json.loads((ROOT / "data/processed/phase-1a/phase1a_schema.json").read_text())
     features = [n for n, s in schema.items() if s["role"] in ("predictor", "provisional_predictor")]
     out = ROOT / "docs/phases/p1/phase-a2/others"
     imgs = ROOT / "docs/phases/p1/phase-a2/imgs"
