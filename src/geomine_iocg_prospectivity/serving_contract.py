@@ -15,6 +15,8 @@ from geomine_iocg_prospectivity.phase1b_dataset import ROOT, sha256_file
 
 DATA_PATH = ROOT / "data/processed/phase-b3/phase_b3_cells.parquet"
 DISTANCE_PATH = ROOT / "data/processed/phase-b3/phase_b3_deposit_distances.parquet"
+DEPOSIT_AUDIT_PATH = ROOT / "data/processed/phase-1b/phase1b_deposit_audit.parquet"
+DEPOSIT_AUDIT_MANIFEST = ROOT / "data/processed/phase-1b/phase1b_manifest.json"
 MANIFEST_PATH = ROOT / "docs/phases/p1/phase-b3/results/manifest.json"
 CONFIG_PATH = ROOT / "docs/phases/p1/phase-b3/feature_config_v1.json"
 MODEL_VERSION = "phase-b3-v1"
@@ -151,3 +153,47 @@ def load_deposit_distances(
     if cells is not None and set(distances["cell_id"]) != set(cells["cell_id"]):
         raise ValueError("Distance table does not match serving cell IDs")
     return distances
+
+
+def load_known_deposits(path: Path | None = None) -> pl.DataFrame:
+    """Return coordinate-valid IOCG deposit records inside the study footprint."""
+    path = path or DEPOSIT_AUDIT_PATH
+    if not path.is_file():
+        raise FileNotFoundError(f"Known-deposit audit missing: {path}")
+    manifest = json.loads(DEPOSIT_AUDIT_MANIFEST.read_text())
+    expected = manifest["outputs"]["data/processed/phase1b_deposit_audit.parquet"]["sha256"]
+    if sha256_file(path) != expected:
+        raise ValueError("Known-deposit audit SHA-256 differs from Phase 1B manifest")
+    audit = pl.read_parquet(path)
+    required = {
+        "Deposit",
+        "Principal deposit group",
+        "Principal deposit type",
+        "Longitude",
+        "Latitude",
+        "in_footprint",
+        "cell_id",
+    }
+    if not required.issubset(audit.columns):
+        raise ValueError("Known-deposit audit lacks required fields")
+    deposits = audit.filter(pl.col("in_footprint"))
+    if (
+        deposits.is_empty()
+        or not (deposits["Principal deposit group"] == "Iron oxide copper-gold").all()
+    ):
+        raise ValueError("Unexpected in-footprint deposit classification")
+    lon = deposits["Longitude"].to_numpy()
+    lat = deposits["Latitude"].to_numpy()
+    if not (np.isfinite(lon).all() and np.isfinite(lat).all()):
+        raise ValueError("Known-deposit coordinates must be finite")
+    if not ((-180 <= lon).all() and (lon <= 180).all()):
+        raise ValueError("Known-deposit longitudes are invalid")
+    if not ((-90 <= lat).all() and (lat <= 90).all()):
+        raise ValueError("Known-deposit latitudes are invalid")
+    return deposits.select(
+        pl.col("Deposit").alias("deposit_name"),
+        pl.col("Principal deposit type").alias("deposit_type"),
+        pl.col("Longitude").alias("longitude"),
+        pl.col("Latitude").alias("latitude"),
+        "cell_id",
+    )

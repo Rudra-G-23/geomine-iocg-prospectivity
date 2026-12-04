@@ -32,8 +32,31 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(result["missing_criteria"], [])
         self.assertFalse(result["percentile_is_informative"])
         self.assertIsNone(result["thin_coverage"])
+        self.assertTrue(result["favorable_evidence"])
+        self.assertTrue(result["limiting_evidence"])
+        self.assertIn("geometric mean zero", result["zero_score_explanation"])
+        self.assertIn("Deposition is zero", result["drivers"][-1])
         self.assertIn("not evidence of moderate prospectivity", result["limitations"])
         self.assertNotIn("bagged", str(result))
+
+    def test_positive_cell_explains_weakest_component(self):
+        row = self.cells.filter(pl.col("improved_baseline_score") > 0).row(0, named=True)
+        result = explain_cell(row)
+        weakest = min(result["components"], key=result["components"].get)
+        self.assertIsNone(result["zero_score_explanation"])
+        self.assertEqual(len(result["drivers"]), 3)
+        self.assertIn(weakest.capitalize(), result["limiting_evidence"][0])
+        self.assertEqual(result["drivers"][-1], result["limiting_evidence"][0])
+
+    def test_zero_with_missing_criterion_does_not_claim_both_covered(self):
+        row = dict(self.cells.row(0, named=True))
+        row["trap_t1b1"] = None
+        row["coverage_trap_t1b1"] = False
+        row["missing_trap_t1b1"] = True
+        result = explain_cell(row)
+        self.assertIn("trap_t1b1 is missing", result["limiting_evidence"][0])
+        self.assertNotIn("both covered", result["limiting_evidence"][0])
+        self.assertFalse(result["complete_coverage"])
 
     def test_winners_include_ties_and_missing_is_distinct(self):
         row = dict(self.cells.row(0, named=True))

@@ -38,12 +38,113 @@ class CellResponse(BaseModel):
 class TargetResponse(CellResponse):
     rank: int
     nearest_known_deposit_km: float
+    geological_reason: str
+
+
+class HealthResponse(BaseModel):
+    status: str
+    dataset_status: str
+    cells: int
+    selected_model_version: str
+    api_version: str
+
+
+class FeatureDefinition(BaseModel):
+    column: str
+    layer: str
+    parent: str
+
+
+class SelectedModel(BaseModel):
+    name: str
+    version: str
+    score_formula: str
+    component_rule: str
+    probability: bool
+
+
+class SpatialMetric(BaseModel):
+    fold: str
+    model: str
+    cells: int
+    positives: int
+    auc: float
+    capture_5: float
+    capture_10: float
+    capture_20: float
+    zero_scores: int
+    cells_in_ties: int
+    distinct_scores: int
+
+
+class MetaResponse(BaseModel):
+    study_area: str
+    grid_resolution_m: int
+    grid_crs: str
+    display_crs: str
+    cell_count: int
+    data_sources: list[str]
+    feature_definitions: list[FeatureDefinition]
+    component_definitions: dict[str, list[str]]
+    selected_model: SelectedModel
+    evaluated_alternatives: list[str]
+    comparison_only: str
+    spatial_validation: list[SpatialMetric]
+    limitations: list[str]
+    ask_interface: str
+
+
+class ExplanationResponse(BaseModel):
+    cell_id: str
+    latitude: float
+    longitude: float
+    x_m: float
+    y_m: float
+    score: float
+    percentile: float
+    percentile_is_informative: bool
+    components: dict[str, float]
+    criteria: dict[str, float | None]
+    winning_criteria: dict[str, list[str]]
+    drivers: list[str]
+    favorable_evidence: list[str]
+    limiting_evidence: list[str]
+    zero_score_explanation: str | None
+    coverage: dict[str, bool]
+    missing_criteria: list[str]
+    complete_coverage: bool
+    thin_coverage: bool | None
+    ga_comparison_score: float | None
+    model_version: str
+    formula: str
+    limitations: str
+
+
+class PointGeometry(BaseModel):
+    type: str = "Point"
+    coordinates: tuple[float, float]
+
+
+class GeoFeature(BaseModel):
+    type: str = "Feature"
+    geometry: PointGeometry
+    properties: dict[str, str | float | bool]
 
 
 class FeatureCollection(BaseModel):
     type: str = "FeatureCollection"
-    features: list[dict]
+    features: list[GeoFeature]
     count: int
+
+
+class GridLayerResponse(BaseModel):
+    layer: str
+    crs: str = "EPSG:3577"
+    grid_origin_m: tuple[int, int] = (0, 0)
+    grid_resolution_m: int = GRID_M
+    cells: list[tuple[int, int, float]]
+    count: int
+    model_version: str
 
 
 def _bbox(value: str | None) -> tuple[float, float, float, float] | None:
@@ -107,6 +208,7 @@ async def lifespan(app: FastAPI):
         raise RuntimeError(f"Missing serving cells: {path}. Run dvc pull or regenerate Phase B3.")
     from geomine_iocg_prospectivity.serving_contract import (
         load_deposit_distances,
+        load_known_deposits,
         load_serving_cells,
     )
 
@@ -124,13 +226,14 @@ async def lifespan(app: FastAPI):
     )
     if len(app.state.distances) != len(app.state.rows):
         raise RuntimeError("Distance table does not match serving cells")
+    app.state.known_deposits = load_known_deposits().to_dicts()
     yield
 
 
 app = FastAPI(title="GeoMine IOCG prospectivity", version="phase-2-v1", lifespan=lifespan)
 
 
-@app.get("/health")
+@app.get("/health", response_model=HealthResponse)
 def health(request: Request):
     return {
         "status": "ok",
@@ -141,7 +244,7 @@ def health(request: Request):
     }
 
 
-@app.get("/meta")
+@app.get("/meta", response_model=MetaResponse)
 def meta(request: Request):
     with METRICS.open(newline="") as stream:
         metrics = list(csv.DictReader(stream))
@@ -183,7 +286,7 @@ def cell(request: Request, lat: float, lon: float):
     return _cell_response(_lookup(request, lat, lon))
 
 
-@app.get("/explain")
+@app.get("/explain", response_model=ExplanationResponse)
 def explain(request: Request, lat: float, lon: float):
     return explain_cell(_lookup(request, lat, lon))
 
@@ -197,7 +300,11 @@ def targets(
     spacing_km: float = Query(20, gt=0),
 ):
     box = _bbox(bbox)
-    candidates = _filter_bbox(request.app.state.rows, box)
+    candidates = [
+        row
+        for row in _filter_bbox(request.app.state.rows, box)
+        if row["improved_baseline_score"] > 0
+    ]
     candidates.sort(key=lambda row: (-row["improved_baseline_score"], row["cell_id"]))
     chosen = []
     spacing_sq = (spacing_km * 1000) ** 2
@@ -218,34 +325,70 @@ def targets(
             **_cell_response(row),
             rank=i,
             nearest_known_deposit_km=request.app.state.distances[row["cell_id"]] / 1000,
+            geological_reason=" ".join(explain_cell(row)["favorable_evidence"]),
         )
         for i, row in enumerate(chosen, 1)
     ]
+
+
+LAYER_COLUMNS = {
+    "score": "improved_baseline_score",
+    "source": "component_source",
+    "energy": "component_energy",
+    "pathway": "component_pathway",
+    "deposition": "component_deposition",
+}
+
+
+@app.get("/layers/{layer}/grid", response_model=GridLayerResponse)
+def grid_layer(request: Request, layer: str, bbox: str | None = None):
+    if layer not in LAYER_COLUMNS:
+        raise HTTPException(404, "Unknown grid layer")
+    rows = _filter_bbox(request.app.state.rows, _bbox(bbox))
+    return GridLayerResponse(
+        layer=layer,
+        cells=[(row["grid_row"], row["grid_col"], row[LAYER_COLUMNS[layer]]) for row in rows],
+        count=len(rows),
+        model_version="phase-b3-v1",
+    )
 
 
 @app.get("/layers/{layer}", response_model=FeatureCollection)
 def layer(
     request: Request, layer: str, bbox: str | None = None, limit: int = Query(5000, ge=1, le=10000)
 ):
-    allowed = {
-        "score": "improved_baseline_score",
-        "source": "component_source",
-        "energy": "component_energy",
-        "pathway": "component_pathway",
-        "deposition": "component_deposition",
-    }
     box = _bbox(bbox)
     if layer == "known-deposits":
-        rows = _filter_bbox([r for r in request.app.state.rows if r["known_iocg"]], box)
+        rows = _filter_bbox(request.app.state.known_deposits, box)
+        if len(rows) > limit:
+            raise HTTPException(
+                422, "Deposit layer exceeds limit; supply a smaller bbox or higher limit"
+            )
         features = [
             {
                 "type": "Feature",
                 "geometry": {"type": "Point", "coordinates": [r["longitude"], r["latitude"]]},
-                "properties": {"cell_id": r["cell_id"], "known_iocg_cell": True},
+                "properties": {
+                    "cell_id": r["cell_id"],
+                    "deposit_name": r["deposit_name"],
+                    "record_type": "known_iocg_deposit",
+                },
             }
-            for r in rows[:limit]
+            for r in rows
         ]
-    elif layer in allowed:
+    elif layer == "known-positive-cells":
+        rows = _filter_bbox([r for r in request.app.state.rows if r["known_iocg"]], box)
+        if len(rows) > limit:
+            raise HTTPException(422, "Positive cell layer exceeds limit")
+        features = [
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [r["longitude"], r["latitude"]]},
+                "properties": {"cell_id": r["cell_id"], "record_type": "known_iocg_cell_centroid"},
+            }
+            for r in rows
+        ]
+    elif layer in LAYER_COLUMNS:
         rows = _filter_bbox(request.app.state.rows, box)
         if len(rows) > limit:
             raise HTTPException(422, "Layer exceeds limit; supply a smaller bbox or higher limit")
@@ -255,7 +398,7 @@ def layer(
                 "geometry": {"type": "Point", "coordinates": [r["longitude"], r["latitude"]]},
                 "properties": {
                     "cell_id": r["cell_id"],
-                    "value": r[allowed[layer]],
+                    "value": r[LAYER_COLUMNS[layer]],
                     "model_version": r["model_version"],
                 },
             }

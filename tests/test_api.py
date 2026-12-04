@@ -49,6 +49,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(len(targets), 5)
         for target in targets:
             self.assertGreaterEqual(target["nearest_known_deposit_km"], 10)
+            self.assertGreater(target["score"], 0)
+            self.assertIn(" is ", target["geological_reason"])
         for index, left in enumerate(targets):
             lrow = app.state.by_id[left["cell_id"]]
             for right in targets[index + 1 :]:
@@ -56,5 +58,45 @@ class ApiTests(unittest.TestCase):
                 self.assertGreaterEqual(
                     math.dist((lrow["x_m"], lrow["y_m"]), (rrow["x_m"], rrow["y_m"])), 20000
                 )
-        self.assertEqual(self.client.get("/layers/known-deposits").status_code, 200)
+        deposits = self.client.get("/layers/known-deposits").json()
+        self.assertEqual(deposits["count"], 28)
+        self.assertEqual(deposits["features"][0]["properties"]["record_type"], "known_iocg_deposit")
+        self.assertEqual(self.client.get("/layers/known-positive-cells").json()["count"], 25)
         self.assertEqual(self.client.get("/layers/score", params={"limit": 1}).status_code, 422)
+
+    def test_full_grid_and_bounded_layers(self):
+        grid = self.client.get("/layers/score/grid")
+        self.assertEqual(grid.status_code, 200)
+        body = grid.json()
+        self.assertEqual(body["count"], 30380)
+        self.assertEqual(len(body["cells"]), 30380)
+        self.assertEqual(body["crs"], "EPSG:3577")
+        subset = self.client.get("/layers/score/grid", params={"bbox": "140,-21,141,-20"}).json()
+        self.assertLess(subset["count"], body["count"])
+        self.assertEqual(subset["count"], len(subset["cells"]))
+        self.assertEqual(self.client.get("/layers/unknown/grid").status_code, 404)
+
+    def test_acceptance_coordinates_and_zero_explanation(self):
+        for latitude, longitude, expected in [
+            (-20.70, 140.50, "r-451_c175"),
+            (-19.65, 134.19, "r-422_c45"),
+        ]:
+            with self.subTest(latitude=latitude, longitude=longitude):
+                response = self.client.get("/explain", params={"lat": latitude, "lon": longitude})
+                self.assertEqual(response.status_code, 200)
+                body = response.json()
+                self.assertEqual(body["cell_id"], expected)
+                self.assertEqual(body["score"], 0)
+                self.assertIn("geometric mean zero", body["zero_score_explanation"])
+                self.assertTrue(body["favorable_evidence"])
+                self.assertTrue(body["limiting_evidence"])
+                self.assertIsNone(body["thin_coverage"])
+
+    def test_typed_openapi_responses(self):
+        paths = self.client.get("/openapi.json").json()["paths"]
+        for path in ("/health", "/meta", "/explain", "/layers/{layer}", "/layers/{layer}/grid"):
+            with self.subTest(path=path):
+                self.assertIn(
+                    "$ref",
+                    paths[path]["get"]["responses"]["200"]["content"]["application/json"]["schema"],
+                )

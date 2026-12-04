@@ -93,21 +93,50 @@ def explain_cell(row: Mapping[str, Any]) -> dict[str, Any]:
     criteria = {name: row[name] for names in COMPONENTS.values() for name in names}
     missing = [name for name in criteria if row[name] is None or row[f"missing_{name}"]]
     coverage = {name: bool(row[f"coverage_{name}"]) for name in criteria}
-    ranked = sorted(components, key=lambda name: (-components[name], name))
-    drivers = []
-    for name in ranked[:3]:
+    strongest = sorted(components, key=lambda name: (-components[name], name))
+    weakest = sorted(components, key=lambda name: (components[name], name))
+    favorable_evidence = []
+    for name in strongest:
         value = components[name]
-        winners = winning_criteria[name]
         if value == 0:
-            drivers.append(
-                f"{name.capitalize()} responds at zero in this cell; criterion nonresponse "
-                "does not establish mineral absence."
+            continue
+        winners = winning_criteria[name]
+        labels = ", ".join(CRITERION_DESCRIPTIONS[criterion] for criterion in winners)
+        favorable_evidence.append(
+            f"{name.capitalize()} is {value:.3f}, set by {labels} ({', '.join(winners)})."
+        )
+
+    limiting_names = [name for name in weakest if components[name] == 0]
+    if not limiting_names:
+        limiting_names = [weakest[0]]
+    limiting_evidence = []
+    for name in limiting_names:
+        value = components[name]
+        if value == 0:
+            responding = [criterion for criterion in COMPONENTS[name] if row[criterion] is not None]
+            absent = [criterion for criterion in COMPONENTS[name] if row[criterion] is None]
+            criteria_names = ", ".join(responding)
+            missing_text = f"; {', '.join(absent)} is missing" if absent else ""
+            limiting_evidence.append(
+                f"{name.capitalize()} is zero because available criteria ({criteria_names}) "
+                f"respond at zero in this cell{missing_text}; this is not proof of mineral absence."
             )
         else:
-            labels = ", ".join(CRITERION_DESCRIPTIONS[criterion] for criterion in winners)
-            drivers.append(
-                f"{name.capitalize()} is {value:.3f}, set by {labels} ({', '.join(winners)})."
+            winners = ", ".join(winning_criteria[name])
+            limiting_evidence.append(
+                f"{name.capitalize()} is the weakest component at {value:.3f}, "
+                f"set by {winners}; it limits the geometric mean relative to stronger components."
             )
+    zero_score_explanation = None
+    if recorded == 0:
+        names = ", ".join(limiting_names)
+        verb = "respond" if len(limiting_names) > 1 else "responds"
+        zero_score_explanation = (
+            f"The {names} component{'s' if len(limiting_names) > 1 else ''} "
+            f"{verb} at zero, making the product of the four components and its "
+            "geometric mean zero. This is criterion nonresponse, not proof of mineral absence."
+        )
+    drivers = (favorable_evidence[:2] + limiting_evidence)[:3]
 
     return {
         "cell_id": row["cell_id"],
@@ -122,6 +151,9 @@ def explain_cell(row: Mapping[str, Any]) -> dict[str, Any]:
         "criteria": criteria,
         "winning_criteria": winning_criteria,
         "drivers": drivers,
+        "favorable_evidence": favorable_evidence,
+        "limiting_evidence": limiting_evidence,
+        "zero_score_explanation": zero_score_explanation,
         "coverage": coverage,
         "missing_criteria": missing,
         "complete_coverage": all(coverage.values()),
