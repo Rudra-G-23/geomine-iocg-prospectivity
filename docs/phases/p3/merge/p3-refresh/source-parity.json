@@ -1,0 +1,249 @@
+{
+  "status": "VERIFIED_LOCAL",
+  "review_date": "2026-12-04",
+  "comparison_baseline": "Previous final Phase 3 map package",
+  "original_canonical_source": "Reviewed Phase 2 source archive, marker ebf2b1b2e71d10de85ab1a34b2af1a8283129d58",
+  "tree_hash_definition": "SHA-256 of UTF-8 concatenation of sorted relative_path + NUL + decimal_byte_size + NUL + per_file_sha256 + newline; __pycache__ excluded",
+  "groups": [
+    {
+      "path": "frontend/public/snapshot",
+      "baseline_files": 345,
+      "current_files": 345,
+      "baseline_bytes": 72908985,
+      "current_bytes": 72908985,
+      "baseline_tree_sha256": "93cfe4b8f37d7476b49e058f64b145213ebed97fbb6ac27d8d142031dd323f08",
+      "current_tree_sha256": "93cfe4b8f37d7476b49e058f64b145213ebed97fbb6ac27d8d142031dd323f08",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "path": "frontend/public/basemap",
+      "baseline_files": 6,
+      "current_files": 6,
+      "baseline_bytes": 53794,
+      "current_bytes": 53794,
+      "baseline_tree_sha256": "f4dd9ff880adca17f81058e5047cd4ad8eed243e74b8185dac73ad95422fd67c",
+      "current_tree_sha256": "f4dd9ff880adca17f81058e5047cd4ad8eed243e74b8185dac73ad95422fd67c",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity",
+      "baseline_files": 4,
+      "current_files": 4,
+      "baseline_bytes": 34485,
+      "current_bytes": 34485,
+      "baseline_tree_sha256": "1446223b47b9278159e0f6b6d30b92a30aa1cb722b111ce73601bc32378864bf",
+      "current_tree_sha256": "1446223b47b9278159e0f6b6d30b92a30aa1cb722b111ce73601bc32378864bf",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    }
+  ],
+  "individual_files": [
+    {
+      "path": "data/processed/phase-b3/phase_b3_cells.parquet",
+      "bytes": 1169014,
+      "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "baseline_sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-1b/phase1b_deposit_audit.parquet",
+      "bytes": 6176,
+      "sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+      "baseline_sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-b3/phase2_distance_manifest.json",
+      "bytes": 1397,
+      "sha256": "1b90ce6656fe0d21cd27600017cadd61b789076b91d2833119d11146a37c6f05",
+      "baseline_sha256": "1b90ce6656fe0d21cd27600017cadd61b789076b91d2833119d11146a37c6f05",
+      "identical": true
+    },
+    {
+      "path": "docs/phases/p1/phase-b3/results/metrics.csv",
+      "bytes": 954,
+      "sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+      "baseline_sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+      "identical": true
+    },
+    {
+      "path": "docs/phases/p1/phase-b3/results/greenfield_targets.csv",
+      "bytes": 3147,
+      "sha256": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+      "baseline_sha256": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+      "identical": true
+    },
+    {
+      "path": "docs/phases/p1/phase-b3/results/manifest.json",
+      "bytes": 4525,
+      "sha256": "2ca454e92249c027e82dd5109b265e0b7be1f965a39e09635949c77c870f6868",
+      "baseline_sha256": "2ca454e92249c027e82dd5109b265e0b7be1f965a39e09635949c77c870f6868",
+      "identical": true
+    },
+    {
+      "path": "docs/phases/p1/phase-b3/feature_config_v1.json",
+      "bytes": 1171,
+      "sha256": "0fd994b7f18ae30198c7547a4b120d6c329a48688fddd7ff998ccd62c9ffdc75",
+      "baseline_sha256": "0fd994b7f18ae30198c7547a4b120d6c329a48688fddd7ff998ccd62c9ffdc75",
+      "identical": true
+    },
+    {
+      "path": "scripts/export_phase3_snapshot.py",
+      "bytes": 28399,
+      "sha256": "0e7015fcc88eb58809bcf4bf6363e797d9005fadfb8736e97d93987347cd3b90",
+      "baseline_sha256": "0e7015fcc88eb58809bcf4bf6363e797d9005fadfb8736e97d93987347cd3b90",
+      "identical": true
+    },
+    {
+      "path": "scripts/build_phase3_basemap.py",
+      "bytes": 7277,
+      "sha256": "e35e02e632ac8b59e6810714b549848fe35b2a32ddb89c821ee294a8c4af8c58",
+      "baseline_sha256": "e35e02e632ac8b59e6810714b549848fe35b2a32ddb89c821ee294a8c4af8c58",
+      "identical": true
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 731,
+      "sha256": "b4b019c109e480a764d4098ef76bf22f743afb866f32c5a58bba728ea58b42fb",
+      "baseline_sha256": "b4b019c109e480a764d4098ef76bf22f743afb866f32c5a58bba728ea58b42fb",
+      "identical": true
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 62831,
+      "sha256": "245a29980c83696357b6ac4462bf69b6b31fb7b4d90cce1dfc4c73fcaa6cd322",
+      "baseline_sha256": "245a29980c83696357b6ac4462bf69b6b31fb7b4d90cce1dfc4c73fcaa6cd322",
+      "identical": true
+    },
+    {
+      "path": "frontend/.nvmrc",
+      "bytes": 8,
+      "sha256": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+      "baseline_sha256": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+      "identical": true
+    },
+    {
+      "path": "requirements-export.txt",
+      "bytes": 351,
+      "sha256": "a3ed2488e5b82b2b178c4069c472769fc0ee1c4c213a098683505bb9738660ce",
+      "baseline_sha256": "a3ed2488e5b82b2b178c4069c472769fc0ee1c4c213a098683505bb9738660ce",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-3/snapshot_manifest.json",
+      "bytes": 47450,
+      "sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "baseline_sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "identical": true
+    }
+  ],
+  "canonical_modules_against_reviewed_archive": [
+    {
+      "path": "src/geomine_iocg_prospectivity/__init__.py",
+      "bytes": 72,
+      "sha256": "388dff49bb3b301a4b96b8b09b4d7700a06c21350f8ecb8b3448980265ac1fc3",
+      "baseline_sha256": "388dff49bb3b301a4b96b8b09b4d7700a06c21350f8ecb8b3448980265ac1fc3",
+      "identical": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/explanation.py",
+      "bytes": 7611,
+      "sha256": "a70f0e28eb49dd6118c4658b66862cfe685672ce9510c3ec15e4f62467f03afd",
+      "baseline_sha256": "a70f0e28eb49dd6118c4658b66862cfe685672ce9510c3ec15e4f62467f03afd",
+      "identical": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/phase1b_dataset.py",
+      "bytes": 17085,
+      "sha256": "693d629469f2f24f3c4da379792944c14d110b4c0f1c0f0556dba5eace01d5b3",
+      "baseline_sha256": "693d629469f2f24f3c4da379792944c14d110b4c0f1c0f0556dba5eace01d5b3",
+      "identical": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/serving_contract.py",
+      "bytes": 9717,
+      "sha256": "229154e536c706c53265fc603694c2556626d43b38884776c37d5751fe382bd9",
+      "baseline_sha256": "229154e536c706c53265fc603694c2556626d43b38884776c37d5751fe382bd9",
+      "identical": true
+    }
+  ],
+  "existing_adapter_modules_against_prior_package": [
+    {
+      "path": "frontend/src/data/api.ts",
+      "bytes": 6952,
+      "sha256": "9855a384f94fe38db42ab14dd3aec7763a26417427ef9a873198f191f14da13c",
+      "baseline_sha256": "9855a384f94fe38db42ab14dd3aec7763a26417427ef9a873198f191f14da13c",
+      "identical": true
+    },
+    {
+      "path": "frontend/src/data/http.ts",
+      "bytes": 3149,
+      "sha256": "3a7a8ead55e614dc68947bd35e079b3c952745829c6d2f40806d66ac1a87e192",
+      "baseline_sha256": "3a7a8ead55e614dc68947bd35e079b3c952745829c6d2f40806d66ac1a87e192",
+      "identical": true
+    },
+    {
+      "path": "frontend/src/data/index.ts",
+      "bytes": 441,
+      "sha256": "8a0b9bb6e4bdf1e6d95358b7f8a09aa9ddb43fca0ebdbfd800428569345913a0",
+      "baseline_sha256": "8a0b9bb6e4bdf1e6d95358b7f8a09aa9ddb43fca0ebdbfd800428569345913a0",
+      "identical": true
+    },
+    {
+      "path": "frontend/src/data/projection.ts",
+      "bytes": 3560,
+      "sha256": "fc71e931a7bee4255ace48502793d910b745a945ad3013e900008787680b76a8",
+      "baseline_sha256": "fc71e931a7bee4255ace48502793d910b745a945ad3013e900008787680b76a8",
+      "identical": true
+    },
+    {
+      "path": "frontend/src/data/snapshot.ts",
+      "bytes": 10564,
+      "sha256": "00fbfa410c53dca2569e293071d71b2739300e1e46ff57ce2e7c648487aea1bb",
+      "baseline_sha256": "00fbfa410c53dca2569e293071d71b2739300e1e46ff57ce2e7c648487aea1bb",
+      "identical": true
+    },
+    {
+      "path": "frontend/src/data/types.ts",
+      "bytes": 4773,
+      "sha256": "e53efc19e7b9869fb39ac22149b0e3995b0e400e73012795cc1fe72fe2b98086",
+      "baseline_sha256": "e53efc19e7b9869fb39ac22149b0e3995b0e400e73012795cc1fe72fe2b98086",
+      "identical": true
+    }
+  ],
+  "restored_artifact": {
+    "path": "data/processed/phase-b3/phase_b3_deposit_distances.parquet",
+    "existed_in_prior_package": false,
+    "present_in_refresh": true,
+    "bytes": 257371,
+    "sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+    "manifest_match": true,
+    "review": "DISTANCE_ARTIFACT_REVIEW.md",
+    "full_validation_result": "distance-artifact-review.json"
+  },
+  "claims": {
+    "no_snapshot_files_changed": true,
+    "frontend_dependency_lock_unchanged": true,
+    "export_dependency_pins_unchanged": true,
+    "dynamic_snapshot_targets_enabled": false,
+    "live_api_started_by_reviewer": false,
+    "live_analyst_implemented": false,
+    "new_workbook_distance_computation": false,
+    "raw_rasters_processed": false,
+    "model_retrained": false
+  },
+  "limitations": [
+    "Byte parity preserves the existing scientific results and limitations; it is not a new model validation.",
+    "Frontend presentation and prepared analyst source intentionally changed; they are outside unchanged-source groups.",
+    "No live API or browser result is claimed by this read-only review.",
+    "The restored distance table is a separate package addition and was not an input to the historical snapshot export."
+  ]
+}

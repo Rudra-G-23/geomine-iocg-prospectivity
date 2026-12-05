@@ -1,0 +1,110 @@
+{
+  "desktop": {
+    "viewportWidth": 1440,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "readyMs": "3079",
+    "layerRenderMs": "596",
+    "features": "30380",
+    "resourceCount": 11,
+    "externalResources": [],
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 9,
+    "deviceMemoryGB": 8,
+    "resourceNames": [
+      "http://127.0.0.1:4173/dist/assets/index-D91HUfSc.js",
+      "http://127.0.0.1:4173/dist/assets/index-D2h2T0AL.css",
+      "http://127.0.0.1:4173/dist/snapshot/metadata.json",
+      "http://127.0.0.1:4173/dist/snapshot/grid.json",
+      "http://127.0.0.1:4173/dist/snapshot/deposits.geojson",
+      "http://127.0.0.1:4173/dist/snapshot/targets.json",
+      "http://127.0.0.1:4173/dist/snapshot/explanations/r-43_c4.json",
+      "http://127.0.0.1:4173/dist/basemap/land.geojson",
+      "http://127.0.0.1:4173/dist/basemap/coastline.geojson",
+      "http://127.0.0.1:4173/dist/basemap/boundaries.geojson",
+      "http://127.0.0.1:4173/dist/basemap/towns.geojson"
+    ]
+  },
+  "laptop": {
+    "viewportWidth": 1024,
+    "clientWidth": 1024,
+    "scrollWidth": 1024,
+    "readyMs": "2871",
+    "layerRenderMs": "484",
+    "features": "30380",
+    "resourceCount": 11,
+    "externalResources": [],
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 9,
+    "deviceMemoryGB": 8,
+    "resourceNames": [
+      "http://127.0.0.1:4173/dist/assets/index-D91HUfSc.js",
+      "http://127.0.0.1:4173/dist/assets/index-D2h2T0AL.css",
+      "http://127.0.0.1:4173/dist/snapshot/metadata.json",
+      "http://127.0.0.1:4173/dist/snapshot/grid.json",
+      "http://127.0.0.1:4173/dist/snapshot/deposits.geojson",
+      "http://127.0.0.1:4173/dist/snapshot/targets.json",
+      "http://127.0.0.1:4173/dist/snapshot/explanations/r-43_c4.json",
+      "http://127.0.0.1:4173/dist/basemap/land.geojson",
+      "http://127.0.0.1:4173/dist/basemap/coastline.geojson",
+      "http://127.0.0.1:4173/dist/basemap/boundaries.geojson",
+      "http://127.0.0.1:4173/dist/basemap/towns.geojson"
+    ]
+  },
+  "mobile": {
+    "viewportWidth": 390,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "readyMs": "4000",
+    "layerRenderMs": "749",
+    "features": "30380",
+    "resourceCount": 11,
+    "externalResources": [],
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 9,
+    "deviceMemoryGB": 8,
+    "resourceNames": [
+      "http://127.0.0.1:4173/dist/assets/index-D91HUfSc.js",
+      "http://127.0.0.1:4173/dist/assets/index-D2h2T0AL.css",
+      "http://127.0.0.1:4173/dist/snapshot/metadata.json",
+      "http://127.0.0.1:4173/dist/snapshot/grid.json",
+      "http://127.0.0.1:4173/dist/snapshot/deposits.geojson",
+      "http://127.0.0.1:4173/dist/snapshot/targets.json",
+      "http://127.0.0.1:4173/dist/snapshot/explanations/r-43_c4.json",
+      "http://127.0.0.1:4173/dist/basemap/land.geojson",
+      "http://127.0.0.1:4173/dist/basemap/coastline.geojson",
+      "http://127.0.0.1:4173/dist/basemap/boundaries.geojson",
+      "http://127.0.0.1:4173/dist/basemap/towns.geojson"
+    ]
+  },
+  "apiUnavailable": {
+    "heading": "Local API is unavailable",
+    "body": "Local API is unavailable\n\nThis location is outside the modelled cells, or the requested data file is unavailable.\n\nStart the existing FastAPI service with all required data artifacts and use the Vite development proxy. The app stays in API mode.\n\nRetry connection",
+    "mode": "API retained; no silent snapshot fallback"
+  },
+  "interactions": {
+    "mapPan": {
+      "before": "137.154517,-18.096320",
+      "after": "135.338463,-18.096320"
+    },
+    "directPolygonClick": {
+      "cellId": "r-403_c68",
+      "score": 0,
+      "limitingComponents": [
+        "source",
+        "deposition"
+      ]
+    },
+    "savedTargetViewportFilter": {
+      "emptyCount": 0,
+      "total": 20,
+      "emptyHeading": "No targets in this view",
+      "csvDisabled": true,
+      "restoredCount": 20
+    },
+    "productionConsole": {
+      "capturedWarningsOrErrors": 0,
+      "scope": "Final built /dist application; earlier Vite/HMR errors and browser-extension metadata messages excluded and reviewed separately"
+    }
+  }
+}

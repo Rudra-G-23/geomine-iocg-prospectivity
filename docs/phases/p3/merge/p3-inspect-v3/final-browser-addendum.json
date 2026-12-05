@@ -1,0 +1,12 @@
+{
+  "walkthrough": {
+    "emptySelectionRestored": true,
+    "firstActualGridCell": "r-473_c184",
+    "keepCellRetained": true,
+    "manualKeyboardPanCancelled": true,
+    "focusReturnedToLegendOnExplicitExit": true,
+    "description": "Observed native UI actions in final V3 production snapshot build."
+  },
+  "observedUi": "inspect-v3",
+  "selectedReviewCell": "r-335_c41"
+}

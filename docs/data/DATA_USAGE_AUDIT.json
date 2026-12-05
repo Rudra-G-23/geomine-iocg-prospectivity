@@ -1,0 +1,3414 @@
+{
+  "review_date": "2026-12-04",
+  "scope": "Read-only archive inventory and tabular validation. No data replacement, snapshot re-export, raster processing, backend startup, training or new feature capability. Uploaded archive staged outside both packages.",
+  "baseline": "geomine-ui-ux-refresh",
+  "project": "geomine-ui-simplification-v2",
+  "archive": {
+    "filename": "processed.zip",
+    "bytes": 4055379,
+    "sha256": "5305bbb6080ac2a928b8925a7dbbaa15e17f699ee976131a0ffc7e4c1a4e2ece",
+    "entries": 41,
+    "files": 37,
+    "uncompressed_bytes": 4217813,
+    "parquet_entries": 14,
+    "unique_parquet_payloads": 12,
+    "unsafe_entries": 0,
+    "files_by_suffix": {
+      "parquet": 14,
+      "dvc": 12,
+      "json": 10,
+      "md": 1
+    }
+  },
+  "archive_members": [
+    {
+      "path": "processed/",
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "is_directory": true,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 0.0
+    },
+    {
+      "path": "processed/phase-1a/",
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "is_directory": true,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 0.0
+    },
+    {
+      "path": "processed/phase-1a/phase1a_cells.parquet",
+      "bytes": 318057,
+      "compressed_bytes": 308340,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.03
+    },
+    {
+      "path": "processed/phase-1a/phase1a_cells.parquet.dvc",
+      "bytes": 103,
+      "compressed_bytes": 92,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.12
+    },
+    {
+      "path": "processed/phase-1a/phase1a_deposit_audit.parquet",
+      "bytes": 5145,
+      "compressed_bytes": 2980,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.73
+    },
+    {
+      "path": "processed/phase-1a/phase1a_deposit_audit.parquet.dvc",
+      "bytes": 109,
+      "compressed_bytes": 94,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.16
+    },
+    {
+      "path": "processed/phase-1a/phase1a_expert_comparison.parquet",
+      "bytes": 172196,
+      "compressed_bytes": 163545,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.05
+    },
+    {
+      "path": "processed/phase-1a/phase1a_expert_comparison.parquet.dvc",
+      "bytes": 115,
+      "compressed_bytes": 102,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.13
+    },
+    {
+      "path": "processed/phase-1a/phase1a_expert_schema.json",
+      "bytes": 1069,
+      "compressed_bytes": 181,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 5.91
+    },
+    {
+      "path": "processed/phase-1a/phase1a_footprint_audit.parquet",
+      "bytes": 14675,
+      "compressed_bytes": 4683,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 3.13
+    },
+    {
+      "path": "processed/phase-1a/phase1a_footprint_audit.parquet.dvc",
+      "bytes": 112,
+      "compressed_bytes": 99,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.13
+    },
+    {
+      "path": "processed/phase-1a/phase1a_manifest.json",
+      "bytes": 5374,
+      "compressed_bytes": 1790,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 3.0
+    },
+    {
+      "path": "processed/phase-1a/phase1a_schema.json",
+      "bytes": 5994,
+      "compressed_bytes": 866,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 6.92
+    },
+    {
+      "path": "processed/phase-1a/phase1a_spatial_verification.json",
+      "bytes": 5589,
+      "compressed_bytes": 829,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 6.74
+    },
+    {
+      "path": "processed/phase-1b/",
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "is_directory": true,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 0.0
+    },
+    {
+      "path": "processed/phase-1b/phase1b_baseline.parquet",
+      "bytes": 131023,
+      "compressed_bytes": 121987,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.07
+    },
+    {
+      "path": "processed/phase-1b/phase1b_baseline.parquet.dvc",
+      "bytes": 106,
+      "compressed_bytes": 94,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.13
+    },
+    {
+      "path": "processed/phase-1b/phase1b_cells.parquet",
+      "bytes": 536180,
+      "compressed_bytes": 523495,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.02
+    },
+    {
+      "path": "processed/phase-1b/phase1b_cells.parquet.dvc",
+      "bytes": 103,
+      "compressed_bytes": 92,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.12
+    },
+    {
+      "path": "processed/phase-1b/phase1b_deposit_audit.parquet",
+      "bytes": 6176,
+      "compressed_bytes": 3805,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.62
+    },
+    {
+      "path": "processed/phase-1b/phase1b_deposit_audit.parquet.dvc",
+      "bytes": 109,
+      "compressed_bytes": 95,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.15
+    },
+    {
+      "path": "processed/phase-1b/phase1b_expert_comparison.parquet",
+      "bytes": 255332,
+      "compressed_bytes": 244434,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.04
+    },
+    {
+      "path": "processed/phase-1b/phase1b_expert_comparison.parquet.dvc",
+      "bytes": 115,
+      "compressed_bytes": 102,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.13
+    },
+    {
+      "path": "processed/phase-1b/phase1b_expert_schema.json",
+      "bytes": 1069,
+      "compressed_bytes": 181,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 5.91
+    },
+    {
+      "path": "processed/phase-1b/phase1b_folds.parquet",
+      "bytes": 30918,
+      "compressed_bytes": 22241,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.39
+    },
+    {
+      "path": "processed/phase-1b/phase1b_folds.parquet.dvc",
+      "bytes": 102,
+      "compressed_bytes": 91,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.12
+    },
+    {
+      "path": "processed/phase-1b/phase1b_manifest.json",
+      "bytes": 15840,
+      "compressed_bytes": 3299,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 4.8
+    },
+    {
+      "path": "processed/phase-1b/phase1b_predictions.parquet",
+      "bytes": 943380,
+      "compressed_bytes": 927981,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.02
+    },
+    {
+      "path": "processed/phase-1b/phase1b_predictions.parquet.dvc",
+      "bytes": 109,
+      "compressed_bytes": 97,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.12
+    },
+    {
+      "path": "processed/phase-1b/phase1b_schema.json",
+      "bytes": 5906,
+      "compressed_bytes": 847,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 6.97
+    },
+    {
+      "path": "processed/phase-b3/",
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "is_directory": true,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 0.0
+    },
+    {
+      "path": "processed/phase-b3/phase2_distance_manifest.json",
+      "bytes": 1397,
+      "compressed_bytes": 792,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.76
+    },
+    {
+      "path": "processed/phase-b3/phase_b3_cells.parquet",
+      "bytes": 1169014,
+      "compressed_bytes": 1148247,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.02
+    },
+    {
+      "path": "processed/phase-b3/phase_b3_cells.parquet.dvc",
+      "bytes": 105,
+      "compressed_bytes": 95,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.11
+    },
+    {
+      "path": "processed/phase-b3/phase_b3_deposit_distances.parquet",
+      "bytes": 257371,
+      "compressed_bytes": 249604,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.03
+    },
+    {
+      "path": "processed/phase-b3/phase_b3_deposit_distances.parquet.dvc",
+      "bytes": 116,
+      "compressed_bytes": 102,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.14
+    },
+    {
+      "path": "processed/phase1a_cells.parquet",
+      "bytes": 318057,
+      "compressed_bytes": 308340,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.03
+    },
+    {
+      "path": "processed/phase1a_deposit_audit.parquet",
+      "bytes": 5145,
+      "compressed_bytes": 2980,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.73
+    },
+    {
+      "path": "processed/phase1a_manifest.json",
+      "bytes": 797,
+      "compressed_bytes": 408,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 1.95
+    },
+    {
+      "path": "processed/phase1a_schema.json",
+      "bytes": 5854,
+      "compressed_bytes": 841,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 6.96
+    },
+    {
+      "path": "processed/README.md",
+      "bytes": 4951,
+      "compressed_bytes": 2070,
+      "is_directory": false,
+      "unsafe_path": false,
+      "symlink": false,
+      "compression_ratio": 2.39
+    }
+  ],
+  "archive_file_hashes_and_package_matches": [
+    {
+      "archive_path": "processed/phase-1a/phase1a_cells.parquet",
+      "bytes": 318057,
+      "sha256": "499982d83b7803bd7caa118582520df1d7991a704105e5a3256b9f1673bcb979",
+      "project_path": "data/processed/phase-1a/phase1a_cells.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_cells.parquet.dvc",
+      "bytes": 103,
+      "sha256": "3c9ff8cb8d0ebb3b94c075f0db0ec49a19d2d2d24ecbb20f2d995d022ff6e179",
+      "project_path": "data/processed/phase-1a/phase1a_cells.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_deposit_audit.parquet",
+      "bytes": 5145,
+      "sha256": "048e42a5bb6a95c6dfc94303921c85cc18d0a88a715a73a7407bb516db7054b5",
+      "project_path": "data/processed/phase-1a/phase1a_deposit_audit.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_deposit_audit.parquet.dvc",
+      "bytes": 109,
+      "sha256": "8f2d831d772dffef1e1e464cade64fe26dcb4137a8478447d0ff0c54e7527a7e",
+      "project_path": "data/processed/phase-1a/phase1a_deposit_audit.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_expert_comparison.parquet",
+      "bytes": 172196,
+      "sha256": "3f4364ecdb082d567e4312a5569aeb949f20837092d2669444fb75583bc13519",
+      "project_path": "data/processed/phase-1a/phase1a_expert_comparison.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_expert_comparison.parquet.dvc",
+      "bytes": 115,
+      "sha256": "f758faf1a63ef76274522e7b0a6e7ff2cd52c8f5a2cb0753ebeef72a97172497",
+      "project_path": "data/processed/phase-1a/phase1a_expert_comparison.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_expert_schema.json",
+      "bytes": 1069,
+      "sha256": "638ea2050d53b109c53e79f49c3d6c89e5b64623ca0463f39a1fd83f0d4c4fda",
+      "project_path": "data/processed/phase-1a/phase1a_expert_schema.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_footprint_audit.parquet",
+      "bytes": 14675,
+      "sha256": "58d668af705060b2ecb97beae5aa09cd71d6099939dccc38b1e4abc7d65725fb",
+      "project_path": "data/processed/phase-1a/phase1a_footprint_audit.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_footprint_audit.parquet.dvc",
+      "bytes": 112,
+      "sha256": "cbdc5db25bbf0d27f57514be3d4a5f187a735b00a21e9a20154d3dd0ce26edea",
+      "project_path": "data/processed/phase-1a/phase1a_footprint_audit.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_manifest.json",
+      "bytes": 5374,
+      "sha256": "d0c7f36e1f42b99045ca858a0b6ccff293b524135c6d3bf5ec6dbf0a672373ac",
+      "project_path": "data/processed/phase-1a/phase1a_manifest.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_schema.json",
+      "bytes": 5994,
+      "sha256": "2b5852c81ce282ff9acc741a9fd17c93e7b71f7bbab968a802045252ea45bbfd",
+      "project_path": "data/processed/phase-1a/phase1a_schema.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1a/phase1a_spatial_verification.json",
+      "bytes": 5589,
+      "sha256": "408b7bfaf2e089d5da4bf42377456fef4702a8fbba2863ef39d07601006a1704",
+      "project_path": "data/processed/phase-1a/phase1a_spatial_verification.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_baseline.parquet",
+      "bytes": 131023,
+      "sha256": "b229528a6f194915de5f5f3ab8faffc00fc672286c7878ecfc18eb5902cd9551",
+      "project_path": "data/processed/phase-1b/phase1b_baseline.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_baseline.parquet.dvc",
+      "bytes": 106,
+      "sha256": "2eb8cdeed15970f22d75ea5a61b24ba83124890f23cada559409ea3f1dfde786",
+      "project_path": "data/processed/phase-1b/phase1b_baseline.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_cells.parquet",
+      "bytes": 536180,
+      "sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
+      "project_path": "data/processed/phase-1b/phase1b_cells.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_cells.parquet.dvc",
+      "bytes": 103,
+      "sha256": "4f7f9901978446e07692f00299249be0e7586ec2b4ad82cc90124e45653514b1",
+      "project_path": "data/processed/phase-1b/phase1b_cells.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_deposit_audit.parquet",
+      "bytes": 6176,
+      "sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+      "project_path": "data/processed/phase-1b/phase1b_deposit_audit.parquet",
+      "included_in_project": true,
+      "project_sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+      "matches_project": true
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_deposit_audit.parquet.dvc",
+      "bytes": 109,
+      "sha256": "345b566f3e9077a5fb9445a9fae8b8081b8e8896148d8d449d91ed0d197c2924",
+      "project_path": "data/processed/phase-1b/phase1b_deposit_audit.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_expert_comparison.parquet",
+      "bytes": 255332,
+      "sha256": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180",
+      "project_path": "data/processed/phase-1b/phase1b_expert_comparison.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_expert_comparison.parquet.dvc",
+      "bytes": 115,
+      "sha256": "6d3e1c6be0df3f91b4fd8a8f07767cb2028f0b7e4bbc5047c95214f05e063bea",
+      "project_path": "data/processed/phase-1b/phase1b_expert_comparison.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_expert_schema.json",
+      "bytes": 1069,
+      "sha256": "638ea2050d53b109c53e79f49c3d6c89e5b64623ca0463f39a1fd83f0d4c4fda",
+      "project_path": "data/processed/phase-1b/phase1b_expert_schema.json",
+      "included_in_project": true,
+      "project_sha256": "638ea2050d53b109c53e79f49c3d6c89e5b64623ca0463f39a1fd83f0d4c4fda",
+      "matches_project": true
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_folds.parquet",
+      "bytes": 30918,
+      "sha256": "0e24921606acd4d324bce0f089c098a2f10a66d6512d6eac7ec2a64722e4263e",
+      "project_path": "data/processed/phase-1b/phase1b_folds.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_folds.parquet.dvc",
+      "bytes": 102,
+      "sha256": "020a2b2d4a6b89da55cd18d0f4323a327f37193ad01456af8126d8afea685dab",
+      "project_path": "data/processed/phase-1b/phase1b_folds.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_manifest.json",
+      "bytes": 15840,
+      "sha256": "dc73f725e4f8881e7cd3c9bb138c0434821396420f989be06fd69582ca2aa1ba",
+      "project_path": "data/processed/phase-1b/phase1b_manifest.json",
+      "included_in_project": true,
+      "project_sha256": "dc73f725e4f8881e7cd3c9bb138c0434821396420f989be06fd69582ca2aa1ba",
+      "matches_project": true
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_predictions.parquet",
+      "bytes": 943380,
+      "sha256": "aeda1da1c984f6d1a3a56085298f94ba4ba60417492a5e770c2caa45008cef12",
+      "project_path": "data/processed/phase-1b/phase1b_predictions.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_predictions.parquet.dvc",
+      "bytes": 109,
+      "sha256": "28e2694fac06b6c6701b4fe0bab769859bd4520a1bb8330e54672019b08d003e",
+      "project_path": "data/processed/phase-1b/phase1b_predictions.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-1b/phase1b_schema.json",
+      "bytes": 5906,
+      "sha256": "f8d6148211551fa9e36a890e63f500219f44c483ded2d1aa808b2bd4cff1e317",
+      "project_path": "data/processed/phase-1b/phase1b_schema.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-b3/phase2_distance_manifest.json",
+      "bytes": 1397,
+      "sha256": "1b90ce6656fe0d21cd27600017cadd61b789076b91d2833119d11146a37c6f05",
+      "project_path": "data/processed/phase-b3/phase2_distance_manifest.json",
+      "included_in_project": true,
+      "project_sha256": "1b90ce6656fe0d21cd27600017cadd61b789076b91d2833119d11146a37c6f05",
+      "matches_project": true
+    },
+    {
+      "archive_path": "processed/phase-b3/phase_b3_cells.parquet",
+      "bytes": 1169014,
+      "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "project_path": "data/processed/phase-b3/phase_b3_cells.parquet",
+      "included_in_project": true,
+      "project_sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "matches_project": true
+    },
+    {
+      "archive_path": "processed/phase-b3/phase_b3_cells.parquet.dvc",
+      "bytes": 105,
+      "sha256": "049294413e6d6131995ec13303ee13092508b9a20eec6f23a31ab16d8350e6b5",
+      "project_path": "data/processed/phase-b3/phase_b3_cells.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase-b3/phase_b3_deposit_distances.parquet",
+      "bytes": 257371,
+      "sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+      "project_path": "data/processed/phase-b3/phase_b3_deposit_distances.parquet",
+      "included_in_project": true,
+      "project_sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+      "matches_project": true
+    },
+    {
+      "archive_path": "processed/phase-b3/phase_b3_deposit_distances.parquet.dvc",
+      "bytes": 116,
+      "sha256": "43185d6342357c8d43fd3be3f23e617c5f1ede55f4b38746e9a42d72a782f596",
+      "project_path": "data/processed/phase-b3/phase_b3_deposit_distances.parquet.dvc",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase1a_cells.parquet",
+      "bytes": 318057,
+      "sha256": "499982d83b7803bd7caa118582520df1d7991a704105e5a3256b9f1673bcb979",
+      "project_path": "data/processed/phase1a_cells.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase1a_deposit_audit.parquet",
+      "bytes": 5145,
+      "sha256": "048e42a5bb6a95c6dfc94303921c85cc18d0a88a715a73a7407bb516db7054b5",
+      "project_path": "data/processed/phase1a_deposit_audit.parquet",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase1a_manifest.json",
+      "bytes": 797,
+      "sha256": "5ceedf2494c9a020bf4c13f411ce298792a2b6a6df78b29d4d20e374bfd149a2",
+      "project_path": "data/processed/phase1a_manifest.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/phase1a_schema.json",
+      "bytes": 5854,
+      "sha256": "30417ff9fb3b66e8c3af11c9804db2ec2b38871bbcbd705c9bd53f2c5ee89d76",
+      "project_path": "data/processed/phase1a_schema.json",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    },
+    {
+      "archive_path": "processed/README.md",
+      "bytes": 4951,
+      "sha256": "cef384922d529a250f6a7161d65e3899d07eae6588544cb65adfd78f464749b9",
+      "project_path": "data/processed/README.md",
+      "included_in_project": false,
+      "project_sha256": null,
+      "matches_project": null
+    }
+  ],
+  "parquet_review": {
+    "engine": "Polars 2.2.0",
+    "read_scope": "Complete small tabular Parquets only; no raster or scientific-output writes",
+    "datasets": [
+      {
+        "path": "processed/phase-1a/phase1a_cells.parquet",
+        "bytes": 318057,
+        "sha256": "499982d83b7803bd7caa118582520df1d7991a704105e5a3256b9f1673bcb979",
+        "rows": 17830,
+        "columns": 22,
+        "schema": {
+          "cell_id": "String",
+          "grid_row": "Int32",
+          "grid_col": "Int32",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "longitude": "Float64",
+          "latitude": "Float64",
+          "spatial_block_id": "String",
+          "source_s6": "Float32",
+          "coverage_source_s6": "Boolean",
+          "missing_source_s6": "Boolean",
+          "driver_d3": "Float32",
+          "coverage_driver_d3": "Boolean",
+          "missing_driver_d3": "Boolean",
+          "pathway_p3": "Float32",
+          "coverage_pathway_p3": "Boolean",
+          "missing_pathway_p3": "Boolean",
+          "trap_t1b1": "Float32",
+          "coverage_trap_t1b1": "Boolean",
+          "missing_trap_t1b1": "Boolean",
+          "known_iocg": "Boolean",
+          "label_status": "String"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "grid_row": 0,
+          "grid_col": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "longitude": 0,
+          "latitude": 0,
+          "spatial_block_id": 0,
+          "source_s6": 0,
+          "coverage_source_s6": 0,
+          "missing_source_s6": 0,
+          "driver_d3": 0,
+          "coverage_driver_d3": 0,
+          "missing_driver_d3": 0,
+          "pathway_p3": 0,
+          "coverage_pathway_p3": 0,
+          "missing_pathway_p3": 0,
+          "trap_t1b1": 0,
+          "coverage_trap_t1b1": 0,
+          "missing_trap_t1b1": 0,
+          "known_iocg": 0,
+          "label_status": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 17830,
+          "null": 0,
+          "in_current_serving_grid": 17830,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 12550,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "coverage_source_s6": [
+            {
+              "coverage_source_s6": true,
+              "len": 17830
+            }
+          ],
+          "missing_source_s6": [
+            {
+              "missing_source_s6": false,
+              "len": 17830
+            }
+          ],
+          "coverage_driver_d3": [
+            {
+              "coverage_driver_d3": true,
+              "len": 17830
+            }
+          ],
+          "missing_driver_d3": [
+            {
+              "missing_driver_d3": false,
+              "len": 17830
+            }
+          ],
+          "coverage_pathway_p3": [
+            {
+              "coverage_pathway_p3": true,
+              "len": 17830
+            }
+          ],
+          "missing_pathway_p3": [
+            {
+              "missing_pathway_p3": false,
+              "len": 17830
+            }
+          ],
+          "coverage_trap_t1b1": [
+            {
+              "coverage_trap_t1b1": true,
+              "len": 17830
+            }
+          ],
+          "missing_trap_t1b1": [
+            {
+              "missing_trap_t1b1": false,
+              "len": 17830
+            }
+          ],
+          "known_iocg": [
+            {
+              "known_iocg": false,
+              "len": 17816
+            },
+            {
+              "known_iocg": true,
+              "len": 14
+            }
+          ],
+          "label_status": [
+            {
+              "label_status": "unlabelled",
+              "len": 17816
+            },
+            {
+              "label_status": "positive",
+              "len": 14
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 157500.0,
+            "max": 967500.0,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2277500.0,
+            "max": -1597500.0,
+            "nonfinite": 0
+          },
+          "source_s6": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "driver_d3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "pathway_p3": {
+            "min": 0.0,
+            "max": 585.0,
+            "nonfinite": 0
+          },
+          "trap_t1b1": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1a/phase1a_deposit_audit.parquet",
+        "bytes": 5145,
+        "sha256": "048e42a5bb6a95c6dfc94303921c85cc18d0a88a715a73a7407bb516db7054b5",
+        "rows": 29,
+        "columns": 9,
+        "schema": {
+          "Deposit": "String",
+          "Principal deposit group": "String",
+          "Principal deposit type": "String",
+          "Longitude": "Float64",
+          "Latitude": "Float64",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "in_footprint": "Boolean",
+          "cell_id": "String"
+        },
+        "null_counts": {
+          "Deposit": 0,
+          "Principal deposit group": 0,
+          "Principal deposit type": 0,
+          "Longitude": 0,
+          "Latitude": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "in_footprint": 0,
+          "cell_id": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 27,
+          "null": 0,
+          "in_current_serving_grid": 25,
+          "outside_current_serving_grid": 2,
+          "current_serving_cells_not_present": 30355,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "Principal deposit group": [
+            {
+              "Principal deposit group": "Iron oxide copper-gold",
+              "len": 29
+            }
+          ],
+          "Principal deposit type": [
+            {
+              "Principal deposit type": "Tennant Creek-type copper-gold",
+              "len": 19
+            },
+            {
+              "Principal deposit type": "Ernest Henry-type copper-gold",
+              "len": 10
+            }
+          ],
+          "in_footprint": [
+            {
+              "in_footprint": true,
+              "len": 16
+            },
+            {
+              "in_footprint": false,
+              "len": 13
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 144573.47461801957,
+            "max": 927181.966316863,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2406882.2991684615,
+            "max": -2082528.1274532375,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1a/phase1a_expert_comparison.parquet",
+        "bytes": 172196,
+        "sha256": "3f4364ecdb082d567e4312a5569aeb949f20837092d2669444fb75583bc13519",
+        "rows": 17830,
+        "columns": 16,
+        "schema": {
+          "cell_id": "String",
+          "expert_iocg_final": "Float32",
+          "coverage_expert_iocg_final": "Boolean",
+          "missing_expert_iocg_final": "Boolean",
+          "expert_iocg_final_d_norm": "Float32",
+          "coverage_expert_iocg_final_d_norm": "Boolean",
+          "missing_expert_iocg_final_d_norm": "Boolean",
+          "expert_iocg_final_p_norm": "Float32",
+          "coverage_expert_iocg_final_p_norm": "Boolean",
+          "missing_expert_iocg_final_p_norm": "Boolean",
+          "expert_iocg_final_s_norm": "Float32",
+          "coverage_expert_iocg_final_s_norm": "Boolean",
+          "missing_expert_iocg_final_s_norm": "Boolean",
+          "expert_iocg_final_t_norm": "Float32",
+          "coverage_expert_iocg_final_t_norm": "Boolean",
+          "missing_expert_iocg_final_t_norm": "Boolean"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "expert_iocg_final": 0,
+          "coverage_expert_iocg_final": 0,
+          "missing_expert_iocg_final": 0,
+          "expert_iocg_final_d_norm": 0,
+          "coverage_expert_iocg_final_d_norm": 0,
+          "missing_expert_iocg_final_d_norm": 0,
+          "expert_iocg_final_p_norm": 0,
+          "coverage_expert_iocg_final_p_norm": 0,
+          "missing_expert_iocg_final_p_norm": 0,
+          "expert_iocg_final_s_norm": 0,
+          "coverage_expert_iocg_final_s_norm": 0,
+          "missing_expert_iocg_final_s_norm": 0,
+          "expert_iocg_final_t_norm": 0,
+          "coverage_expert_iocg_final_t_norm": 0,
+          "missing_expert_iocg_final_t_norm": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 17830,
+          "null": 0,
+          "in_current_serving_grid": 17830,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 12550,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "coverage_expert_iocg_final": [
+            {
+              "coverage_expert_iocg_final": true,
+              "len": 17830
+            }
+          ],
+          "missing_expert_iocg_final": [
+            {
+              "missing_expert_iocg_final": false,
+              "len": 17830
+            }
+          ],
+          "coverage_expert_iocg_final_d_norm": [
+            {
+              "coverage_expert_iocg_final_d_norm": true,
+              "len": 17830
+            }
+          ],
+          "missing_expert_iocg_final_d_norm": [
+            {
+              "missing_expert_iocg_final_d_norm": false,
+              "len": 17830
+            }
+          ],
+          "coverage_expert_iocg_final_p_norm": [
+            {
+              "coverage_expert_iocg_final_p_norm": true,
+              "len": 17830
+            }
+          ],
+          "missing_expert_iocg_final_p_norm": [
+            {
+              "missing_expert_iocg_final_p_norm": false,
+              "len": 17830
+            }
+          ],
+          "coverage_expert_iocg_final_s_norm": [
+            {
+              "coverage_expert_iocg_final_s_norm": true,
+              "len": 17830
+            }
+          ],
+          "missing_expert_iocg_final_s_norm": [
+            {
+              "missing_expert_iocg_final_s_norm": false,
+              "len": 17830
+            }
+          ],
+          "coverage_expert_iocg_final_t_norm": [
+            {
+              "coverage_expert_iocg_final_t_norm": true,
+              "len": 17830
+            }
+          ],
+          "missing_expert_iocg_final_t_norm": [
+            {
+              "missing_expert_iocg_final_t_norm": false,
+              "len": 17830
+            }
+          ]
+        },
+        "selected_numeric_ranges": {}
+      },
+      {
+        "path": "processed/phase-1a/phase1a_footprint_audit.parquet",
+        "bytes": 14675,
+        "sha256": "58d668af705060b2ecb97beae5aa09cd71d6099939dccc38b1e4abc7d65725fb",
+        "rows": 29,
+        "columns": 42,
+        "schema": {
+          "Deposit": "String",
+          "Principal deposit group": "String",
+          "Principal deposit type": "String",
+          "Longitude": "Float64",
+          "Latitude": "Float64",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "in_footprint": "Boolean",
+          "cell_id": "String",
+          "in_selected_cell": "Boolean",
+          "polygon_covers": "Boolean",
+          "valid_D1a_norm_int": "Boolean",
+          "valid_D1b_norm_int": "Boolean",
+          "valid_D1c_norm_int": "Boolean",
+          "valid_D2a_norm_int": "Boolean",
+          "valid_D2b_norm_int": "Boolean",
+          "valid_D2c_norm_int": "Boolean",
+          "valid_D2d_norm_int": "Boolean",
+          "valid_D3_norm_int": "Boolean",
+          "valid_P1_norm_int": "Boolean",
+          "valid_P2a_norm_int": "Boolean",
+          "valid_P2b_norm_int": "Boolean",
+          "valid_P3_norm_int": "Boolean",
+          "valid_P4_norm_int": "Boolean",
+          "valid_S1b_norm_int": "Boolean",
+          "valid_S2_norm_int": "Boolean",
+          "valid_S3a_norm_int": "Boolean",
+          "valid_S3b_norm_int": "Boolean",
+          "valid_S4_norm_int": "Boolean",
+          "valid_S5_norm_int": "Boolean",
+          "valid_S6_norm_int": "Boolean",
+          "valid_T1a_norm_int": "Boolean",
+          "valid_T1b1_norm_int": "Boolean",
+          "valid_T1b2_norm_int": "Boolean",
+          "valid_T1b3_norm_int": "Boolean",
+          "valid_T1b4_norm_int": "Boolean",
+          "valid_T1c1_norm_int": "Boolean",
+          "valid_T1c2_norm_int": "Boolean",
+          "valid_T1c3_norm_int": "Boolean",
+          "valid_T1c4_norm_int": "Boolean",
+          "valid_T2_norm_int": "Boolean",
+          "valid_T3_norm_int": "Boolean"
+        },
+        "null_counts": {
+          "Deposit": 0,
+          "Principal deposit group": 0,
+          "Principal deposit type": 0,
+          "Longitude": 0,
+          "Latitude": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "in_footprint": 0,
+          "cell_id": 0,
+          "in_selected_cell": 0,
+          "polygon_covers": 0,
+          "valid_D1a_norm_int": 0,
+          "valid_D1b_norm_int": 0,
+          "valid_D1c_norm_int": 0,
+          "valid_D2a_norm_int": 0,
+          "valid_D2b_norm_int": 0,
+          "valid_D2c_norm_int": 0,
+          "valid_D2d_norm_int": 0,
+          "valid_D3_norm_int": 0,
+          "valid_P1_norm_int": 0,
+          "valid_P2a_norm_int": 0,
+          "valid_P2b_norm_int": 0,
+          "valid_P3_norm_int": 0,
+          "valid_P4_norm_int": 0,
+          "valid_S1b_norm_int": 0,
+          "valid_S2_norm_int": 0,
+          "valid_S3a_norm_int": 0,
+          "valid_S3b_norm_int": 0,
+          "valid_S4_norm_int": 0,
+          "valid_S5_norm_int": 0,
+          "valid_S6_norm_int": 0,
+          "valid_T1a_norm_int": 0,
+          "valid_T1b1_norm_int": 0,
+          "valid_T1b2_norm_int": 0,
+          "valid_T1b3_norm_int": 0,
+          "valid_T1b4_norm_int": 0,
+          "valid_T1c1_norm_int": 0,
+          "valid_T1c2_norm_int": 0,
+          "valid_T1c3_norm_int": 0,
+          "valid_T1c4_norm_int": 0,
+          "valid_T2_norm_int": 0,
+          "valid_T3_norm_int": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 27,
+          "null": 0,
+          "in_current_serving_grid": 25,
+          "outside_current_serving_grid": 2,
+          "current_serving_cells_not_present": 30355,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "Principal deposit group": [
+            {
+              "Principal deposit group": "Iron oxide copper-gold",
+              "len": 29
+            }
+          ],
+          "Principal deposit type": [
+            {
+              "Principal deposit type": "Tennant Creek-type copper-gold",
+              "len": 19
+            },
+            {
+              "Principal deposit type": "Ernest Henry-type copper-gold",
+              "len": 10
+            }
+          ],
+          "in_footprint": [
+            {
+              "in_footprint": true,
+              "len": 16
+            },
+            {
+              "in_footprint": false,
+              "len": 13
+            }
+          ],
+          "in_selected_cell": [
+            {
+              "in_selected_cell": true,
+              "len": 16
+            },
+            {
+              "in_selected_cell": false,
+              "len": 13
+            }
+          ],
+          "polygon_covers": [
+            {
+              "polygon_covers": true,
+              "len": 16
+            },
+            {
+              "polygon_covers": false,
+              "len": 13
+            }
+          ],
+          "valid_D1a_norm_int": [
+            {
+              "valid_D1a_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D1a_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D1b_norm_int": [
+            {
+              "valid_D1b_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D1b_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D1c_norm_int": [
+            {
+              "valid_D1c_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D1c_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D2a_norm_int": [
+            {
+              "valid_D2a_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D2a_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D2b_norm_int": [
+            {
+              "valid_D2b_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D2b_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D2c_norm_int": [
+            {
+              "valid_D2c_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D2c_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D2d_norm_int": [
+            {
+              "valid_D2d_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D2d_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_D3_norm_int": [
+            {
+              "valid_D3_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_D3_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_P1_norm_int": [
+            {
+              "valid_P1_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_P1_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_P2a_norm_int": [
+            {
+              "valid_P2a_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_P2a_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_P2b_norm_int": [
+            {
+              "valid_P2b_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_P2b_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_P3_norm_int": [
+            {
+              "valid_P3_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_P3_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_P4_norm_int": [
+            {
+              "valid_P4_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_P4_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S1b_norm_int": [
+            {
+              "valid_S1b_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S1b_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S2_norm_int": [
+            {
+              "valid_S2_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S2_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S3a_norm_int": [
+            {
+              "valid_S3a_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S3a_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S3b_norm_int": [
+            {
+              "valid_S3b_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S3b_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S4_norm_int": [
+            {
+              "valid_S4_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S4_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S5_norm_int": [
+            {
+              "valid_S5_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S5_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_S6_norm_int": [
+            {
+              "valid_S6_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_S6_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1a_norm_int": [
+            {
+              "valid_T1a_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1a_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1b1_norm_int": [
+            {
+              "valid_T1b1_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1b1_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1b2_norm_int": [
+            {
+              "valid_T1b2_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1b2_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1b3_norm_int": [
+            {
+              "valid_T1b3_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1b3_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1b4_norm_int": [
+            {
+              "valid_T1b4_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1b4_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1c1_norm_int": [
+            {
+              "valid_T1c1_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1c1_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1c2_norm_int": [
+            {
+              "valid_T1c2_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1c2_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1c3_norm_int": [
+            {
+              "valid_T1c3_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1c3_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T1c4_norm_int": [
+            {
+              "valid_T1c4_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T1c4_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T2_norm_int": [
+            {
+              "valid_T2_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T2_norm_int": false,
+              "len": 1
+            }
+          ],
+          "valid_T3_norm_int": [
+            {
+              "valid_T3_norm_int": true,
+              "len": 28
+            },
+            {
+              "valid_T3_norm_int": false,
+              "len": 1
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 144573.47461801957,
+            "max": 927181.966316863,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2406882.2991684615,
+            "max": -2082528.1274532375,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1b/phase1b_baseline.parquet",
+        "bytes": 131023,
+        "sha256": "b229528a6f194915de5f5f3ab8faffc00fc672286c7878ecfc18eb5902cd9551",
+        "rows": 30380,
+        "columns": 6,
+        "schema": {
+          "cell_id": "String",
+          "component_source": "Float64",
+          "component_energy": "Float64",
+          "component_pathway": "Float64",
+          "component_deposition": "Float64",
+          "baseline_score": "Float64"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "component_source": 0,
+          "component_energy": 0,
+          "component_pathway": 0,
+          "component_deposition": 0,
+          "baseline_score": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {},
+        "selected_numeric_ranges": {
+          "component_source": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_energy": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_pathway": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_deposition": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "baseline_score": {
+            "min": 0.0,
+            "max": 63.864399788970076,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1b/phase1b_cells.parquet",
+        "bytes": 536180,
+        "sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
+        "rows": 30380,
+        "columns": 22,
+        "schema": {
+          "cell_id": "String",
+          "grid_row": "Int32",
+          "grid_col": "Int32",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "longitude": "Float64",
+          "latitude": "Float64",
+          "spatial_block_id": "String",
+          "source_s6": "Float32",
+          "coverage_source_s6": "Boolean",
+          "missing_source_s6": "Boolean",
+          "driver_d3": "Float32",
+          "coverage_driver_d3": "Boolean",
+          "missing_driver_d3": "Boolean",
+          "pathway_p3": "Float32",
+          "coverage_pathway_p3": "Boolean",
+          "missing_pathway_p3": "Boolean",
+          "trap_t1b1": "Float32",
+          "coverage_trap_t1b1": "Boolean",
+          "missing_trap_t1b1": "Boolean",
+          "known_iocg": "Boolean",
+          "label_status": "String"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "grid_row": 0,
+          "grid_col": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "longitude": 0,
+          "latitude": 0,
+          "spatial_block_id": 0,
+          "source_s6": 0,
+          "coverage_source_s6": 0,
+          "missing_source_s6": 0,
+          "driver_d3": 0,
+          "coverage_driver_d3": 0,
+          "missing_driver_d3": 0,
+          "pathway_p3": 0,
+          "coverage_pathway_p3": 0,
+          "missing_pathway_p3": 0,
+          "trap_t1b1": 0,
+          "coverage_trap_t1b1": 0,
+          "missing_trap_t1b1": 0,
+          "known_iocg": 0,
+          "label_status": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {
+          "coverage_source_s6": [
+            {
+              "coverage_source_s6": true,
+              "len": 30380
+            }
+          ],
+          "missing_source_s6": [
+            {
+              "missing_source_s6": false,
+              "len": 30380
+            }
+          ],
+          "coverage_driver_d3": [
+            {
+              "coverage_driver_d3": true,
+              "len": 30380
+            }
+          ],
+          "missing_driver_d3": [
+            {
+              "missing_driver_d3": false,
+              "len": 30380
+            }
+          ],
+          "coverage_pathway_p3": [
+            {
+              "coverage_pathway_p3": true,
+              "len": 30380
+            }
+          ],
+          "missing_pathway_p3": [
+            {
+              "missing_pathway_p3": false,
+              "len": 30380
+            }
+          ],
+          "coverage_trap_t1b1": [
+            {
+              "coverage_trap_t1b1": true,
+              "len": 30380
+            }
+          ],
+          "missing_trap_t1b1": [
+            {
+              "missing_trap_t1b1": false,
+              "len": 30380
+            }
+          ],
+          "known_iocg": [
+            {
+              "known_iocg": false,
+              "len": 30355
+            },
+            {
+              "known_iocg": true,
+              "len": 25
+            }
+          ],
+          "label_status": [
+            {
+              "label_status": "unlabelled",
+              "len": 30355
+            },
+            {
+              "label_status": "positive",
+              "len": 25
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 87500.0,
+            "max": 1032500.0,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2362500.0,
+            "max": -1507500.0,
+            "nonfinite": 0
+          },
+          "source_s6": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "driver_d3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "pathway_p3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "trap_t1b1": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1b/phase1b_deposit_audit.parquet",
+        "bytes": 6176,
+        "sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+        "rows": 43,
+        "columns": 10,
+        "schema": {
+          "Deposit": "String",
+          "Principal deposit group": "String",
+          "Principal deposit type": "String",
+          "Longitude": "Float64",
+          "Latitude": "Float64",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "in_footprint": "Boolean",
+          "cell_id": "String",
+          "in_modelling_coverage": "Boolean"
+        },
+        "null_counts": {
+          "Deposit": 0,
+          "Principal deposit group": 0,
+          "Principal deposit type": 0,
+          "Longitude": 0,
+          "Latitude": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "in_footprint": 0,
+          "cell_id": 0,
+          "in_modelling_coverage": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 41,
+          "null": 0,
+          "in_current_serving_grid": 25,
+          "outside_current_serving_grid": 16,
+          "current_serving_cells_not_present": 30355,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "Principal deposit group": [
+            {
+              "Principal deposit group": "Iron oxide copper-gold",
+              "len": 43
+            }
+          ],
+          "Principal deposit type": [
+            {
+              "Principal deposit type": "Tennant Creek-type copper-gold",
+              "len": 20
+            },
+            {
+              "Principal deposit type": "Ernest Henry-type copper-gold",
+              "len": 13
+            },
+            {
+              "Principal deposit type": "Olympic Dam-type copper-gold-uranium",
+              "len": 10
+            }
+          ],
+          "in_footprint": [
+            {
+              "in_footprint": true,
+              "len": 28
+            },
+            {
+              "in_footprint": false,
+              "len": 15
+            }
+          ],
+          "in_modelling_coverage": [
+            {
+              "in_modelling_coverage": true,
+              "len": 27
+            },
+            {
+              "in_modelling_coverage": false,
+              "len": 16
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 144573.47461801957,
+            "max": 1274210.291563344,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -3783244.3827325087,
+            "max": -2038769.552624183,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1b/phase1b_expert_comparison.parquet",
+        "bytes": 255332,
+        "sha256": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180",
+        "rows": 30380,
+        "columns": 16,
+        "schema": {
+          "cell_id": "String",
+          "expert_iocg_final": "Float32",
+          "coverage_expert_iocg_final": "Boolean",
+          "missing_expert_iocg_final": "Boolean",
+          "expert_iocg_final_d_norm": "Float32",
+          "coverage_expert_iocg_final_d_norm": "Boolean",
+          "missing_expert_iocg_final_d_norm": "Boolean",
+          "expert_iocg_final_p_norm": "Float32",
+          "coverage_expert_iocg_final_p_norm": "Boolean",
+          "missing_expert_iocg_final_p_norm": "Boolean",
+          "expert_iocg_final_s_norm": "Float32",
+          "coverage_expert_iocg_final_s_norm": "Boolean",
+          "missing_expert_iocg_final_s_norm": "Boolean",
+          "expert_iocg_final_t_norm": "Float32",
+          "coverage_expert_iocg_final_t_norm": "Boolean",
+          "missing_expert_iocg_final_t_norm": "Boolean"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "expert_iocg_final": 0,
+          "coverage_expert_iocg_final": 0,
+          "missing_expert_iocg_final": 0,
+          "expert_iocg_final_d_norm": 0,
+          "coverage_expert_iocg_final_d_norm": 0,
+          "missing_expert_iocg_final_d_norm": 0,
+          "expert_iocg_final_p_norm": 0,
+          "coverage_expert_iocg_final_p_norm": 0,
+          "missing_expert_iocg_final_p_norm": 0,
+          "expert_iocg_final_s_norm": 0,
+          "coverage_expert_iocg_final_s_norm": 0,
+          "missing_expert_iocg_final_s_norm": 0,
+          "expert_iocg_final_t_norm": 0,
+          "coverage_expert_iocg_final_t_norm": 0,
+          "missing_expert_iocg_final_t_norm": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {
+          "coverage_expert_iocg_final": [
+            {
+              "coverage_expert_iocg_final": true,
+              "len": 30380
+            }
+          ],
+          "missing_expert_iocg_final": [
+            {
+              "missing_expert_iocg_final": false,
+              "len": 30380
+            }
+          ],
+          "coverage_expert_iocg_final_d_norm": [
+            {
+              "coverage_expert_iocg_final_d_norm": true,
+              "len": 30380
+            }
+          ],
+          "missing_expert_iocg_final_d_norm": [
+            {
+              "missing_expert_iocg_final_d_norm": false,
+              "len": 30380
+            }
+          ],
+          "coverage_expert_iocg_final_p_norm": [
+            {
+              "coverage_expert_iocg_final_p_norm": true,
+              "len": 30380
+            }
+          ],
+          "missing_expert_iocg_final_p_norm": [
+            {
+              "missing_expert_iocg_final_p_norm": false,
+              "len": 30380
+            }
+          ],
+          "coverage_expert_iocg_final_s_norm": [
+            {
+              "coverage_expert_iocg_final_s_norm": true,
+              "len": 30380
+            }
+          ],
+          "missing_expert_iocg_final_s_norm": [
+            {
+              "missing_expert_iocg_final_s_norm": false,
+              "len": 30380
+            }
+          ],
+          "coverage_expert_iocg_final_t_norm": [
+            {
+              "coverage_expert_iocg_final_t_norm": true,
+              "len": 30380
+            }
+          ],
+          "missing_expert_iocg_final_t_norm": [
+            {
+              "missing_expert_iocg_final_t_norm": false,
+              "len": 30380
+            }
+          ]
+        },
+        "selected_numeric_ranges": {}
+      },
+      {
+        "path": "processed/phase-1b/phase1b_folds.parquet",
+        "bytes": 30918,
+        "sha256": "0e24921606acd4d324bce0f089c098a2f10a66d6512d6eac7ec2a64722e4263e",
+        "rows": 30380,
+        "columns": 6,
+        "schema": {
+          "cell_id": "String",
+          "spatial_block_id": "String",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "known_iocg": "Boolean",
+          "fold": "String"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "spatial_block_id": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "known_iocg": 0,
+          "fold": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {
+          "known_iocg": [
+            {
+              "known_iocg": false,
+              "len": 30355
+            },
+            {
+              "known_iocg": true,
+              "len": 25
+            }
+          ],
+          "fold": [
+            {
+              "fold": "west",
+              "len": 16982
+            },
+            {
+              "fold": "east",
+              "len": 13398
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 87500.0,
+            "max": 1032500.0,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2362500.0,
+            "max": -1507500.0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-1b/phase1b_predictions.parquet",
+        "bytes": 943380,
+        "sha256": "aeda1da1c984f6d1a3a56085298f94ba4ba60417492a5e770c2caa45008cef12",
+        "rows": 30380,
+        "columns": 37,
+        "schema": {
+          "cell_id": "String",
+          "grid_row": "Int32",
+          "grid_col": "Int32",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "longitude": "Float64",
+          "latitude": "Float64",
+          "spatial_block_id": "String",
+          "source_s6": "Float32",
+          "coverage_source_s6": "Boolean",
+          "missing_source_s6": "Boolean",
+          "driver_d3": "Float32",
+          "coverage_driver_d3": "Boolean",
+          "missing_driver_d3": "Boolean",
+          "pathway_p3": "Float32",
+          "coverage_pathway_p3": "Boolean",
+          "missing_pathway_p3": "Boolean",
+          "trap_t1b1": "Float32",
+          "coverage_trap_t1b1": "Boolean",
+          "missing_trap_t1b1": "Boolean",
+          "known_iocg": "Boolean",
+          "label_status": "String",
+          "component_source": "Float64",
+          "component_energy": "Float64",
+          "component_pathway": "Float64",
+          "component_deposition": "Float64",
+          "baseline_score": "Float64",
+          "expert_iocg_final": "Float32",
+          "fold": "String",
+          "oof_logit": "Float64",
+          "bagged_oof_logit": "Float64",
+          "ml_logit": "Float32",
+          "ml_percentile": "Float64",
+          "contribution_source_s6": "Float32",
+          "contribution_driver_d3": "Float32",
+          "contribution_pathway_p3": "Float32",
+          "contribution_trap_t1b1": "Float32"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "grid_row": 0,
+          "grid_col": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "longitude": 0,
+          "latitude": 0,
+          "spatial_block_id": 0,
+          "source_s6": 0,
+          "coverage_source_s6": 0,
+          "missing_source_s6": 0,
+          "driver_d3": 0,
+          "coverage_driver_d3": 0,
+          "missing_driver_d3": 0,
+          "pathway_p3": 0,
+          "coverage_pathway_p3": 0,
+          "missing_pathway_p3": 0,
+          "trap_t1b1": 0,
+          "coverage_trap_t1b1": 0,
+          "missing_trap_t1b1": 0,
+          "known_iocg": 0,
+          "label_status": 0,
+          "component_source": 0,
+          "component_energy": 0,
+          "component_pathway": 0,
+          "component_deposition": 0,
+          "baseline_score": 0,
+          "expert_iocg_final": 0,
+          "fold": 0,
+          "oof_logit": 0,
+          "bagged_oof_logit": 0,
+          "ml_logit": 0,
+          "ml_percentile": 0,
+          "contribution_source_s6": 0,
+          "contribution_driver_d3": 0,
+          "contribution_pathway_p3": 0,
+          "contribution_trap_t1b1": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {
+          "coverage_source_s6": [
+            {
+              "coverage_source_s6": true,
+              "len": 30380
+            }
+          ],
+          "missing_source_s6": [
+            {
+              "missing_source_s6": false,
+              "len": 30380
+            }
+          ],
+          "coverage_driver_d3": [
+            {
+              "coverage_driver_d3": true,
+              "len": 30380
+            }
+          ],
+          "missing_driver_d3": [
+            {
+              "missing_driver_d3": false,
+              "len": 30380
+            }
+          ],
+          "coverage_pathway_p3": [
+            {
+              "coverage_pathway_p3": true,
+              "len": 30380
+            }
+          ],
+          "missing_pathway_p3": [
+            {
+              "missing_pathway_p3": false,
+              "len": 30380
+            }
+          ],
+          "coverage_trap_t1b1": [
+            {
+              "coverage_trap_t1b1": true,
+              "len": 30380
+            }
+          ],
+          "missing_trap_t1b1": [
+            {
+              "missing_trap_t1b1": false,
+              "len": 30380
+            }
+          ],
+          "known_iocg": [
+            {
+              "known_iocg": false,
+              "len": 30355
+            },
+            {
+              "known_iocg": true,
+              "len": 25
+            }
+          ],
+          "label_status": [
+            {
+              "label_status": "unlabelled",
+              "len": 30355
+            },
+            {
+              "label_status": "positive",
+              "len": 25
+            }
+          ],
+          "fold": [
+            {
+              "fold": "west",
+              "len": 16982
+            },
+            {
+              "fold": "east",
+              "len": 13398
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 87500.0,
+            "max": 1032500.0,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2362500.0,
+            "max": -1507500.0,
+            "nonfinite": 0
+          },
+          "source_s6": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "driver_d3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "pathway_p3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "trap_t1b1": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "component_source": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_energy": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_pathway": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_deposition": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "baseline_score": {
+            "min": 0.0,
+            "max": 63.864399788970076,
+            "nonfinite": 0
+          },
+          "oof_logit": {
+            "min": -41.686161041259766,
+            "max": 6.070040702819824,
+            "nonfinite": 0
+          },
+          "bagged_oof_logit": {
+            "min": -18.71718406677246,
+            "max": 35.232269287109375,
+            "nonfinite": 0
+          },
+          "ml_logit": {
+            "min": -6.424002647399902,
+            "max": 6.709952354431152,
+            "nonfinite": 0
+          },
+          "ml_percentile": {
+            "min": 0.004937458854509546,
+            "max": 100.0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-b3/phase_b3_cells.parquet",
+        "bytes": 1169014,
+        "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+        "rows": 30380,
+        "columns": 58,
+        "schema": {
+          "cell_id": "String",
+          "grid_row": "Int32",
+          "grid_col": "Int32",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "longitude": "Float64",
+          "latitude": "Float64",
+          "spatial_block_id": "String",
+          "source_s6": "Float32",
+          "coverage_source_s6": "Boolean",
+          "missing_source_s6": "Boolean",
+          "driver_d3": "Float32",
+          "coverage_driver_d3": "Boolean",
+          "missing_driver_d3": "Boolean",
+          "pathway_p3": "Float32",
+          "coverage_pathway_p3": "Boolean",
+          "missing_pathway_p3": "Boolean",
+          "trap_t1b1": "Float32",
+          "coverage_trap_t1b1": "Boolean",
+          "missing_trap_t1b1": "Boolean",
+          "known_iocg": "Boolean",
+          "label_status": "String",
+          "source_s2": "Float32",
+          "coverage_source_s2": "Boolean",
+          "missing_source_s2": "Boolean",
+          "driver_d1a": "Float32",
+          "coverage_driver_d1a": "Boolean",
+          "missing_driver_d1a": "Boolean",
+          "pathway_p4": "Float32",
+          "coverage_pathway_p4": "Boolean",
+          "missing_pathway_p4": "Boolean",
+          "trap_t1c4": "Float32",
+          "coverage_trap_t1c4": "Boolean",
+          "missing_trap_t1c4": "Boolean",
+          "baseline_score": "Float64",
+          "expert_iocg_final": "Float32",
+          "improved_baseline_score": "Float64",
+          "selected_percentile": "Float64",
+          "bagged_logit": "Float64",
+          "bagged_percentile": "Float64",
+          "bagged_intercept": "Float64",
+          "component_source": "Float64",
+          "complete_source": "Boolean",
+          "component_energy": "Float64",
+          "complete_energy": "Boolean",
+          "component_pathway": "Float64",
+          "complete_pathway": "Boolean",
+          "component_deposition": "Float64",
+          "complete_deposition": "Boolean",
+          "contribution_source_s6": "Float64",
+          "contribution_source_s2": "Float64",
+          "contribution_driver_d3": "Float64",
+          "contribution_driver_d1a": "Float64",
+          "contribution_pathway_p3": "Float64",
+          "contribution_pathway_p4": "Float64",
+          "contribution_trap_t1b1": "Float64",
+          "contribution_trap_t1c4": "Float64",
+          "model_version": "String"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "grid_row": 0,
+          "grid_col": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "longitude": 0,
+          "latitude": 0,
+          "spatial_block_id": 0,
+          "source_s6": 0,
+          "coverage_source_s6": 0,
+          "missing_source_s6": 0,
+          "driver_d3": 0,
+          "coverage_driver_d3": 0,
+          "missing_driver_d3": 0,
+          "pathway_p3": 0,
+          "coverage_pathway_p3": 0,
+          "missing_pathway_p3": 0,
+          "trap_t1b1": 0,
+          "coverage_trap_t1b1": 0,
+          "missing_trap_t1b1": 0,
+          "known_iocg": 0,
+          "label_status": 0,
+          "source_s2": 0,
+          "coverage_source_s2": 0,
+          "missing_source_s2": 0,
+          "driver_d1a": 0,
+          "coverage_driver_d1a": 0,
+          "missing_driver_d1a": 0,
+          "pathway_p4": 0,
+          "coverage_pathway_p4": 0,
+          "missing_pathway_p4": 0,
+          "trap_t1c4": 0,
+          "coverage_trap_t1c4": 0,
+          "missing_trap_t1c4": 0,
+          "baseline_score": 0,
+          "expert_iocg_final": 0,
+          "improved_baseline_score": 0,
+          "selected_percentile": 0,
+          "bagged_logit": 0,
+          "bagged_percentile": 0,
+          "bagged_intercept": 0,
+          "component_source": 0,
+          "complete_source": 0,
+          "component_energy": 0,
+          "complete_energy": 0,
+          "component_pathway": 0,
+          "complete_pathway": 0,
+          "component_deposition": 0,
+          "complete_deposition": 0,
+          "contribution_source_s6": 0,
+          "contribution_source_s2": 0,
+          "contribution_driver_d3": 0,
+          "contribution_driver_d1a": 0,
+          "contribution_pathway_p3": 0,
+          "contribution_pathway_p4": 0,
+          "contribution_trap_t1b1": 0,
+          "contribution_trap_t1c4": 0,
+          "model_version": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {
+          "coverage_source_s6": [
+            {
+              "coverage_source_s6": true,
+              "len": 30380
+            }
+          ],
+          "missing_source_s6": [
+            {
+              "missing_source_s6": false,
+              "len": 30380
+            }
+          ],
+          "coverage_driver_d3": [
+            {
+              "coverage_driver_d3": true,
+              "len": 30380
+            }
+          ],
+          "missing_driver_d3": [
+            {
+              "missing_driver_d3": false,
+              "len": 30380
+            }
+          ],
+          "coverage_pathway_p3": [
+            {
+              "coverage_pathway_p3": true,
+              "len": 30380
+            }
+          ],
+          "missing_pathway_p3": [
+            {
+              "missing_pathway_p3": false,
+              "len": 30380
+            }
+          ],
+          "coverage_trap_t1b1": [
+            {
+              "coverage_trap_t1b1": true,
+              "len": 30380
+            }
+          ],
+          "missing_trap_t1b1": [
+            {
+              "missing_trap_t1b1": false,
+              "len": 30380
+            }
+          ],
+          "known_iocg": [
+            {
+              "known_iocg": false,
+              "len": 30355
+            },
+            {
+              "known_iocg": true,
+              "len": 25
+            }
+          ],
+          "label_status": [
+            {
+              "label_status": "unlabelled",
+              "len": 30355
+            },
+            {
+              "label_status": "positive",
+              "len": 25
+            }
+          ],
+          "coverage_source_s2": [
+            {
+              "coverage_source_s2": true,
+              "len": 30380
+            }
+          ],
+          "missing_source_s2": [
+            {
+              "missing_source_s2": false,
+              "len": 30380
+            }
+          ],
+          "coverage_driver_d1a": [
+            {
+              "coverage_driver_d1a": true,
+              "len": 30380
+            }
+          ],
+          "missing_driver_d1a": [
+            {
+              "missing_driver_d1a": false,
+              "len": 30380
+            }
+          ],
+          "coverage_pathway_p4": [
+            {
+              "coverage_pathway_p4": true,
+              "len": 30380
+            }
+          ],
+          "missing_pathway_p4": [
+            {
+              "missing_pathway_p4": false,
+              "len": 30380
+            }
+          ],
+          "coverage_trap_t1c4": [
+            {
+              "coverage_trap_t1c4": true,
+              "len": 30380
+            }
+          ],
+          "missing_trap_t1c4": [
+            {
+              "missing_trap_t1c4": false,
+              "len": 30380
+            }
+          ],
+          "complete_source": [
+            {
+              "complete_source": true,
+              "len": 30380
+            }
+          ],
+          "complete_energy": [
+            {
+              "complete_energy": true,
+              "len": 30380
+            }
+          ],
+          "complete_pathway": [
+            {
+              "complete_pathway": true,
+              "len": 30380
+            }
+          ],
+          "complete_deposition": [
+            {
+              "complete_deposition": true,
+              "len": 30380
+            }
+          ],
+          "model_version": [
+            {
+              "model_version": "phase-b3-v1",
+              "len": 30380
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 87500.0,
+            "max": 1032500.0,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2362500.0,
+            "max": -1507500.0,
+            "nonfinite": 0
+          },
+          "source_s6": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "driver_d3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "pathway_p3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "trap_t1b1": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "source_s2": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "driver_d1a": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "pathway_p4": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "trap_t1c4": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "baseline_score": {
+            "min": 0.0,
+            "max": 63.864399788970076,
+            "nonfinite": 0
+          },
+          "improved_baseline_score": {
+            "min": 0.0,
+            "max": 84.97128837263645,
+            "nonfinite": 0
+          },
+          "selected_percentile": {
+            "min": 46.15042791310072,
+            "max": 100.0,
+            "nonfinite": 0
+          },
+          "bagged_logit": {
+            "min": -18.68743799552363,
+            "max": 7.84304586064515,
+            "nonfinite": 0
+          },
+          "bagged_percentile": {
+            "min": 0.003291639236339697,
+            "max": 100.0,
+            "nonfinite": 0
+          },
+          "component_source": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_energy": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_pathway": {
+            "min": 0.065,
+            "max": 1.0,
+            "nonfinite": 0
+          },
+          "component_deposition": {
+            "min": 0.0,
+            "max": 1.0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase-b3/phase_b3_deposit_distances.parquet",
+        "bytes": 257371,
+        "sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+        "rows": 30380,
+        "columns": 2,
+        "schema": {
+          "cell_id": "String",
+          "nearest_coordinate_valid_workbook_deposit_m": "Float64"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "nearest_coordinate_valid_workbook_deposit_m": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 30380,
+          "null": 0,
+          "in_current_serving_grid": 30380,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 0,
+          "exact_current_id_set": true
+        },
+        "category_counts": {},
+        "selected_numeric_ranges": {
+          "nearest_coordinate_valid_workbook_deposit_m": {
+            "min": 81.48869686526767,
+            "max": 305453.15097692615,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase1a_cells.parquet",
+        "bytes": 318057,
+        "sha256": "499982d83b7803bd7caa118582520df1d7991a704105e5a3256b9f1673bcb979",
+        "rows": 17830,
+        "columns": 22,
+        "schema": {
+          "cell_id": "String",
+          "grid_row": "Int32",
+          "grid_col": "Int32",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "longitude": "Float64",
+          "latitude": "Float64",
+          "spatial_block_id": "String",
+          "source_s6": "Float32",
+          "coverage_source_s6": "Boolean",
+          "missing_source_s6": "Boolean",
+          "driver_d3": "Float32",
+          "coverage_driver_d3": "Boolean",
+          "missing_driver_d3": "Boolean",
+          "pathway_p3": "Float32",
+          "coverage_pathway_p3": "Boolean",
+          "missing_pathway_p3": "Boolean",
+          "trap_t1b1": "Float32",
+          "coverage_trap_t1b1": "Boolean",
+          "missing_trap_t1b1": "Boolean",
+          "known_iocg": "Boolean",
+          "label_status": "String"
+        },
+        "null_counts": {
+          "cell_id": 0,
+          "grid_row": 0,
+          "grid_col": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "longitude": 0,
+          "latitude": 0,
+          "spatial_block_id": 0,
+          "source_s6": 0,
+          "coverage_source_s6": 0,
+          "missing_source_s6": 0,
+          "driver_d3": 0,
+          "coverage_driver_d3": 0,
+          "missing_driver_d3": 0,
+          "pathway_p3": 0,
+          "coverage_pathway_p3": 0,
+          "missing_pathway_p3": 0,
+          "trap_t1b1": 0,
+          "coverage_trap_t1b1": 0,
+          "missing_trap_t1b1": 0,
+          "known_iocg": 0,
+          "label_status": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 17830,
+          "null": 0,
+          "in_current_serving_grid": 17830,
+          "outside_current_serving_grid": 0,
+          "current_serving_cells_not_present": 12550,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "coverage_source_s6": [
+            {
+              "coverage_source_s6": true,
+              "len": 17830
+            }
+          ],
+          "missing_source_s6": [
+            {
+              "missing_source_s6": false,
+              "len": 17830
+            }
+          ],
+          "coverage_driver_d3": [
+            {
+              "coverage_driver_d3": true,
+              "len": 17830
+            }
+          ],
+          "missing_driver_d3": [
+            {
+              "missing_driver_d3": false,
+              "len": 17830
+            }
+          ],
+          "coverage_pathway_p3": [
+            {
+              "coverage_pathway_p3": true,
+              "len": 17830
+            }
+          ],
+          "missing_pathway_p3": [
+            {
+              "missing_pathway_p3": false,
+              "len": 17830
+            }
+          ],
+          "coverage_trap_t1b1": [
+            {
+              "coverage_trap_t1b1": true,
+              "len": 17830
+            }
+          ],
+          "missing_trap_t1b1": [
+            {
+              "missing_trap_t1b1": false,
+              "len": 17830
+            }
+          ],
+          "known_iocg": [
+            {
+              "known_iocg": false,
+              "len": 17816
+            },
+            {
+              "known_iocg": true,
+              "len": 14
+            }
+          ],
+          "label_status": [
+            {
+              "label_status": "unlabelled",
+              "len": 17816
+            },
+            {
+              "label_status": "positive",
+              "len": 14
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 157500.0,
+            "max": 967500.0,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2277500.0,
+            "max": -1597500.0,
+            "nonfinite": 0
+          },
+          "source_s6": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "driver_d3": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          },
+          "pathway_p3": {
+            "min": 0.0,
+            "max": 585.0,
+            "nonfinite": 0
+          },
+          "trap_t1b1": {
+            "min": 0.0,
+            "max": 1000.0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "path": "processed/phase1a_deposit_audit.parquet",
+        "bytes": 5145,
+        "sha256": "048e42a5bb6a95c6dfc94303921c85cc18d0a88a715a73a7407bb516db7054b5",
+        "rows": 29,
+        "columns": 9,
+        "schema": {
+          "Deposit": "String",
+          "Principal deposit group": "String",
+          "Principal deposit type": "String",
+          "Longitude": "Float64",
+          "Latitude": "Float64",
+          "x_m": "Float64",
+          "y_m": "Float64",
+          "in_footprint": "Boolean",
+          "cell_id": "String"
+        },
+        "null_counts": {
+          "Deposit": 0,
+          "Principal deposit group": 0,
+          "Principal deposit type": 0,
+          "Longitude": 0,
+          "Latitude": 0,
+          "x_m": 0,
+          "y_m": 0,
+          "in_footprint": 0,
+          "cell_id": 0
+        },
+        "cell_ids": {
+          "unique_nonnull": 27,
+          "null": 0,
+          "in_current_serving_grid": 25,
+          "outside_current_serving_grid": 2,
+          "current_serving_cells_not_present": 30355,
+          "exact_current_id_set": false
+        },
+        "category_counts": {
+          "Principal deposit group": [
+            {
+              "Principal deposit group": "Iron oxide copper-gold",
+              "len": 29
+            }
+          ],
+          "Principal deposit type": [
+            {
+              "Principal deposit type": "Tennant Creek-type copper-gold",
+              "len": 19
+            },
+            {
+              "Principal deposit type": "Ernest Henry-type copper-gold",
+              "len": 10
+            }
+          ],
+          "in_footprint": [
+            {
+              "in_footprint": true,
+              "len": 16
+            },
+            {
+              "in_footprint": false,
+              "len": 13
+            }
+          ]
+        },
+        "selected_numeric_ranges": {
+          "x_m": {
+            "min": 144573.47461801957,
+            "max": 927181.966316863,
+            "nonfinite": 0
+          },
+          "y_m": {
+            "min": -2406882.2991684615,
+            "max": -2082528.1274532375,
+            "nonfinite": 0
+          }
+        }
+      }
+    ]
+  },
+  "pointer_checks": {
+    "dvc_pointer_verification": [
+      {
+        "path": "phase-1a/phase1a_cells.parquet.dvc",
+        "expected_md5": "774265c0fe466015602ddf3313b9f690",
+        "actual_md5": "774265c0fe466015602ddf3313b9f690",
+        "size": 318057,
+        "actual_size": 318057,
+        "matches": true
+      },
+      {
+        "path": "phase-1a/phase1a_deposit_audit.parquet.dvc",
+        "expected_md5": "4fddd3c7f42e2c163637224e34a76a6b",
+        "actual_md5": "4fddd3c7f42e2c163637224e34a76a6b",
+        "size": 5145,
+        "actual_size": 5145,
+        "matches": true
+      },
+      {
+        "path": "phase-1a/phase1a_expert_comparison.parquet.dvc",
+        "expected_md5": "aa167eb240bab333756f1af26e10cec0",
+        "actual_md5": "aa167eb240bab333756f1af26e10cec0",
+        "size": 172196,
+        "actual_size": 172196,
+        "matches": true
+      },
+      {
+        "path": "phase-1a/phase1a_footprint_audit.parquet.dvc",
+        "expected_md5": "4964182a12ee1cd8667d98d45c1b6d1c",
+        "actual_md5": "4964182a12ee1cd8667d98d45c1b6d1c",
+        "size": 14675,
+        "actual_size": 14675,
+        "matches": true
+      },
+      {
+        "path": "phase-1b/phase1b_baseline.parquet.dvc",
+        "expected_md5": "3d1e1588c9ee497a44c578b4d4395fed",
+        "actual_md5": "3d1e1588c9ee497a44c578b4d4395fed",
+        "size": 131023,
+        "actual_size": 131023,
+        "matches": true
+      },
+      {
+        "path": "phase-1b/phase1b_cells.parquet.dvc",
+        "expected_md5": "cd052f50e8b088f6e428eb158a27ed41",
+        "actual_md5": "cd052f50e8b088f6e428eb158a27ed41",
+        "size": 536180,
+        "actual_size": 536180,
+        "matches": true
+      },
+      {
+        "path": "phase-1b/phase1b_deposit_audit.parquet.dvc",
+        "expected_md5": "ed58a2760285b1484e3a59a2e1c0dfc2",
+        "actual_md5": "ed58a2760285b1484e3a59a2e1c0dfc2",
+        "size": 6176,
+        "actual_size": 6176,
+        "matches": true
+      },
+      {
+        "path": "phase-1b/phase1b_expert_comparison.parquet.dvc",
+        "expected_md5": "db5adc9723d77a71e4e46978af15457a",
+        "actual_md5": "db5adc9723d77a71e4e46978af15457a",
+        "size": 255332,
+        "actual_size": 255332,
+        "matches": true
+      },
+      {
+        "path": "phase-1b/phase1b_folds.parquet.dvc",
+        "expected_md5": "b67f07050f0305e39158d3f606dd5bc9",
+        "actual_md5": "b67f07050f0305e39158d3f606dd5bc9",
+        "size": 30918,
+        "actual_size": 30918,
+        "matches": true
+      },
+      {
+        "path": "phase-1b/phase1b_predictions.parquet.dvc",
+        "expected_md5": "2000841b82d7c51c119c8adc5ed99479",
+        "actual_md5": "2000841b82d7c51c119c8adc5ed99479",
+        "size": 943380,
+        "actual_size": 943380,
+        "matches": true
+      },
+      {
+        "path": "phase-b3/phase_b3_cells.parquet.dvc",
+        "expected_md5": "97de3c7120e5ebc75d9b0780cc2aa997",
+        "actual_md5": "97de3c7120e5ebc75d9b0780cc2aa997",
+        "size": 1169014,
+        "actual_size": 1169014,
+        "matches": true
+      },
+      {
+        "path": "phase-b3/phase_b3_deposit_distances.parquet.dvc",
+        "expected_md5": "cbb04fb8c12091d92b2782bbc5f2591b",
+        "actual_md5": "cbb04fb8c12091d92b2782bbc5f2591b",
+        "size": 257371,
+        "actual_size": 257371,
+        "matches": true
+      }
+    ],
+    "all_match": true
+  },
+  "canonical_and_cross_phase_checks": {
+    "canonical_validation": {
+      "serving_cells": "PASS",
+      "known_deposit_loader": "PASS",
+      "distance_loader": "PASS",
+      "cells": 30380,
+      "display_deposits": 28,
+      "distance_rows": 30380,
+      "applied_to": "staged archive inputs, matching existing project manifests; no export"
+    },
+    "cross_phase_comparisons": {
+      "phase1b_cells_all_22_common_columns_equal_b3": true,
+      "phase1a_common_columns_equal_regional_subset": false,
+      "phase1b_expert_final_equal_b3": true,
+      "phase1b_baseline_score_equal_b3_historical_baseline_score": true,
+      "phase1b_predictions_expert_final_equal_b3": true
+    },
+    "ga_expert_regional_stats": {
+      "expert_iocg_final": {
+        "min": 0.009952581487596035,
+        "max": 0.669995903968811,
+        "nulls": 0
+      },
+      "expert_iocg_final_d_norm": {
+        "min": 0.0,
+        "max": 1.0,
+        "nulls": 0
+      },
+      "expert_iocg_final_p_norm": {
+        "min": 0.0024713652674108744,
+        "max": 0.9360852241516113,
+        "nulls": 0
+      },
+      "expert_iocg_final_s_norm": {
+        "min": 0.0,
+        "max": 0.7842300534248352,
+        "nulls": 0
+      },
+      "expert_iocg_final_t_norm": {
+        "min": 0.0,
+        "max": 0.8838574290275574,
+        "nulls": 0
+      }
+    },
+    "selected_deposit_types": [
+      {
+        "deposit_type": "Ernest Henry-type copper-gold",
+        "len": 10
+      },
+      {
+        "deposit_type": "Tennant Creek-type copper-gold",
+        "len": 18
+      }
+    ],
+    "starra": [
+      {
+        "deposit_name": "Starra (including Starra 222, Starra 244, Starra 251, Starra 257 and Starra 276)",
+        "deposit_type": "Tennant Creek-type copper-gold",
+        "longitude": 140.482138,
+        "latitude": -21.681813,
+        "cell_id": "r-473_c174"
+      }
+    ],
+    "manifest_output_checks": [
+      {
+        "manifest": "phase-1a/phase1a_manifest.json",
+        "historical_output_path": "data/processed/phase1a_cells.parquet",
+        "actual_path": "phase-1a/phase1a_cells.parquet",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1a/phase1a_manifest.json",
+        "historical_output_path": "data/processed/phase1a_deposit_audit.parquet",
+        "actual_path": "phase-1a/phase1a_deposit_audit.parquet",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1a/phase1a_manifest.json",
+        "historical_output_path": "data/processed/phase1a_expert_comparison.parquet",
+        "actual_path": "phase-1a/phase1a_expert_comparison.parquet",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1a/phase1a_manifest.json",
+        "historical_output_path": "data/processed/phase1a_schema.json",
+        "actual_path": "phase-1a/phase1a_schema.json",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1a/phase1a_manifest.json",
+        "historical_output_path": "data/processed/phase1a_expert_schema.json",
+        "actual_path": "phase-1a/phase1a_expert_schema.json",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1b/phase1b_manifest.json",
+        "historical_output_path": "data/processed/phase1b_cells.parquet",
+        "actual_path": "phase-1b/phase1b_cells.parquet",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1b/phase1b_manifest.json",
+        "historical_output_path": "data/processed/phase1b_deposit_audit.parquet",
+        "actual_path": "phase-1b/phase1b_deposit_audit.parquet",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1b/phase1b_manifest.json",
+        "historical_output_path": "data/processed/phase1b_expert_comparison.parquet",
+        "actual_path": "phase-1b/phase1b_expert_comparison.parquet",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1b/phase1b_manifest.json",
+        "historical_output_path": "data/processed/phase1b_schema.json",
+        "actual_path": "phase-1b/phase1b_schema.json",
+        "matches": true
+      },
+      {
+        "manifest": "phase-1b/phase1b_manifest.json",
+        "historical_output_path": "data/processed/phase1b_expert_schema.json",
+        "actual_path": "phase-1b/phase1b_expert_schema.json",
+        "matches": true
+      }
+    ],
+    "all_present_manifest_output_checks_pass": true,
+    "phase1a_subset_differences": [
+      {
+        "column": "source_s6",
+        "differing_rows": 754,
+        "examples": [
+          {
+            "cell_id": "r-320_c60",
+            "phase1a": 127.15042114257812,
+            "b3": 127.36437225341797
+          },
+          {
+            "cell_id": "r-320_c61",
+            "phase1a": 278.55035400390625,
+            "b3": 278.8575439453125
+          },
+          {
+            "cell_id": "r-320_c65",
+            "phase1a": 310.2283630371094,
+            "b3": 309.98223876953125
+          },
+          {
+            "cell_id": "r-320_c66",
+            "phase1a": 54.99739074707031,
+            "b3": 54.6142578125
+          }
+        ],
+        "max_abs_difference": 0.634002685546875
+      },
+      {
+        "column": "driver_d3",
+        "differing_rows": 1957,
+        "examples": [
+          {
+            "cell_id": "r-320_c37",
+            "phase1a": 80.4940185546875,
+            "b3": 80.49298095703125
+          },
+          {
+            "cell_id": "r-320_c48",
+            "phase1a": 169.3224639892578,
+            "b3": 169.31690979003906
+          },
+          {
+            "cell_id": "r-320_c59",
+            "phase1a": 414.0854187011719,
+            "b3": 414.0729675292969
+          },
+          {
+            "cell_id": "r-320_c70",
+            "phase1a": 565.763427734375,
+            "b3": 565.7597045898438
+          }
+        ],
+        "max_abs_difference": 0.37744140625
+      },
+      {
+        "column": "pathway_p3",
+        "differing_rows": 1986,
+        "examples": [
+          {
+            "cell_id": "r-320_c37",
+            "phase1a": 173.0608367919922,
+            "b3": 173.0595703125
+          },
+          {
+            "cell_id": "r-320_c48",
+            "phase1a": 227.96090698242188,
+            "b3": 227.96044921875
+          },
+          {
+            "cell_id": "r-320_c59",
+            "phase1a": 267.67523193359375,
+            "b3": 267.6705322265625
+          },
+          {
+            "cell_id": "r-320_c70",
+            "phase1a": 366.412353515625,
+            "b3": 366.4065246582031
+          }
+        ],
+        "max_abs_difference": 0.23724365234375
+      },
+      {
+        "column": "trap_t1b1",
+        "differing_rows": 272,
+        "examples": [
+          {
+            "cell_id": "r-353_c153",
+            "phase1a": 34.67908477783203,
+            "b3": 34.59666442871094
+          },
+          {
+            "cell_id": "r-354_c153",
+            "phase1a": 671.6651611328125,
+            "b3": 670.8446655273438
+          },
+          {
+            "cell_id": "r-354_c154",
+            "phase1a": 24.44270133972168,
+            "b3": 24.03809356689453
+          },
+          {
+            "cell_id": "r-355_c154",
+            "phase1a": 505.05755615234375,
+            "b3": 504.5851135253906
+          }
+        ],
+        "max_abs_difference": 1.8555908203125
+      }
+    ]
+  },
+  "snapshot_lineage": {
+    "manifest_path": "frontend/public/snapshot/manifest.json",
+    "sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+    "generated_at": "2026-12-04T10:40:30Z",
+    "model_version": "phase-b3-v1",
+    "input_checks": [
+      {
+        "path": "data/processed/phase-b3/phase_b3_cells.parquet",
+        "bytes": 1169014,
+        "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+        "matches": true
+      },
+      {
+        "path": "data/processed/phase-1b/phase1b_deposit_audit.parquet",
+        "bytes": 6176,
+        "sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+        "matches": true
+      },
+      {
+        "path": "docs/phases/p1/phase-b3/feature_config_v1.json",
+        "bytes": 1171,
+        "sha256": "0fd994b7f18ae30198c7547a4b120d6c329a48688fddd7ff998ccd62c9ffdc75",
+        "matches": true
+      },
+      {
+        "path": "docs/phases/p1/phase-b3/results/manifest.json",
+        "bytes": 4525,
+        "sha256": "2ca454e92249c027e82dd5109b265e0b7be1f965a39e09635949c77c870f6868",
+        "matches": true
+      },
+      {
+        "path": "docs/phases/p1/phase-b3/results/metrics.csv",
+        "bytes": 954,
+        "sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+        "matches": true
+      },
+      {
+        "path": "docs/phases/p1/phase-b3/results/greenfield_targets.csv",
+        "bytes": 3147,
+        "sha256": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+        "matches": true
+      },
+      {
+        "path": "data/processed/phase-1b/phase1b_manifest.json",
+        "bytes": 15840,
+        "sha256": "dc73f725e4f8881e7cd3c9bb138c0434821396420f989be06fd69582ca2aa1ba",
+        "matches": true
+      }
+    ],
+    "input_checks_pass": true,
+    "declared_outputs": 344,
+    "declared_output_bytes": 72861535,
+    "all_declared_outputs_match": true,
+    "output_mismatches": [],
+    "snapshot_files_including_manifest": 345,
+    "snapshot_bytes_including_manifest": 72908985,
+    "all_snapshot_files_match_baseline": true,
+    "manifest_audit_copy_matches": true,
+    "restored_distance_is_original_snapshot_input": false,
+    "capabilities": {
+      "targetMode": "saved",
+      "hasDepositSubtypes": false,
+      "hasGaGrid": false,
+      "hasMeasuredThinCoverage": false
+    }
+  },
+  "preserved_source_and_locks": [
+    {
+      "path": "scripts/export_phase3_snapshot.py",
+      "sha256": "0e7015fcc88eb58809bcf4bf6363e797d9005fadfb8736e97d93987347cd3b90",
+      "same_as_baseline": true
+    },
+    {
+      "path": "scripts/build_phase3_basemap.py",
+      "sha256": "e35e02e632ac8b59e6810714b549848fe35b2a32ddb89c821ee294a8c4af8c58",
+      "same_as_baseline": true
+    },
+    {
+      "path": "requirements-export.txt",
+      "sha256": "a3ed2488e5b82b2b178c4069c472769fc0ee1c4c213a098683505bb9738660ce",
+      "same_as_baseline": true
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "b4b019c109e480a764d4098ef76bf22f743afb866f32c5a58bba728ea58b42fb",
+      "same_as_baseline": true
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "245a29980c83696357b6ac4462bf69b6b31fb7b4d90cce1dfc4c73fcaa6cd322",
+      "same_as_baseline": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/phase1b_dataset.py",
+      "sha256": "693d629469f2f24f3c4da379792944c14d110b4c0f1c0f0556dba5eace01d5b3",
+      "same_as_baseline": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/serving_contract.py",
+      "sha256": "229154e536c706c53265fc603694c2556626d43b38884776c37d5751fe382bd9",
+      "same_as_baseline": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/explanation.py",
+      "sha256": "a70f0e28eb49dd6118c4658b66862cfe685672ce9510c3ec15e4f62467f03afd",
+      "same_as_baseline": true
+    },
+    {
+      "path": "src/geomine_iocg_prospectivity/__init__.py",
+      "sha256": "388dff49bb3b301a4b96b8b09b4d7700a06c21350f8ecb8b3448980265ac1fc3",
+      "same_as_baseline": true
+    }
+  ]
+}

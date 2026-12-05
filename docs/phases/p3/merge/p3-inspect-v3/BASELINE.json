@@ -1,0 +1,10 @@
+{
+  "baseline": "geomine-ui-simplification-v2",
+  "archive_sha256": "f878a149dbfbbb71efbc17c6660a5b482a2358369b8913e8a93933d3a6b6793f",
+  "payload_files": 898,
+  "mismatches": [],
+  "current_working_copy": "/workspace/scratch/5e172eca1e64/geomine-ui-inspect-v3",
+  "git_checkout": false,
+  "source": "Current workspace verified against delivered V2 manifest before copying",
+  "brief": ".agents/prompts/p3-inspect-v3/GEOMINE_V3_BRIEF.md"
+}

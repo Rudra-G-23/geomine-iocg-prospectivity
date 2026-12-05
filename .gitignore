@@ -22,7 +22,21 @@ data/processed/phase-b3/*
 !data/processed/phase-1b/*.parquet.dvc
 !data/processed/phase-b3/*.parquet.dvc
 !data/processed/phase-b3/phase2_distance_manifest.json
+!data/processed/phase-3/
+!data/processed/phase-3/*.json
 
+# Phase 3 V3 frontend
+# The source tree, lockfile, tests and small basemap assets are tracked.
+# The 73 MB offline snapshot and the rebuilt preview stay local/generated;
+# restore them from the donor package or regenerate deliberately.
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/*.tsbuildinfo
+frontend/public/snapshot/
+frontend/qa.html
+.cache/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

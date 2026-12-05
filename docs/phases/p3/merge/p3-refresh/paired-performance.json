@@ -1,0 +1,111 @@
+{
+  "before": {
+    "load": {
+      "viewportWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "readyMs": "1610",
+      "layerRenderMs": "432",
+      "features": "30380",
+      "selectedId": "r-422_c45",
+      "center": "137.003238,-18.106772",
+      "zoom": "6.1816",
+      "bounds": "127.006477,-23.091850,147.000000,-12.975816",
+      "failedResources": [],
+      "resourceCount": 11,
+      "externalResources": [],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "cores": 9,
+      "deviceMemoryGB": 8,
+      "resourceNames": [
+        "http://127.0.0.1:4173/before/assets/index-D91HUfSc.js",
+        "http://127.0.0.1:4173/before/assets/index-D2h2T0AL.css",
+        "http://127.0.0.1:4173/before/snapshot/metadata.json",
+        "http://127.0.0.1:4173/before/snapshot/grid.json",
+        "http://127.0.0.1:4173/before/snapshot/deposits.geojson",
+        "http://127.0.0.1:4173/before/snapshot/targets.json",
+        "http://127.0.0.1:4173/before/snapshot/explanations/r-43_c4.json",
+        "http://127.0.0.1:4173/before/basemap/land.geojson",
+        "http://127.0.0.1:4173/before/basemap/coastline.geojson",
+        "http://127.0.0.1:4173/before/basemap/boundaries.geojson",
+        "http://127.0.0.1:4173/before/basemap/towns.geojson"
+      ]
+    },
+    "layers": [
+      {
+        "name": "Source",
+        "ms": "239"
+      },
+      {
+        "name": "Energy",
+        "ms": "215"
+      },
+      {
+        "name": "Pathway",
+        "ms": "178"
+      },
+      {
+        "name": "Deposition",
+        "ms": "181"
+      },
+      {
+        "name": "Prospectivity",
+        "ms": "166"
+      }
+    ]
+  },
+  "after": {
+    "load": {
+      "viewportWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "readyMs": "2170",
+      "layerRenderMs": "422",
+      "features": "30380",
+      "center": "137.154517,-18.064939",
+      "zoom": "6.7476",
+      "bounds": "130.349391,-22.640017,143.959644,-13.367584",
+      "failedResources": [],
+      "resourceCount": 11,
+      "externalResources": [],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "cores": 9,
+      "deviceMemoryGB": 8,
+      "resourceNames": [
+        "http://127.0.0.1:4173/after/assets/index-CTgtobAc.js",
+        "http://127.0.0.1:4173/after/assets/index-D4Ey7NVc.css",
+        "http://127.0.0.1:4173/after/snapshot/metadata.json",
+        "http://127.0.0.1:4173/after/snapshot/grid.json",
+        "http://127.0.0.1:4173/after/snapshot/deposits.geojson",
+        "http://127.0.0.1:4173/after/snapshot/targets.json",
+        "http://127.0.0.1:4173/after/snapshot/explanations/r-43_c4.json",
+        "http://127.0.0.1:4173/after/basemap/land.geojson",
+        "http://127.0.0.1:4173/after/basemap/coastline.geojson",
+        "http://127.0.0.1:4173/after/basemap/boundaries.geojson",
+        "http://127.0.0.1:4173/after/basemap/towns.geojson"
+      ]
+    },
+    "layers": [
+      {
+        "name": "Source",
+        "ms": "297"
+      },
+      {
+        "name": "Energy",
+        "ms": "180"
+      },
+      {
+        "name": "Pathway",
+        "ms": "210"
+      },
+      {
+        "name": "Deposition",
+        "ms": "146"
+      },
+      {
+        "name": "Prospectivity",
+        "ms": "174"
+      }
+    ]
+  }
+}

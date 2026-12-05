@@ -1,0 +1,29 @@
+{
+  "delivery_date": "2026-12-04",
+  "recorded_utc": "2026-12-04T14:03:22.094638+00:00",
+  "note": "Final source, including explicit Search dialog Tab/Shift+Tab wrapping, closed-disclosure exclusion and non-tabbable combobox popup.",
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "duration_seconds": 1.091,
+      "stdout": "\n> geomine-explorer@3.0.0 typecheck\n> tsc -b\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "duration_seconds": 5.168,
+      "stdout": "\n> geomine-explorer@3.0.0 test\n> vitest run --maxWorkers=1\n\n\n RUN  v5.1.2 /workspace/scratch/5e172eca1e64/geomine-ui-simplification-v2/frontend\n\n\n Test Files  6 passed (6)\n      Tests  84 passed (84)\n   Start at  14:03:16\n   Duration  4.49s (tests 86%, import 9%, transform 3%, worker 1%)\n\n    Isolate  6 workers spawned \u00b7 ~194ms startup each (spawn + environment, per file)\n             at least ~972ms faster with isolate: false \u2014 reuses workers across files instead of one per file\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "duration_seconds": 1.412,
+      "stdout": "\n> geomine-explorer@3.0.0 build\n> tsc -b && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n\u2713 313 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.09 kB \u2502 gzip:   0.59 kB\ndist/assets/index-CqmPmip4.css   78.56 kB \u2502 gzip:  14.43 kB\ndist/assets/index-DKVCdDeN.js   795.20 kB \u2502 gzip: 240.85 kB\n\n\u2713 built in 381ms\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    }
+  ],
+  "status": "PASS"
+}

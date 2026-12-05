@@ -2,7 +2,7 @@
 
 ## Read before acting
 - Read `.agents/context/GOAL.md`, `.agents/context/WORK_LOG.md`, and the active prompt under `.agents/prompts/`. Locate the assignment PDFs under `.venv/problem-statement/`, the previous guide under `docs/data/archive/`, and the raw files. Respect any narrower repository instructions.
-- The owner authorized Phase 2 through `.agents/prompts/p2/01-prompt-phase-2.md`. Its scope is the serving contract, faithful explanation and FastAPI service. The map and LLM analyst await their later phases.
+- The owner authorized the Phase 3 local integration through `.agents/prompts/p3/03-prompt-phase-3-merge.md` on 2026-12-05. Its scope is importing the Inspect V3 frontend, reusing the local serving contract and linking the offline snapshot to the canonical processed data. It does not authorize retraining, new scientific features, a live LLM analyst or deployment.
 - The brief is the authority for assessment requirements; actual local observations and official Geoscience Australia (GA) metadata are authorities for data facts. A prior AI-generated guide is a hypothesis source, not proof. Report conflicts rather than resolving them silently.
 
 ## Work safely and reproducibly
@@ -13,6 +13,7 @@
 - Never invent layers, metadata, units, coordinates, counts, labels, measurements, model metrics or successful execution. Separate VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED and UNVERIFIED. Cite local paths, layer/field names, commands, source links and access dates. Unknown is a valid result.
 
 - For every Python or notebook change, run `uv run ruff format <changed files>` and `uv run ruff check <changed files>`. Before returning, run `uv run ruff format --check .` and `uv run ruff check .`; fix failures. Ruff configuration in `pyproject.toml` covers Python files and notebooks.
+- For frontend changes, work from `frontend/` with Node 24.x and the locked dependencies. Run `npm run typecheck`, `npm test` and `npm run build`; never hand-edit compiled JavaScript or CSS in `frontend/dist`. The Python snapshot tests are the authority for snapshot/input/code parity.
 
 ## Dataset lineage and versioning
 - Maintain `docs/data/DATA_LINEAGE.md` as the human-readable map of each `data/` dataset to its source and creating phase/stage. Mark lineage as VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED or UNVERIFIED; do not infer a creating stage from folder names alone.

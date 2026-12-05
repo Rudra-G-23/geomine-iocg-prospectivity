@@ -1,0 +1,88 @@
+{
+  "status": "VERIFIED_LOCAL_RESTORED_ARTIFACT",
+  "review_date": "2026-12-04",
+  "uploaded_filename": "phase_b3_deposit_distances(2).parquet",
+  "canonical_destination": "data/processed/phase-b3/phase_b3_deposit_distances.parquet",
+  "artifact": {
+    "sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+    "expected_sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+    "hash_matches": true,
+    "bytes": 257371,
+    "expected_bytes": 257371,
+    "rows": 30380,
+    "unique_cell_ids": 30380,
+    "schema": {
+      "cell_id": "String",
+      "nearest_coordinate_valid_workbook_deposit_m": "Float64"
+    },
+    "null_counts": {
+      "cell_id": 0,
+      "nearest_coordinate_valid_workbook_deposit_m": 0
+    },
+    "all_values_finite": true,
+    "all_values_nonnegative": true,
+    "min_m": 81.48869686526767,
+    "max_m": 305453.15097692615,
+    "median_m": 74191.54535877043
+  },
+  "canonical_validation": {
+    "functions": [
+      "load_serving_cells",
+      "load_deposit_distances"
+    ],
+    "source_archive_revision": "ebf2b1b2e71d10de85ab1a34b2af1a8283129d58",
+    "source_module": "src/geomine_iocg_prospectivity/serving_contract.py",
+    "source_module_sha256": "229154e536c706c53265fc603694c2556626d43b38884776c37d5751fe382bd9",
+    "serving_cells_hash": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+    "serving_cells_hash_matches_distance_manifest": true,
+    "exact_cell_id_set_match": true,
+    "schema_matches_manifest": true,
+    "review_wall_seconds": 0.766
+  },
+  "producer_provenance": {
+    "manifest_sha256": "1b90ce6656fe0d21cd27600017cadd61b789076b91d2833119d11146a37c6f05",
+    "producer_git_revision": "8a7ea92c2178a5d6ee83afd91c79599636dcc7cc",
+    "producer_command": "uv run python scripts/build_phase2_distances.py",
+    "producer_code_sha256": "102336448f48bfc968eacddce7aaf322557a151c7fa1ba58ab99e6edf9dcfedb",
+    "parameters": {
+      "deposit_sheet": "Australia",
+      "coordinate_fields": [
+        "Longitude",
+        "Latitude"
+      ],
+      "workbook_datum_assumption": "GDA94 / EPSG:4283 (unverified)",
+      "target_crs": "EPSG:3577",
+      "distance_unit": "metres",
+      "coordinate_valid_deposit_count": 1069,
+      "algorithm": "Euclidean nearest neighbour from cell centroid to deposit point",
+      "role": "Post-score target exclusion only; never a model predictor"
+    },
+    "workbook_sha256": "615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca",
+    "independently_recomputed_from_workbook": false
+  },
+  "saved_target_comparison": {
+    "saved_csv_rows": 20,
+    "matched_restored_distances": 20,
+    "csv_max_absolute_difference_m": 0.0,
+    "snapshot_target_rows": 20,
+    "snapshot_max_absolute_difference_m": 0.0,
+    "tolerance_m": 1e-08,
+    "all_saved_targets_match": true
+  },
+  "preservation": {
+    "snapshot_manifest_sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+    "snapshot_metadata_sha256": "e13f19521d80ef370081f0fae031af9dd4d215ae9cae6cda87681f30a162d595",
+    "snapshot_manifest_unchanged": true,
+    "snapshot_metadata_unchanged": true,
+    "snapshot_target_mode": "saved",
+    "backend_started": false,
+    "dynamic_target_filtering_enabled": false,
+    "original_inputs_modified": false
+  },
+  "claim_boundary": [
+    "Restores an exact previously missing artifact, rather than recomputing all-workbook distances.",
+    "Does not independently confirm the workbook GDA94 datum assumption.",
+    "Does not establish live API startup, dynamic UI behavior or live analyst integration.",
+    "Snapshot and its original generation manifest remain unchanged; current delivery can separately record restored artifact provenance."
+  ]
+}

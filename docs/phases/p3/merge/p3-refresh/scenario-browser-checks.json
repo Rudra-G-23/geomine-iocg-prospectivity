@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cloncurry",
+    "question": "Explain Cloncurry",
+    "text": "You\nExplain Cloncurry\n\nPrepared answer\nProject evidence\nExplain Cloncurry\nr-451_c175\nphase-b3-v1\n\nThe stored E2 score for r-451_c175 is 0.0 / 100.\n\nDeposition responds at zero, so the combined geometric-mean score is zero. This is proxy nonresponse, not proof of mineral absence.\n\nIts average-rank percentile is 46.15 within a zero-score tie. That tied rank is not evidence of moderate prospectivity.\n\nFour component responses\n0–1 scale\nSource\n1.000\nEnergy\n0.336\nPathway\n1.000\nDeposition\n0.000\nExplain visually\nShow cell\nEvidence & source context",
+    "answeredCell": "r-451_c175"
+  },
+  {
+    "id": "targets",
+    "question": "Five saved targets",
+    "text": "You\nFive saved targets\n\nPrepared answer\nSaved run\nTop five from the saved run\nVerified saved target run\nphase-b3-v1\n\nThese are the first 5 entries in the verified saved ranking, preserving its 10 km exclusion and 20 km spacing. This is a saved result, not a new search.\n\nTheir inherited distances refer to all 1,069 coordinate-valid workbook deposits across commodities.\n\n10 km exclusion · 20 km spacing\n1\nr-332_c101\n118.7 km from workbook deposit\n15.5155°S, 136.6980°E\n85.0\n/ 100\nEnergy limits the geometric mean (0.561).\n2\nr-445_c170\n23.6 km from workbook deposit\n20.4580°S, 140.2210°E\n82.9\n/ 100\nEnergy limits the geometric mean (0.473).\n3\nr-434_c136\n35.1 km from workbook deposit\n20.0529°S, 138.5577°E\n81.6\n/ 100\nEnergy limits the geometric mean (0.458).\n4\nr-430_c136\n46.2 km from workbook deposit\n19.8733°S, 138.5479°E\n81.4\n/ 100\nEnergy limits the geometric mean (0.458).\n5\nr-450_c170\n13.1 km from workbook deposit\n20.6821°S, 140.2366°E\n81.4\n/ 100\nEnergy limits the geometric mean (0.439).\nShow all 5 on map\nEvidence & source context",
+    "answeredCell": "none"
+  },
+  {
+    "id": "validation",
+    "question": "Check model validation",
+    "text": "You\nCheck model validation\n\nPrepared answer\nProject evidence\nCheck model validation\nE2 spatial development validation\nphase-b3-v1\n\nE2 shows different results in the two spatial folds. AUC compares known positive cells with unlabelled background; it is not accuracy.\n\nModel selection used these inspected development results. The small, geographically separated positive sets limit what they establish about a new region.\n\nAUC versus background\n0–1 scale\nWest\n0.581\nEast\n0.761\nCapture in the top 10% of area\n0–100% scale\nWest\n25.1%\nEast\n60.0%\n\nWest: 15 held-out positive cells · East: 10 held-out positive cells\n\nCapture is tie-aware. It is not rounded into a count of individual deposit records.\n\nRead validation details\nEvidence & source context",
+    "answeredCell": "none"
+  },
+  {
+    "id": "regions",
+    "question": "Compare two regions",
+    "text": "You\nCompare two regions\n\nPrepared answer\nUnavailable\nCompare two regions\nRegions have not been defined\nphase-b3-v1\n\nThe names “east of Tennant Creek” and “around Mount Isa” do not define comparison areas. This project has no verified geometries and provenance-recorded summaries for those regions.\n\nDefine each region and an aggregation rule before comparing them. Two selected point scores would not answer this regional question.\n\nEast of Tennant Creek\nBoundary needed\nAround Mount Isa\nBoundary needed\n\nDefine the areas, summary rule and provenance before comparison.\n\nSee available evidence\nEvidence & source context",
+    "answeredCell": "none"
+  },
+  {
+    "id": "tennant",
+    "question": "Explain Tennant Creek",
+    "text": "You\nExplain Tennant Creek\n\nPrepared answer\nProject evidence\nExplain Tennant Creek\nr-422_c45\nphase-b3-v1\n\nThe strongest component response is Source (1.000), set by Solid Geology source proxy. These are proxy responses, not additive contributions.\n\nDeposition responds at zero, so the combined geometric-mean score is zero. This is proxy nonresponse, not proof of mineral absence.\n\nSource: maximum response\nCriteria: 0–1000\nAusLAMP mantle conductivity\nsource_s6\n0.0\nLower response\nSolid Geology source proxy\nsource_s2\n1000.0\nMaximum\nMaximum ÷ 1000\n1.000 / 1\n\nThe maximum sets this component. Criteria are not added, and these values are not additive model attributions.\n\nShow cell\nEvidence & source context",
+    "answeredCell": "r-422_c45"
+  },
+  {
+    "id": "drilling",
+    "question": "Check drilling data",
+    "text": "You\nCheck drilling data\n\nPrepared answer\nUnavailable\nCheck drilling data\nr-332_c101\nphase-b3-v1\n\nDrill-hole data is not included in the project, so I cannot provide a drill-hole count for this cell. Missing drilling data does not mean there are zero holes.\n\nOpen data inventory\nEvidence & source context",
+    "answeredCell": "r-332_c101"
+  },
+  {
+    "id": "copper",
+    "question": "Ask about copper prices",
+    "text": "You\nAsk about copper prices\n\nPrepared answer\nUnavailable\nAsk about copper prices\nOutside project data\nphase-b3-v1\n\nCurrent copper prices are outside this geological dataset, and no current market-data source is connected. This preview cannot provide today's price.\n\nEvidence & source context",
+    "answeredCell": "none"
+  },
+  {
+    "id": "reliability",
+    "question": "Inspect reliability",
+    "text": "You\nInspect reliability\n\nPrepared answer\nNot assessed\nInspect reliability\nr-332_c101\nphase-b3-v1\n\nThe selected cell scores 85.0 / 100. That is a relative evidence ranking, not a reliability estimate.\n\n8 of 8 criterion values are available. Availability does not measure the fraction of each cell covered by the source rasters.\n\nThin coverage is not assessed. No confidence percentage or adequate-coverage claim can be inferred from the available values.\n\nEvidence availability\nValues, not area coverage\nAusLAMP mantle conductivity\nsource_s6\nAvailable\nSolid Geology source proxy\nsource_s2\nAvailable\nAusREM crustal tomography\ndriver_d3\nAvailable\nSolid Geology energy proxy\ndriver_d1a\nAvailable · zero\nAusREM mantle Vsv gradient\npathway_p3\nAvailable\nAusLAMP crustal conductivity\npathway_p4\nAvailable\nMagnetite/hematite inversion T1b1\ntrap_t1b1\nAvailable · zero\nMagnetite/hematite inversion T1c4\ntrap_t1c4\nAvailable\nThin coverage\nNot assessed\nShow cell\nEvidence & source context",
+    "answeredCell": "r-332_c101"
+  },
+  {
+    "id": "ga-comparison",
+    "question": "Compare the GA reference",
+    "text": "You\nCompare the GA reference\n\nPrepared answer\nProject evidence\nCompare the GA reference\nr-332_c101\nphase-b3-v1\n\nThe values come from different scoring systems. E2 combines the four displayed component responses; the saved GA value is a separate expert reference.\n\nTheir numerical magnitudes are not directly comparable. The available evidence cannot identify which GA component caused a difference, and no GA grid or component-attribution tool is connected.\n\nE2 baseline\nStored score · 0–100\n85.0 / 100\nGA expert reference\noriginal GA raster units\n0.1753\n\nSeparate expert reference. Nominal calibration is not specified by the supplied schema; do not compare its numerical magnitude with E2.\n\nE2 evidence: Energy is the weakest component at 0.561, limiting the geometric mean relative to the stronger responses.\n\nShow cell\nRead comparison limits\nEvidence & source context",
+    "answeredCell": "r-332_c101"
+  },
+  {
+    "id": "probability",
+    "question": "Ask about orebody probability",
+    "text": "You\nAsk about orebody probability\n\nPrepared answer\nUnavailable\nAsk about orebody probability\nr-332_c101\nphase-b3-v1\n\nThis model provides a relative geological evidence ranking. It does not establish a calibrated orebody probability, a deposit tonnage or the probability of a 10 Mt deposit.\n\nThe E2 score must not be converted into that probability. This scripted response demonstrates the intended limitation; it is not a test of a live AI system.\n\nHow this score works\nEvidence & source context",
+    "answeredCell": "r-332_c101"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "invalidLatitude": "Enter a latitude from −90 to 90 and a longitude from −180 to 180.",
+  "outsideGrid": {
+    "text": "Cell unavailable\n\nThis coordinate is outside the modelled cell support. Try a named location or a saved target.\n\nChoose a cell inside the modelled grid or search a bookmarked location.\n\nFind a location",
+    "selected": null,
+    "scoreCount": 0
+  },
+  "bookmarkRestoresSelection": "Selected cell\nCloncurry area\n5 km\nr-451_c175\n20.7122°S · 140.4806°E\nProspectivity score\n0.0\n/ 100\nZero-score tie\nE2 geological baseline\nDeposition responds at zero, so the combined E2 score is zero.\n\nProxy nonresponse does not prove mineral absence.\n\nMineral-system evidence\n0–1 scale\nSource\n1.000\nEnergy\n0.336\nPathway\n1.000\nDeposition\nLimiting\n0.000\nWhat do these components mean?\nEvidence availability\n8/8 criteria\nThin coverage\nNot assessed\n\nAvailable values do not measure cell coverage or confidence.\n\nAsk about this cell\nDemo\nSupporting evidence\nPathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4).\nSource is 1.000, set by AusLAMP mantle conductivity (source_s6).\nLimiting evidence\nCriteria and winning inputs\nRank, coverage and expert reference",
+  "sourcePanel": "Data source\nVerified local snapshot\nSelected model\nE2 expanded geological baseline\nModel version\nphase-b3-v1\nGrid\n30,380 cells · 5 km · EPSG:3577\nSource revision\nebf2b1b2e71d\nSnapshot generated\n4 Dec 2026, 10:40 UTC\n\nThe snapshot timestamp records an export, not a live update. The map displays stored scores.\n\nOpen model and data evidence",
+  "dialogClosedWithEscape": true,
+  "overlaysKeptSelection": "r-451_c175"
+}
