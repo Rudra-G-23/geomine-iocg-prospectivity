@@ -21,7 +21,7 @@ LABEL org.opencontainers.image.title="GeoMine IOCG prospectivity" \
       org.opencontainers.image.description="Explainable geoscience map and grounded analyst" \
       org.opencontainers.image.source="https://github.com/Rudra-G-23/geomine-iocg-prospectivity"
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgomp1 libstdc++6 ca-certificates \
+    && apt-get install -y --no-install-recommends libexpat1 libgomp1 libstdc++6 ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 geomine \
     && useradd --uid 10001 --gid geomine --create-home geomine
