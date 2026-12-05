@@ -1,0 +1,5 @@
+outs:
+- md5: 4964182a12ee1cd8667d98d45c1b6d1c
+  size: 14675
+  hash: md5
+  path: phase1a_footprint_audit.parquet

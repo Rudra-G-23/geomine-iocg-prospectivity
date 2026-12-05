@@ -1,0 +1,9 @@
+{
+  "status": "provisional_geophysical_inputs_pending_independent_provenance_review",
+  "features": [
+    {"column": "source_s6", "source_layer": "S6_norm_int", "component": "S", "eligibility": "PROVISIONAL_INPUT", "aggregation": "mean", "parent": "AusLAMP mantle conductivity model"},
+    {"column": "driver_d3", "source_layer": "D3_norm_int", "component": "D", "eligibility": "PROVISIONAL_INPUT", "aggregation": "mean", "parent": "AusREM crustal seismic tomography"},
+    {"column": "pathway_p3", "source_layer": "P3_norm_int", "component": "P", "eligibility": "PROVISIONAL_INPUT", "aggregation": "mean", "parent": "AusREM mantle Vsv gradient"},
+    {"column": "trap_t1b1", "source_layer": "T1b1_norm_int", "component": "T", "eligibility": "PROVISIONAL_INPUT", "aggregation": "mean", "parent": "Magnetite/hematite inversion"}
+  ]
+}
