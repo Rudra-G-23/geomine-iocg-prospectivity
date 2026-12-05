@@ -1,0 +1,13 @@
+{
+  "groq_configured": false,
+  "groq_model": "openai/gpt-oss-20b",
+  "ollama_reachable": true,
+  "ollama_model_installed": true,
+  "ollama_model": "qwen3:1.7b",
+  "configured_provider": "deterministic",
+  "setup_commands": [
+    "ollama serve",
+    "ollama pull qwen3:1.7b"
+  ],
+  "live_backend": true
+}

@@ -92,8 +92,10 @@ export interface Metadata {
   spatial_validation: SpatialMetric[];
   limitations: string[];
   capabilities: Capabilities;
+  coverage_status?: "measured" | "unknown";
   generated_at?: string;
   source_revision?: string;
+  build?: { run_id: string | null; bundle_sha256: string | null; artifact_source: string };
   grid_proj4?: string;
   grid_origin_m?: [number, number];
   counts?: {

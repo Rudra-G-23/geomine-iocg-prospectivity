@@ -11,7 +11,8 @@ import polars as pl
 from pyproj import Transformer
 
 from geomine_iocg_prospectivity.explanation import validate_serving_scores
-from geomine_iocg_prospectivity.phase1b_dataset import ROOT, sha256_file
+from geomine_iocg_prospectivity.phase1b_dataset import sha256_file
+from geomine_iocg_prospectivity.runtime import ARTIFACT_ROOT as ROOT
 
 DATA_PATH = ROOT / "data/processed/phase-b3/phase_b3_cells.parquet"
 DISTANCE_PATH = ROOT / "data/processed/phase-b3/phase_b3_deposit_distances.parquet"
@@ -161,7 +162,13 @@ def load_known_deposits(path: Path | None = None) -> pl.DataFrame:
     if not path.is_file():
         raise FileNotFoundError(f"Known-deposit audit missing: {path}")
     manifest = json.loads(DEPOSIT_AUDIT_MANIFEST.read_text())
-    expected = manifest["outputs"]["data/processed/phase1b_deposit_audit.parquet"]["sha256"]
+    outputs = manifest["outputs"]
+    # Preserve readability of historical artifacts while accepting the producer's
+    # current canonical path. Never guess by filename alone.
+    audit_record = outputs.get("data/processed/phase-1b/phase1b_deposit_audit.parquet")
+    if audit_record is None:
+        audit_record = outputs["data/processed/phase1b_deposit_audit.parquet"]
+    expected = audit_record["sha256"]
     if sha256_file(path) != expected:
         raise ValueError("Known-deposit audit SHA-256 differs from Phase 1B manifest")
     audit = pl.read_parquet(path)

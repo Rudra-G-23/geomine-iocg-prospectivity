@@ -2,7 +2,7 @@
 
 Reviewed **4 December 2026** against the supplied `processed.zip`, the unchanged `geomine-ui-ux-refresh` baseline, and the preserved V2 package; the V3 continuation below records the current UI consumption. This is the maintained data-use record for the UI. The machine-readable [audit](DATA_USAGE_AUDIT.json) contains every archive filename, byte count, SHA-256, Parquet schema, row count, ID comparison, and validation result. Existing provenance remains in [DATA_LINEAGE.md](DATA_LINEAGE.md).
 
-> **Repository integration note - 5 December 2026.** The V3 frontend, snapshot and this data-use record were imported into the canonical GeoMine repository. The three Parquets were reused in place and were not overwritten by the donor copy. The browser snapshot is unchanged and its manifest inputs/code/outputs still match the local canonical files. The separate distance Parquet remains API/validation-only. See [DATA_LINKAGE](../phases/p3/merge/integration-v3/DATA_LINKAGE.md) and [INTEGRATION_REPORT](../phases/p3/merge/integration-v3/INTEGRATION_REPORT.md) for the local path/hash map and measured checks. The archive-specific statements below describe the donor review history, not a new data import.
+> **Repository integration note - 5 December 2026.** The V3 frontend, snapshot and this data-use record were imported into the canonical GeoMine repository. The three Parquets were reused in place and were not overwritten by the donor copy. The browser snapshot is unchanged and its manifest inputs/code/outputs still match the local canonical files. The separate distance Parquet remains API/validation-only. See [DATA_LINKAGE](../phases/p3/p3-map/merge/integration-v3/DATA_LINKAGE.md) and [INTEGRATION_REPORT](../phases/p3/p3-map/merge/integration-v3/INTEGRATION_REPORT.md) for the local path/hash map and measured checks. The archive-specific statements below describe the donor review history, not a new data import.
 
 ## V3 continuation — 4 December 2026
 
@@ -16,7 +16,7 @@ Reviewed **4 December 2026** against the supplied `processed.zip`, the unchanged
 | How to read this scale | Current loaded layer and valid current cell, otherwise the first actual loaded grid cell; only its required explanation | No fabricated demonstration cell, missingness pattern, coverage percentage or regional aggregate. |
 | Show on map | Answered cell coordinates or existing saved target coordinates | View resolution and camera change only; OpenLayers Canvas geometry, raster proxies and E2 values are unchanged. |
 
-The [V3 parity record](../phases/p3-inspect-v3/SOURCE_PARITY.json) verifies all 382 protected files in 11 inherited groups, including all 345 snapshot files, processed tables/manifests, scientific source, adapters, metrics, candidates and dependency pins. The selected model remains `phase-b3-v1`; the snapshot export remains `2026-12-04T10:40:30Z` and source revision remains `ebf2b1b2e71d10de85ab1a34b2af1a8283129d58`.
+The [V3 parity record](../phases/p3/p3-map/merge/p3-inspect-v3/SOURCE_PARITY.json) verifies all 382 protected files in 11 inherited groups, including all 345 snapshot files, processed tables/manifests, scientific source, adapters, metrics, candidates and dependency pins. The selected model remains `phase-b3-v1`; the snapshot export remains `2026-12-04T10:40:30Z` and source revision remains `ebf2b1b2e71d10de85ab1a34b2af1a8283129d58`.
 
 The useful-future-data list below remains the **V2 Section 14 roadmap**. V3 Section 14 is a handoff specification and does not authorize those scientific features.
 
@@ -49,7 +49,7 @@ Deposit audit  49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52
 Distances      96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509
 ```
 
-The matching Phase 1B manifest, expert schema, and Phase 2 distance manifest also match the package byte for byte. The [distance restoration review](../phases/p3-refresh/DISTANCE_ARTIFACT_REVIEW.md) records the previous full-table validation and exact agreement with all 20 saved distances. The workbook-to-distance computation inherits its producer provenance; it was not rerun here.
+The matching Phase 1B manifest, expert schema, and Phase 2 distance manifest also match the package byte for byte. The [distance restoration review](../phases/p3/p3-map/merge/p3-refresh/DISTANCE_ARTIFACT_REVIEW.md) records the previous full-table validation and exact agreement with all 20 saved distances. The workbook-to-distance computation inherits its producer provenance; it was not rerun here.
 
 ## 3. What the browser actually consumes
 

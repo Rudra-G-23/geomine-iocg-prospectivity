@@ -1,0 +1,207 @@
+{
+  "repairs": [
+    {
+      "file": "docs/data/DATA_USAGE.md",
+      "original_link": "../phases/p3/merge/integration-v3/DATA_LINKAGE.md",
+      "updated_link": "../phases/p3/p3-map/merge/integration-v3/DATA_LINKAGE.md",
+      "target": "docs/phases/p3/p3-map/merge/integration-v3/DATA_LINKAGE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/DATA_USAGE.md",
+      "original_link": "../phases/p3/merge/integration-v3/INTEGRATION_REPORT.md",
+      "updated_link": "../phases/p3/p3-map/merge/integration-v3/INTEGRATION_REPORT.md",
+      "target": "docs/phases/p3/p3-map/merge/integration-v3/INTEGRATION_REPORT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/DATA_USAGE.md",
+      "original_link": "../phases/p3-inspect-v3/SOURCE_PARITY.json",
+      "updated_link": "../phases/p3/p3-map/merge/p3-inspect-v3/SOURCE_PARITY.json",
+      "target": "docs/phases/p3/p3-map/merge/p3-inspect-v3/SOURCE_PARITY.json",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/DATA_USAGE.md",
+      "original_link": "../phases/p3-refresh/DISTANCE_ARTIFACT_REVIEW.md",
+      "updated_link": "../phases/p3/p3-map/merge/p3-refresh/DISTANCE_ARTIFACT_REVIEW.md",
+      "target": "docs/phases/p3/p3-map/merge/p3-refresh/DISTANCE_ARTIFACT_REVIEW.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/archive/PROCESSED_README_2026-12-03.md",
+      "original_link": "../../docs/phases/p1/phase-b2/PHASE1B_REPORT.md",
+      "updated_link": "../../phases/p1/phase-b2/PHASE1B_REPORT.md",
+      "target": "docs/phases/p1/phase-b2/PHASE1B_REPORT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/SCIENTIFIC_AUDIT.md",
+      "updated_link": "../../phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "target": "docs/phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/SCIENTIFIC_AUDIT.md",
+      "updated_link": "../../phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "target": "docs/phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/SPATIAL_VALIDATION_GUIDE.md",
+      "updated_link": "../../phases/p0/audit/SPATIAL_VALIDATION_GUIDE.md",
+      "target": "docs/phases/p0/audit/SPATIAL_VALIDATION_GUIDE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/SCIENTIFIC_AUDIT.md",
+      "updated_link": "../../phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "target": "docs/phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/FEATURE_ELIGIBILITY.md",
+      "updated_link": "../../phases/p0/audit/FEATURE_ELIGIBILITY.md",
+      "target": "docs/phases/p0/audit/FEATURE_ELIGIBILITY.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/SCIENTIFIC_AUDIT.md",
+      "updated_link": "../../phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "target": "docs/phases/p0/audit/SCIENTIFIC_AUDIT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/FEATURE_ELIGIBILITY.md",
+      "updated_link": "../../phases/p0/audit/FEATURE_ELIGIBILITY.md",
+      "target": "docs/phases/p0/audit/FEATURE_ELIGIBILITY.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/data/docs/0_KNOWLEDGE_SOURCE.md",
+      "original_link": "../audit/SPATIAL_VALIDATION_GUIDE.md",
+      "updated_link": "../../phases/p0/audit/SPATIAL_VALIDATION_GUIDE.md",
+      "target": "docs/phases/p0/audit/SPATIAL_VALIDATION_GUIDE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p1/docs/PHASE_1A_ASSUMPTIONS.md",
+      "original_link": "../audit/FEATURE_ELIGIBILITY.md",
+      "updated_link": "../../p0/audit/FEATURE_ELIGIBILITY.md",
+      "target": "docs/phases/p0/audit/FEATURE_ELIGIBILITY.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p1/docs/PHASE_1A_REPORT.md",
+      "original_link": "4_PHASE_1A_ASSUMPTIONS.md",
+      "updated_link": "PHASE_1A_ASSUMPTIONS.md",
+      "target": "docs/phases/p1/docs/PHASE_1A_ASSUMPTIONS.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p1/docs/PHASE_1A_REPORT.md",
+      "original_link": "../imgs/phase1a/phase1a_feature_coverage.png",
+      "updated_link": "../imgs/phase1a_feature_coverage.png",
+      "target": "docs/phases/p1/imgs/phase1a_feature_coverage.png",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p1/phase-a1/docs/PHASE_1A_ASSUMPTIONS.md",
+      "original_link": "../audit/FEATURE_ELIGIBILITY.md",
+      "updated_link": "../../../p0/audit/FEATURE_ELIGIBILITY.md",
+      "target": "docs/phases/p0/audit/FEATURE_ELIGIBILITY.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p1/phase-a1/docs/PHASE_1A_REPORT.md",
+      "original_link": "4_PHASE_1A_ASSUMPTIONS.md",
+      "updated_link": "PHASE_1A_ASSUMPTIONS.md",
+      "target": "docs/phases/p1/phase-a1/docs/PHASE_1A_ASSUMPTIONS.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p1/phase-a1/docs/PHASE_1A_REPORT.md",
+      "original_link": "../imgs/phase1a/phase1a_feature_coverage.png",
+      "updated_link": "../imgs/phase1a_feature_coverage.png",
+      "target": "docs/phases/p1/phase-a1/imgs/phase1a_feature_coverage.png",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/USER_GUIDE.md",
+      "original_link": "../../p4/PHASE4_TEST_REPORT.md",
+      "updated_link": "../p3-analyst/PHASE4_TEST_REPORT.md",
+      "target": "docs/phases/p3/p3-analyst/PHASE4_TEST_REPORT.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-inspect-v3/V3_UI_REVIEW.md",
+      "original_link": "../../data/DATA_USAGE.md",
+      "updated_link": "../../../../../data/DATA_USAGE.md",
+      "target": "docs/data/DATA_USAGE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-refresh/DISTANCE_ARTIFACT_REVIEW.md",
+      "original_link": "../../../data/processed/phase-b3/phase2_distance_manifest.json",
+      "updated_link": "../../../../../../data/processed/phase-b3/phase2_distance_manifest.json",
+      "target": "data/processed/phase-b3/phase2_distance_manifest.json",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-refresh/LOCAL_RUN.md",
+      "original_link": "../../data/DATA_USAGE.md",
+      "updated_link": "../../../../../data/DATA_USAGE.md",
+      "target": "docs/data/DATA_USAGE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-refresh/UI_UX_VALIDATION.md",
+      "original_link": "../p3/PHASE3_VALIDATION.md",
+      "updated_link": "../../PHASE3_VALIDATION.md",
+      "target": "docs/phases/p3/p3-map/PHASE3_VALIDATION.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-simplification/ANALYST_NOTES.md",
+      "original_link": "../../data/DATA_USAGE.md",
+      "updated_link": "../../../../../data/DATA_USAGE.md",
+      "target": "docs/data/DATA_USAGE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-simplification/ANALYST_NOTES.md",
+      "original_link": "../../data/DATA_USAGE_AUDIT.json",
+      "updated_link": "../../../../../data/DATA_USAGE_AUDIT.json",
+      "target": "docs/data/DATA_USAGE_AUDIT.json",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-simplification/UI_SIMPLIFICATION_REVIEW.md",
+      "original_link": "../../data/DATA_USAGE.md",
+      "updated_link": "../../../../../data/DATA_USAGE.md",
+      "target": "docs/data/DATA_USAGE.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-simplification/UI_SIMPLIFICATION_REVIEW.md",
+      "original_link": "../../data/DATA_USAGE_AUDIT.json",
+      "updated_link": "../../../../../data/DATA_USAGE_AUDIT.json",
+      "target": "docs/data/DATA_USAGE_AUDIT.json",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    },
+    {
+      "file": "docs/phases/p3/p3-map/merge/p3-simplification/UI_SIMPLIFICATION_REVIEW.md",
+      "original_link": "../../../README.md",
+      "updated_link": "../../../../../../README.md",
+      "target": "README.md",
+      "reason": "Repair resolvable moved/relative navigation; historical factual content retained."
+    }
+  ]
+}

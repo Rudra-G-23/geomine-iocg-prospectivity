@@ -4,7 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from geomine_iocg_prospectivity.runtime import ARTIFACT_ROOT as ROOT
+
 COVERAGE_DIR = ROOT / "data/processed/phase-b3"
 COVERAGE_PATH = COVERAGE_DIR / "phase4_sampled_coverage.json"
 COVERAGE_MANIFEST = COVERAGE_DIR / "phase4_coverage_manifest.json"

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMPONENTS } from "../data/types";
 import {
@@ -110,7 +110,7 @@ describe("shared quantitative map and legend scale", () => {
     expect(scaleBucket(0, "pathway")).toBe("zero");
   });
 
-  it("preserves the actual snapshot's zero/positive membership in all three palettes", () => {
+  it.skipIf(!existsSync(new URL("../../public/snapshot", import.meta.url)))("preserves the actual snapshot's zero/positive membership in all three palettes", () => {
     const grid = JSON.parse(
       readFileSync(
         new URL("../../public/snapshot/grid.json", import.meta.url),

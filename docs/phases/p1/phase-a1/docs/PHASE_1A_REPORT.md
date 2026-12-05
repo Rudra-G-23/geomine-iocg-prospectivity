@@ -1,6 +1,6 @@
 # Phase 1A real-data feature table
 
-Status: **provisional engineering dataset**, 2026-12-02. Rebuild with `.venv/bin/python -m geomine_iocg_prospectivity.phase1a`. The source workbook datum, focus-area semantics, and source-level label independence remain unverified; this table is not approved for model training. See [scientific assumptions](4_PHASE_1A_ASSUMPTIONS.md).
+Status: **provisional engineering dataset**, 2026-12-02. Rebuild with `.venv/bin/python -m geomine_iocg_prospectivity.phase1a`. The source workbook datum, focus-area semantics, and source-level label independence remain unverified; this table is not approved for model training. See [scientific assumptions](PHASE_1A_ASSUMPTIONS.md).
 
 ## Transformation
 
@@ -23,7 +23,7 @@ The four numeric features use GDAL's area average during reprojection, ignoring 
 | `pathway_p3` | pathway | AusREM mantle gradient | 17,830 | 0 to 585 |
 | `trap_t1b1` | deposition | magnetic/gravity inversion | 17,830 | 0 to 1,000 |
 
-![Four provisional feature maps with coverage counts](../imgs/phase1a/phase1a_feature_coverage.png)
+![Four provisional feature maps with coverage counts](../imgs/phase1a_feature_coverage.png)
 
 Example from the stored table: cell `r-430_c34` has S6 = 0, D3 = 852, P3 = 255 and T1b1 = 0 in GA normalized criterion units, and has `positive` label status. Those values are a sample row, not a model score.
 

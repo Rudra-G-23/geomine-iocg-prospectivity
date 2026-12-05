@@ -1,0 +1,92 @@
+[
+  {
+    "cell_id": "r-332_c101",
+    "latitude": -15.515469844614776,
+    "longitude": 136.69796481026577,
+    "score": 84.97128837263645,
+    "percentile": 100.0,
+    "percentile_interpretation": "average rank among all study cells",
+    "components": {
+      "source": 1.0,
+      "energy": 0.561,
+      "pathway": 1.0,
+      "deposition": 0.92923583984375
+    },
+    "model_version": "phase-b3-v1",
+    "rank": 1,
+    "nearest_known_deposit_km": 118.70991425887999,
+    "geological_reason": "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by Solid Geology source proxy (source_s2). Deposition is 0.929, set by Magnetite/hematite inversion T1c4 (trap_t1c4). Energy is 0.561, set by AusREM crustal tomography (driver_d3)."
+  },
+  {
+    "cell_id": "r-443_c170",
+    "latitude": -20.368368284652565,
+    "longitude": 140.21483722905091,
+    "score": 82.93069121633896,
+    "percentile": 99.98847926267281,
+    "percentile_interpretation": "average rank among all study cells",
+    "components": {
+      "source": 1.0,
+      "energy": 0.473,
+      "pathway": 1.0,
+      "deposition": 1.0
+    },
+    "model_version": "phase-b3-v1",
+    "rank": 2,
+    "nearest_known_deposit_km": 14.078478677264695,
+    "geological_reason": "Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.473, set by AusREM crustal tomography (driver_d3)."
+  },
+  {
+    "cell_id": "r-434_c136",
+    "latitude": -20.052878644216644,
+    "longitude": 138.55769315311252,
+    "score": 81.55507247592371,
+    "percentile": 99.98025016458196,
+    "percentile_interpretation": "average rank among all study cells",
+    "components": {
+      "source": 1.0,
+      "energy": 0.458,
+      "pathway": 1.0,
+      "deposition": 0.9659139404296875
+    },
+    "model_version": "phase-b3-v1",
+    "rank": 3,
+    "nearest_known_deposit_km": 35.06044162478484,
+    "geological_reason": "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.966, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3)."
+  },
+  {
+    "cell_id": "r-430_c136",
+    "latitude": -19.8732664076403,
+    "longitude": 138.54785268119616,
+    "score": 81.42063258282406,
+    "percentile": 99.97695852534562,
+    "percentile_interpretation": "average rank among all study cells",
+    "components": {
+      "source": 1.0,
+      "energy": 0.458,
+      "pathway": 1.0,
+      "deposition": 0.9595606079101563
+    },
+    "model_version": "phase-b3-v1",
+    "rank": 4,
+    "nearest_known_deposit_km": 46.174398157374966,
+    "geological_reason": "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.960, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3)."
+  },
+  {
+    "cell_id": "r-450_c170",
+    "latitude": -20.682082308457527,
+    "longitude": 140.23655110133402,
+    "score": 81.41138414730996,
+    "percentile": 99.97366688610929,
+    "percentile_interpretation": "average rank among all study cells",
+    "components": {
+      "source": 1.0,
+      "energy": 0.43927911376953127,
+      "pathway": 1.0,
+      "deposition": 1.0
+    },
+    "model_version": "phase-b3-v1",
+    "rank": 5,
+    "nearest_known_deposit_km": 13.106523635596684,
+    "geological_reason": "Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.439, set by AusREM crustal tomography (driver_d3)."
+  }
+]

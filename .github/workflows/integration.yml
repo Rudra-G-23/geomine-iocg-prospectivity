@@ -1,0 +1,68 @@
+name: Reproduce data and application
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  real-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      POLARS_MAX_THREADS: "2"
+      GEOMINE_ANALYST_PROVIDER: deterministic
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.9"
+          python-version: "3.13"
+          enable-cache: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: uv sync --frozen
+      - name: Reproduce from the two public GA downloads
+        run: uv run --frozen python geomine.py pipeline --download
+      - name: Verify all Python scientific and API checks
+        run: uv run --frozen pytest -q
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: npm run test:integration
+        working-directory: frontend
+      - name: Start complete app and wait for validated data
+        run: docker compose up --build -d --wait --wait-timeout 180
+      - name: Check same-origin map, API and grounded answer
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.request import Request, urlopen
+          base = "http://127.0.0.1:8000"
+          with urlopen(base + "/") as response:
+              assert response.status == 200 and b'id="root"' in response.read()
+          with urlopen(base + "/api/health") as response:
+              health = json.load(response)
+              assert health["status"] == "ok" and health["dataset_status"] == "validated"
+          request = Request(base + "/api/ask", data=json.dumps({
+              "question": "What is the IOCG score near Cloncurry (-20.70, 140.50), and why?",
+              "scenario": "explain", "context": {"lat": -20.7, "lon": 140.5},
+              "provider": "deterministic"
+          }).encode(), headers={"Content-Type": "application/json"})
+          with urlopen(request, timeout=30) as response:
+              answer = json.load(response)
+              assert answer["grounding"]["passed"] and answer["tool_calls"]
+          PY
+      - name: Collect service diagnostics
+        if: always()
+        run: docker compose logs --no-color --tail=100 app
+      - name: Stop services, preserve data artifacts
+        if: always()
+        run: docker compose down

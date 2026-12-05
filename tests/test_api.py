@@ -90,7 +90,13 @@ class ApiTests(unittest.TestCase):
                 self.assertIn("geometric mean zero", body["zero_score_explanation"])
                 self.assertTrue(body["favorable_evidence"])
                 self.assertTrue(body["limiting_evidence"])
-                self.assertIsNone(body["thin_coverage"])
+                measured = body["measured_coverage"]
+                self.assertEqual(body["thin_coverage"], measured["thin_coverage"])
+                if app.state.phase4_coverage is not None:
+                    self.assertEqual(measured["status"], "measured")
+                    self.assertEqual(len(measured["fractions"]), 8)
+                else:
+                    self.assertIsNone(body["thin_coverage"])
 
     def test_typed_openapi_responses(self):
         paths = self.client.get("/openapi.json").json()["paths"]

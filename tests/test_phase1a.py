@@ -122,6 +122,10 @@ class GridTests(unittest.TestCase):
 
     def test_expert_baseline_isolation(self):
         output = p.ROOT / "data/processed/phase-1a"
+        if not (output / "phase1a_cells.parquet").is_file():
+            self.skipTest(
+                "Optional historical Phase 1A: run pipeline --include-legacy to verify it"
+            )
         comparison = pl.read_parquet(output / "phase1a_expert_comparison.parquet")
         cells = pl.read_parquet(output / "phase1a_cells.parquet")
         self.assertEqual(comparison["cell_id"].to_list(), cells["cell_id"].to_list())

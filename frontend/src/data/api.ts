@@ -40,6 +40,7 @@ export class ApiAdapter implements DataAdapter {
           dataset_status: string;
           cells: number;
           selected_model_version: string;
+          bundle_sha256?: string | null;
         }>(`${this.base}/health`, signal),
         fetchJson<Metadata>(`${this.base}/meta`, signal),
       ])
@@ -50,10 +51,11 @@ export class ApiAdapter implements DataAdapter {
             health.selected_model_version !==
               metadata.selected_model?.version ||
             health.cells !== metadata.cell_count ||
-            metadata.selected_model.version !== "phase-b3-v1"
+            !metadata.selected_model.version ||
+            (health.bundle_sha256 ?? null) !== (metadata.build?.bundle_sha256 ?? null)
           )
             throw new DataError(
-              "The API health and metadata responses do not identify the same validated Phase B3 dataset.",
+              "The API health and metadata responses do not identify the same validated dataset.",
               "malformed",
             );
           this.metadata = {
@@ -62,7 +64,7 @@ export class ApiAdapter implements DataAdapter {
               targetMode: "dynamic",
               hasDepositSubtypes: false,
               hasGaGrid: false,
-              hasMeasuredThinCoverage: false,
+              hasMeasuredThinCoverage: metadata.coverage_status === "measured",
             },
           };
           return this.metadata;
@@ -83,7 +85,7 @@ export class ApiAdapter implements DataAdapter {
     if (
       raw.layer !== layer ||
       raw.crs !== "EPSG:3577" ||
-      raw.model_version !== "phase-b3-v1" ||
+      raw.model_version !== metadata.selected_model.version ||
       raw.grid_resolution_m !== 5000 ||
       raw.grid_origin_m?.[0] !== 0 ||
       raw.grid_origin_m?.[1] !== 0 ||

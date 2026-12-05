@@ -1,0 +1,15 @@
+{
+  "cell_id": "r-451_c175",
+  "latitude": -20.71220443230798,
+  "longitude": 140.48059562411765,
+  "score": 0.0,
+  "percentile": 46.15042791310072,
+  "percentile_interpretation": "zero-score tie; no positive ranking evidence",
+  "components": {
+    "source": 1.0,
+    "energy": 0.336,
+    "pathway": 1.0,
+    "deposition": 0.0
+  },
+  "model_version": "phase-b3-v1"
+}

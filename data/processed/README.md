@@ -1,5 +1,20 @@
 # Processed data guide
 
+
+## Current build and serving workflow
+
+Run `python geomine.py pipeline` from the root to build current regional artifacts in
+sequence, validate them, and publish a preserved serving bundle under `models/runs/`.
+Working files in this directory support existing notebooks and historical paths. The API
+normally loads the active validated bundle, not whichever partial file was written most
+recently here. `data/runs/` holds the build logs and provenance. The default build does not
+regenerate the narrower Phase1A reference; use `--include-legacy` when that audit is needed.
+
+The catalogue below retains historical artifact meanings/counts. A current run's manifest
+is the authority for its actual files and counts. [Architecture](../../docs/engineering/ARCHITECTURE.md)
+explains inventory, distance, coverage, snapshot, validation, and bundle linkage.
+
+
 These are derived working files made from the original GA data in `data/raw/`. A **cell** is one 5 km by 5 km map square. `cell_id` joins tables from the same phase. `known_iocg=true` means a recorded IOCG deposit falls in that cell; other cells are **unlabelled**, not proven empty. Scores rank cells relative to one another and are not discovery probabilities.
 
 ## Phase 1A - supplied polygon (`phase-1a/`)

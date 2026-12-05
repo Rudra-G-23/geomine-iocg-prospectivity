@@ -2,7 +2,7 @@ import { ApiAdapter } from "./api";
 import { SnapshotAdapter } from "./snapshot";
 import type { DataAdapter, DataMode } from "./types";
 export function createAdapter(
-  mode: DataMode = "snapshot",
+  mode: DataMode = "api",
   baseUrl?: string,
 ): DataAdapter {
   return mode === "api"

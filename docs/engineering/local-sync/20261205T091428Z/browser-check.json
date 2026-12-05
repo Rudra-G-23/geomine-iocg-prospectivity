@@ -1,0 +1,152 @@
+{
+  "url": "http://127.0.0.1:8000/",
+  "title": "GeoMine Explorer · Geological evidence, in context",
+  "bodyText": "Skip to content\nGeoMineExplorer\nTennant Creek–Mount Isa\nIOCG exploration\nExplore\nModel & data\nHelp\nLocal API\nProspectivity\nSource\nEnergy\nPathway\nDeposition\nFind a location\nMap options\n+\n–\n100 km\nContains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public domain.\nN\nProspectivity\nE2 · 0–100\n>0\n25\n50\n75\n100\nZero response\nMissing\nHow to read this scale\nInspect\nCandidates\n20\nAnalyst\nDemo\nExplore the evidence\n\nFind a place or select a map cell to see its score and the evidence behind it.\n\nFind a place\nBrowse candidates\n\nScores rank relative geological evidence for IOCG exploration.",
+  "canvases": [
+    {
+      "width": 1040,
+      "height": 800,
+      "cssWidth": 1040,
+      "cssHeight": 800
+    }
+  ],
+  "rootChildren": 1,
+  "buttons": [
+    "GeoMineExplorer",
+    "Explore",
+    "Model & data",
+    "Help",
+    "Local API",
+    "Prospectivity",
+    "Source",
+    "Energy",
+    "Pathway",
+    "Deposition",
+    "Find a location",
+    "Map options",
+    "+",
+    "–",
+    "i",
+    "How to read this scale",
+    "Inspect",
+    "Candidates\n20",
+    "Analyst\nDemo",
+    "Find a place",
+    "Browse candidates",
+    "Apply filters",
+    "Export CSV",
+    "Show 20 on map",
+    "01r-332_c101Lowest: Energy85.0118.7km",
+    "02r-443_c170Lowest: Energy82.914.1km",
+    "03r-434_c136Lowest: Energy81.635.1km",
+    "04r-430_c136Lowest: Energy81.446.2km",
+    "05r-450_c170Lowest: Energy81.413.1km",
+    "06r-428_c58Lowest: Pathway80.956.9km",
+    "07r-430_c65Lowest: Pathway79.092.8km",
+    "08r-430_c171Lowest: Energy76.434.9km",
+    "09r-442_c176Lowest: Energy76.125.8km",
+    "10r-442_c180Lowest: Energy76.116.4km",
+    "11r-446_c178Lowest: Energy76.110.5km",
+    "12r-451_c178Lowest: Energy76.110.9km",
+    "13r-321_c110Lowest: Energy75.0130.9km",
+    "14r-434_c171Lowest: Energy74.630.4km",
+    "15r-438_c170Lowest: Energy73.810.5km",
+    "16r-332_c97Lowest: Energy71.4108.9km",
+    "17r-335_c105Lowest: Energy71.0119.9km",
+    "18r-440_c136Lowest: Energy69.910.6km",
+    "19r-434_c178Lowest: Energy69.754.5km",
+    "20r-437_c174Lowest: Energy69.729.7km",
+    "Explain Cloncurry",
+    "Show five candidates",
+    "Model checks",
+    "Send",
+    "Examples (10)",
+    "Close",
+    "phase-b3-v1",
+    "Explore the grid",
+    "Select a cell",
+    "Open search",
+    "Open Inspect",
+    "Read cell evidence",
+    "Browse candidates",
+    "Cloncurry review point",
+    "Tennant Creek review point",
+    "Inspect coordinates"
+  ],
+  "headings": [
+    "Explore the evidence",
+    "Candidates",
+    "Analyst · Verified evidence",
+    "What would you like to understand?",
+    "Prepared questions",
+    "Model & data",
+    "How the score is formed",
+    "How E2 was checked",
+    "Data and interpretation",
+    "Why much of the map is neutral",
+    "Sources",
+    "Canonical limitations",
+    "Help",
+    "Find a place",
+    "Inspect a cell",
+    "Read why",
+    "Review candidates",
+    "Try a review point",
+    "Find a location",
+    "Local API connection"
+  ],
+  "selects": [
+    {
+      "label": "Map layer",
+      "options": [
+        "Prospectivity",
+        "Source",
+        "Energy",
+        "Pathway",
+        "Deposition"
+      ]
+    },
+    {
+      "label": null,
+      "options": [
+        "Automatic",
+        "Groq (configured backend key)",
+        "Local Ollama",
+        "Verified API (no LLM)"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failed": [],
+  "apiResponses": [
+    {
+      "url": "http://127.0.0.1:8000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/meta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/layers/known-deposits",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/layers/known-positive-cells",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/targets?n=20&min_km_from_known=10&spacing_km=20",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/layers/score/grid",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/analyst/status",
+      "status": 200
+    }
+  ]
+}

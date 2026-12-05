@@ -439,7 +439,7 @@ export default function App() {
   const [readyMs, setReadyMs] = useState<number | null>(null),
     [page, setPage] = useState<Page>(initialPage);
   const mode: DataMode =
-    import.meta.env.VITE_DATA_MODE === "api" ? "api" : "snapshot";
+    import.meta.env.VITE_DATA_MODE === "snapshot" ? "snapshot" : "api";
   const adapter = useMemo(
     () =>
       createAdapter(
@@ -1160,8 +1160,8 @@ export default function App() {
           <p role="alert">{loadError}</p>
           <p>
             {mode === "api"
-              ? "Start the existing FastAPI service with all required data artifacts and use the Vite development proxy. The app stays in API mode."
-              : "Serve the included frontend/dist folder through localhost and keep the snapshot folder alongside index.html."}
+              ? "Check that GeoMine is running and its data preparation finished, then retry the connection."
+              : "This saved view requires a complete exported snapshot. Follow the setup guide to prepare it, then reload."}
           </p>
           <button
             className="button primary"

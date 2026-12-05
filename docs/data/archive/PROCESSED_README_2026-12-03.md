@@ -1,6 +1,6 @@
 # Phase 1B current modelling outputs
 
-`phase1b_cells.parquet` is the 30,380-cell, 5 km EPSG:3577 frozen geological table: four selected predictors, explicit coverage flags and 25 known positive cells. `phase1b_deposit_audit.parquet` records deposit snapping and coverage, while `phase1b_expert_comparison.parquet` contains GA maps for comparison only. `phase1b_baseline.parquet`, `phase1b_predictions.parquet` and `phase1b_folds.parquet` contain scores and validation assignments. The adjacent manifest/schema JSONs and [Phase 1B report](../../docs/phases/p1/phase-b2/PHASE1B_REPORT.md) explain provenance, methods and limitations. Their `.dvc` files track Parquet versions in a local cache; no remote is configured. The Phase 1A files below remain the original polygon reference.
+`phase1b_cells.parquet` is the 30,380-cell, 5 km EPSG:3577 frozen geological table: four selected predictors, explicit coverage flags and 25 known positive cells. `phase1b_deposit_audit.parquet` records deposit snapping and coverage, while `phase1b_expert_comparison.parquet` contains GA maps for comparison only. `phase1b_baseline.parquet`, `phase1b_predictions.parquet` and `phase1b_folds.parquet` contain scores and validation assignments. The adjacent manifest/schema JSONs and [Phase 1B report](../../phases/p1/phase-b2/PHASE1B_REPORT.md) explain provenance, methods and limitations. Their `.dvc` files track Parquet versions in a local cache; no remote is configured. The Phase 1A files below remain the original polygon reference.
 
 # `data/processed/` - Phase 1A and Phase 1B outputs
 

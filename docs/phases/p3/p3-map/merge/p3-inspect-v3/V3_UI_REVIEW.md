@@ -81,7 +81,7 @@ The walkthrough is launched only from the legend. It uses a valid current select
 
 Missing, ineligible, nonfinite and tied cases absent from the complete real snapshot are tested with explicitly synthetic fixtures. No fixture was inserted into production data. Coverage remains **Not assessed**, not an invented confidence value. Candidate order, scores, coordinates, reasons and the saved 10 km exclusion/20 km spacing policy remain unchanged.
 
-[DATA_USAGE.md](../../data/DATA_USAGE.md) now records V3 consumption while preserving the earlier full processed-archive audit. The browser still consumes local JSON/GeoJSON. The B3 cell table and Phase 1B deposit audit were original snapshot inputs; the included distance Parquet remains a validated provenance artifact and is not loaded by the browser. The extra historical and GA-comparison tables remain documented future sources. No new dataset was selected or reprocessed for V3. Prior **V2 Section 14 remains a scientific roadmap**; V3 Section 14 is this delivery specification.
+[DATA_USAGE.md](../../../../../data/DATA_USAGE.md) now records V3 consumption while preserving the earlier full processed-archive audit. The browser still consumes local JSON/GeoJSON. The B3 cell table and Phase 1B deposit audit were original snapshot inputs; the included distance Parquet remains a validated provenance artifact and is not loaded by the browser. The extra historical and GA-comparison tables remain documented future sources. No new dataset was selected or reprocessed for V3. Prior **V2 Section 14 remains a scientific roadmap**; V3 Section 14 is this delivery specification.
 
 ## 5. Checks actually run
 

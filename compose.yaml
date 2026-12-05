@@ -1,0 +1,96 @@
+name: geomine
+
+services:
+  app:
+    image: ${GEOMINE_IMAGE:-geomine-iocg-prospectivity:local}
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "${GEOMINE_BIND:-127.0.0.1}:${GEOMINE_PORT:-8000}:8000"
+    environment:
+      GEOMINE_ROOT: /app
+      GEOMINE_ANALYST_PROVIDER: ${GEOMINE_ANALYST_PROVIDER:-deterministic}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:1.7b}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-4096}
+      ANALYST_TIMEOUT_SECONDS: ${ANALYST_TIMEOUT_SECONDS:-45}
+      ANALYST_TOTAL_TIMEOUT_SECONDS: ${ANALYST_TOTAL_TIMEOUT_SECONDS:-100}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      POLARS_MAX_THREADS: "2"
+    volumes:
+      - type: bind
+        source: ./models
+        target: /app/models
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/processed
+        target: /app/data/processed
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docs/phases/p1/phase-b3
+        target: /app/docs/phases/p1/phase-b3
+        read_only: true
+        bind:
+          create_host_path: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "python", "/app/deploy/healthcheck.py"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  # Optional CPU-only LLM. Enable with COMPOSE_PROFILES=ollama in .env.
+  # This service has no published port; the app reaches it on the Compose network.
+  ollama:
+    profiles: ["ollama"]
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.32.6}
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 12
+    restart: unless-stopped
+
+  # A one-shot pull, skipped entirely unless the optional profile is enabled.
+  # An already-downloaded model reuses ollama-models rather than copying it into the app image.
+  ollama-pull:
+    profiles: ["ollama"]
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.32.6}
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${OLLAMA_MODEL:-qwen3:1.7b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  ollama-models:

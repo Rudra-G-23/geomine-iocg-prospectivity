@@ -7,6 +7,10 @@ export interface SourceIdentity {
   sourceRevision?: string;
   snapshotGeneratedAt?: string;
 }
+/** Metadata from older exports may explicitly contain null for an unknown Git revision. */
+export function metadataSourceRevision(meta?: Metadata | null): string | undefined {
+  return meta?.source_revision ?? meta?.build?.bundle_sha256 ?? undefined;
+}
 export function sourceIdentity(
   meta: Metadata,
   dataMode: DataMode,
@@ -14,8 +18,8 @@ export function sourceIdentity(
   return {
     dataMode,
     modelVersion: meta.selected_model.version,
-    sourceRevision: meta.source_revision,
-    snapshotGeneratedAt: meta.generated_at,
+    sourceRevision: metadataSourceRevision(meta),
+    snapshotGeneratedAt: meta.generated_at ?? undefined,
   };
 }
 export function identityKey(identity: SourceIdentity): string {
