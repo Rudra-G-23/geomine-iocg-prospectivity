@@ -1,3 +1,29 @@
+# Data
+data/raw/*
+*.pdf
+
+!data/samples/
+!data/samples/phase0_sample_manifest.json
+!data/samples/synthetic_spatial_ml.parquet
+!data/raw/README.md
+
+# Rebuilt local Phase 1A data and private deposit audit
+data/processed/*
+!data/processed/README.md
+!data/processed/phase-1a/
+!data/processed/phase-1b/
+!data/processed/phase-b3/
+data/processed/phase-1a/*
+data/processed/phase-1b/*
+data/processed/phase-b3/*
+!data/processed/phase-1a/*.json
+!data/processed/phase-1b/*.json
+!data/processed/phase-1a/*.parquet.dvc
+!data/processed/phase-1b/*.parquet.dvc
+!data/processed/phase-b3/*.parquet.dvc
+!data/processed/phase-b3/phase2_distance_manifest.json
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +247,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Phase 1B reproducibility metadata
