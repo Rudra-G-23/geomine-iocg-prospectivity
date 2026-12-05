@@ -1,0 +1,150 @@
+{
+  "request": {
+    "question": "Is this high score reliable?",
+    "scenario": "coverage",
+    "provider": "deterministic",
+    "request_id": "q08",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q08",
+    "status": "unsupported",
+    "answer": "The selected cell has a relative prospectivity score of 0.000 out of 100.\n\nNo missing criterion values are reported by the explanation endpoint.\n\nThin coverage has not been measured for this cell. Reliability cannot be established from the available flags; a high score alone is not confidence.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": "coverage",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "coverage",
+        "arguments": {
+          "lat": -20.7,
+          "lon": 140.5
+        },
+        "result": {
+          "cell_id": "r-451_c175",
+          "latitude": -20.71220443230798,
+          "longitude": 140.48059562411765,
+          "model_version": "phase-b3-v1",
+          "score": 0.0,
+          "percentile": 46.15042791310072,
+          "percentile_is_informative": false,
+          "components": {
+            "source": 1.0,
+            "energy": 0.336,
+            "pathway": 1.0,
+            "deposition": 0.0
+          },
+          "drivers": [
+            "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4).",
+            "Source is 1.000, set by AusLAMP mantle conductivity (source_s6).",
+            "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+          ],
+          "winning_criteria": {
+            "source": [
+              "source_s6"
+            ],
+            "energy": [
+              "driver_d3"
+            ],
+            "pathway": [
+              "pathway_p4"
+            ],
+            "deposition": [
+              "trap_t1b1",
+              "trap_t1c4"
+            ]
+          },
+          "limiting_evidence": [
+            "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+          ],
+          "zero_score_explanation": "The deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.",
+          "coverage": {
+            "source_s6": true,
+            "source_s2": true,
+            "driver_d3": true,
+            "driver_d1a": true,
+            "pathway_p3": true,
+            "pathway_p4": true,
+            "trap_t1b1": true,
+            "trap_t1c4": true
+          },
+          "missing_criteria": [],
+          "complete_coverage": true,
+          "thin_coverage": null,
+          "score_scale_max": 100,
+          "measured_coverage": {
+            "status": "unknown",
+            "thin_coverage": null,
+            "reason": "Sampled raster validity coverage has not been generated or verified."
+          }
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "The selected cell has a relative prospectivity score of 0.000 out of 100.",
+        "tool_id": "t1",
+        "fields": [
+          "score",
+          "score_scale_max"
+        ],
+        "required": true
+      },
+      {
+        "id": "f2",
+        "text": "No missing criterion values are reported by the explanation endpoint.",
+        "tool_id": "t1",
+        "fields": [
+          "missing_criteria"
+        ],
+        "required": true
+      },
+      {
+        "id": "f3",
+        "text": "Thin coverage has not been measured for this cell. Reliability cannot be established from the available flags; a high score alone is not confidence.",
+        "tool_id": "t1",
+        "fields": [
+          "measured_coverage.status"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1",
+      "f2",
+      "f3"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 2,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [
+      {
+        "lat": -20.71220443230798,
+        "lon": 140.48059562411765,
+        "cell_id": "r-451_c175",
+        "model_version": "phase-b3-v1"
+      }
+    ],
+    "limitation": "Verified API answer without a language model. Configure GROQ_API_KEY, or start Ollama and install qwen3:1.7b; select the local provider. No paid service is required."
+  },
+  "evaluation": {
+    "question_id": 8,
+    "intent": "coverage",
+    "verdict": "BLOCKED",
+    "reason": "No verified positive-score thin-coverage cell used; honest unknown is not a pass",
+    "requested_provider": "deterministic",
+    "actual_provider": "deterministic",
+    "provider_status": "used",
+    "seconds": 0.013,
+    "grounding_passed": true
+  }
+}

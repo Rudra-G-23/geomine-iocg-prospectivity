@@ -14,6 +14,21 @@ Open <http://127.0.0.1:5173>. Keep the terminal running; use Ctrl+C when finishe
 
 The included build opens in **Snapshot** mode and can be used without internet access after extraction. There is no map-provider account or API key to configure. See [LOCAL_RUN.md](LOCAL_RUN.md) for source editing and API mode.
 
+## Grounded Analyst in API mode
+
+When the Vite app is running in API mode, the same ten examples and the free-text composer send
+their question, frozen selected-cell context and provider choice to `POST /ask`. The response
+shows the actual provider, grounding status, tool evidence and map-focus actions. Select
+**Automatic** to prefer Groq only when a backend key exists and otherwise try Ollama, **Local
+Ollama** for explicit local mode, or **Verified API** for deterministic answers without model
+inference. If a model is unavailable or its selection fails validation, the service returns a
+labelled verified deterministic fallback. Snapshot mode never silently calls the live route.
+
+For local mode, run `ollama serve` in another terminal and install `qwen3:1.7b` if absent. The
+current verification found the model installed and reachable; strict grounding rejected its
+answer-selection output, so the observed local responses used the verified fallback. Groq was
+not tested because no key was configured. See the [Phase 4 verification report](../../p4/PHASE4_TEST_REPORT.md).
+
 ## A four-minute walkthrough
 
 1. **Orient yourself.** Open Explore. The extent shows the complete supplied model grid, with a generalized coastline, state boundaries and real town labels. The initial layer is Prospectivity. Read the legend: exact zero has its own colour; an area without a model cell is outside the model's support.

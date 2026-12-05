@@ -92,6 +92,7 @@ class MetaResponse(BaseModel):
     spatial_validation: list[SpatialMetric]
     limitations: list[str]
     ask_interface: str
+    analyst_capabilities: dict[str, object] = {}
 
 
 class ExplanationResponse(BaseModel):
@@ -277,7 +278,14 @@ def meta(request: Request):
             "Parent-map provenance and label independence remain unresolved",
             "Model selection used inspected validation deposits",
         ],
-        "ask_interface": "POST /ask is reserved for the later grounded analyst phase and is not implemented",
+        "ask_interface": "POST /ask is available through geomine_iocg_prospectivity.analyst_app:app; evidence is retrieved from this API before optional Groq/Ollama selection",
+        "analyst_capabilities": {
+            "providers": ["auto", "groq", "ollama", "deterministic"],
+            "default_provider": "auto",
+            "model_calls_server_side": True,
+            "tool_evidence_required": True,
+            "coverage": "optional sampled artifact; unknown until measured",
+        },
     }
 
 

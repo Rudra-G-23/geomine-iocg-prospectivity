@@ -39,7 +39,7 @@ Required: matching B3 cells; Phase 1B deposit audit and its manifest; B3 feature
 In a terminal at the original repository root:
 
 ```bash
-uv run uvicorn geomine_iocg_prospectivity.api:app --host 127.0.0.1 --port 8000
+uv run uvicorn geomine_iocg_prospectivity.analyst_app:app --host 127.0.0.1 --port 8000
 ```
 
 In a second terminal:
@@ -49,6 +49,12 @@ cd frontend
 npm ci
 VITE_DATA_MODE=api VITE_API_BASE=/api npm run dev -- --host 127.0.0.1
 ```
+
+The Phase 4 entrypoint preserves the Phase 2 routes and mounts the grounded Analyst routes
+once. In API mode, all ten existing examples and free text use `/api/ask`. The Analyst panel
+offers Automatic, Groq, Local Ollama and Verified API providers. For local inference, run
+`ollama serve` and install `qwen3:1.7b` only if `ollama list` does not already show it. Provider
+keys remain server-side. Snapshot mode remains explicitly prepared-answer only.
 
 The `/api` prefix is proxied by Vite to `http://127.0.0.1:8000`, with the prefix removed. No wildcard CORS change is required. The app displays **Local API**. If the service fails it displays an error and stays in API mode. It never silently falls back to a snapshot.
 

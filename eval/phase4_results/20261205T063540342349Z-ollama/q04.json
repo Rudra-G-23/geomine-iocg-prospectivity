@@ -1,0 +1,178 @@
+{
+  "request": {
+    "question": "Compare the area east of Tennant Creek with the area around Mount Isa.",
+    "scenario": "regions",
+    "provider": "ollama",
+    "request_id": "q04",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q04",
+    "status": "ok",
+    "answer": "East of Tennant Creek: 466 modelled cells; mean score 4.53, median 0.00; nonzero-score share 8.8%.\n\nMean component scores: source 0.687; energy 0.829; pathway 0.395; deposition 0.036.\n\nAnalysis box (west, south, east, north): 134.19, -20.15, 135.19, -19.15.\n\nAround Mount Isa: 463 modelled cells; mean score 12.78, median 0.00; nonzero-score share 31.1%.\n\nMean component scores: source 0.671; energy 0.434; pathway 0.409; deposition 0.142.\n\nAnalysis box (west, south, east, north): 138.99, -21.23, 139.99, -20.23.\n\nThe comparison uses explicit analytical boxes and cell-centre inclusion, not official geological region boundaries. It summarizes available evidence rather than discovery probability.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [
+      {
+        "provider": "ollama",
+        "stage": "answer_selection",
+        "status": "rejected_or_unavailable"
+      }
+    ],
+    "intent": "regions",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "regions",
+        "arguments": {},
+        "result": {
+          "regions": [
+            {
+              "name": "East of Tennant Creek",
+              "bbox": [
+                134.19,
+                -20.15,
+                135.19,
+                -19.15
+              ],
+              "cells": 466,
+              "mean_score": 4.534584037110639,
+              "median_score": 0.0,
+              "nonzero_percent": 8.798283261802576,
+              "mean_components": {
+                "source": 0.6869837060515718,
+                "energy": 0.8292147673905663,
+                "pathway": 0.3949719337168682,
+                "deposition": 0.035689840515284066
+              },
+              "model_version": "phase-b3-v1"
+            },
+            {
+              "name": "Around Mount Isa",
+              "bbox": [
+                138.99,
+                -21.23,
+                139.99,
+                -20.23
+              ],
+              "cells": 463,
+              "mean_score": 12.781820995653767,
+              "median_score": 0.0,
+              "nonzero_percent": 31.101511879049674,
+              "mean_components": {
+                "source": 0.6711794445458036,
+                "energy": 0.4340697536262529,
+                "pathway": 0.4092689866793079,
+                "deposition": 0.14242323664590298
+              },
+              "model_version": "phase-b3-v1"
+            }
+          ],
+          "definition": "Analyst-defined fixed bounding boxes, WGS84 west,south,east,north; inclusive cell-centre membership. Not official geological boundaries."
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "East of Tennant Creek: 466 modelled cells; mean score 4.53, median 0.00; nonzero-score share 8.8%.",
+        "tool_id": "t1",
+        "fields": [
+          "regions.0.cells",
+          "regions.0.mean_score",
+          "regions.0.median_score",
+          "regions.0.nonzero_percent"
+        ],
+        "required": true
+      },
+      {
+        "id": "f2",
+        "text": "Mean component scores: source 0.687; energy 0.829; pathway 0.395; deposition 0.036.",
+        "tool_id": "t1",
+        "fields": [
+          "regions.0.mean_components"
+        ],
+        "required": false
+      },
+      {
+        "id": "f3",
+        "text": "Analysis box (west, south, east, north): 134.19, -20.15, 135.19, -19.15.",
+        "tool_id": "t1",
+        "fields": [
+          "regions.0.bbox"
+        ],
+        "required": true
+      },
+      {
+        "id": "f4",
+        "text": "Around Mount Isa: 463 modelled cells; mean score 12.78, median 0.00; nonzero-score share 31.1%.",
+        "tool_id": "t1",
+        "fields": [
+          "regions.1.cells",
+          "regions.1.mean_score",
+          "regions.1.median_score",
+          "regions.1.nonzero_percent"
+        ],
+        "required": true
+      },
+      {
+        "id": "f5",
+        "text": "Mean component scores: source 0.671; energy 0.434; pathway 0.409; deposition 0.142.",
+        "tool_id": "t1",
+        "fields": [
+          "regions.1.mean_components"
+        ],
+        "required": false
+      },
+      {
+        "id": "f6",
+        "text": "Analysis box (west, south, east, north): 138.99, -21.23, 139.99, -20.23.",
+        "tool_id": "t1",
+        "fields": [
+          "regions.1.bbox"
+        ],
+        "required": true
+      },
+      {
+        "id": "f7",
+        "text": "The comparison uses explicit analytical boxes and cell-centre inclusion, not official geological region boundaries. It summarizes available evidence rather than discovery probability.",
+        "tool_id": "t1",
+        "fields": [
+          "definition"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 24,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [],
+    "limitation": "Verified API answer without a language model. Configure GROQ_API_KEY, or start Ollama and install qwen3:1.7b; select the local provider. No paid service is required."
+  },
+  "evaluation": {
+    "question_id": 4,
+    "intent": "regions",
+    "verdict": "PASS",
+    "reason": "Required evidence and response checks satisfied",
+    "requested_provider": "ollama",
+    "actual_provider": "deterministic",
+    "provider_status": "fallback_or_unavailable",
+    "seconds": 25.784,
+    "grounding_passed": true
+  }
+}

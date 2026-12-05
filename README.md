@@ -12,6 +12,9 @@ A score is a **relative ranking of geological evidence**, not a discovery probab
 orebody estimate or proof of mineral absence. Zero, missing input, outside-support and
 unassessed thin coverage are different states.
 
+<details>
+<summary> hello </summary>
+
 ## What is here
 
 | Area | Role |
@@ -30,6 +33,8 @@ record markers, 27 covered records and 25 positive serving-cell centroids; these
 counts. Twenty saved candidates use a 10 km known-deposit exclusion and 20 km spacing. The
 post-score distance artifact uses all 1,069 coordinate-valid workbook records across
 commodities, not only the 28 IOCG markers.
+
+</details>
 
 ## Setup
 
@@ -65,7 +70,7 @@ data requests.
 Start the real FastAPI service from the repository root:
 
 ```bash
-uv run uvicorn geomine_iocg_prospectivity.api:app --host 127.0.0.1 --port 8000
+uv run uvicorn geomine_iocg_prospectivity.analyst_app:app --host 127.0.0.1 --port 8000
 ```
 
 In a second terminal, start Vite with the API mode explicitly selected:
@@ -81,10 +86,12 @@ server does **not** provide this proxy. API failures remain visible and are neve
 replaced with snapshot data. `frontend/.env.example` documents `VITE_DATA_MODE` and
 `VITE_API_BASE` without secrets.
 
-The API contract is documented in `docs/phases/p2/API_CONTRACT.md`. It includes `/health`,
+The API contract is documented in `docs/phases/p2/API_CONTRACT.md` and
+`docs/phases/p4/API_CONTRACT.md`. It includes `/health`,
 `/meta`, `/cell`, `/explain`, `/targets`, the complete
 `/layers/{score,source,energy,pathway,deposition}/grid` routes and the two overlay routes.
-`POST /ask` is **not** implemented.
+The Phase 4 entrypoint adds `POST /ask`, `/analyst/status`, `/analyst/capabilities`,
+`/analyst/regions` and sampled coverage routes to the same FastAPI application.
 
 ### Acceptance locations
 
@@ -158,10 +165,25 @@ environment and test totals; they are not presented as new evidence.
 
 ## Analyst capabilities and limits
 
-The **Analyst · Prepared demo** contains ten prepared scenarios plus a separate deterministic
-**Explain this cell** action. Answers are bound to the selected cell, current data source and
-captured context; they are not general natural-language inference. There is no live LLM, no
-`/ask` route and no hidden fallback from API mode to snapshot mode.
+API mode connects all ten existing examples and free text to the grounded `POST /ask` route.
+The server retrieves allowlisted evidence through the canonical API before optional model
+selection. Provider choices are Automatic, Groq `openai/gpt-oss-20b`, local Ollama
+`qwen3:1.7b`, and Verified API deterministic mode. Provider keys never enter the browser.
+When a provider is unavailable or its fact selection fails validation, the server returns a
+clearly labelled verified deterministic answer. Snapshot mode retains the prepared demo and
+does not silently mix with API data.
+
+For local model setup, verify `ollama list`, then run `ollama serve` and
+`ollama pull qwen3:1.7b` if needed. Set `GEOMINE_ANALYST_PROVIDER=ollama` for explicit local
+mode or leave it as `auto` to prefer Groq only when `GROQ_API_KEY` is configured and otherwise
+try Ollama. No paid service is required. The installed local run measured the model as
+reachable but its fact-selection output was rejected by the grounding validator, so the
+observed answers used verified deterministic fallback; this is recorded in
+`docs/phases/p4/PHASE4_TEST_REPORT.md`.
+
+Thin coverage is an optional sampled artifact. The current run found zero thin cells and zero
+positive-score thin cells, so the ten-question Q8 acceptance result remains blocked/unknown.
+No coverage value is used to alter scores.
 
 Snapshot candidates are the 20 verified saved rows at 10 km exclusion and 20 km spacing.
 Dynamic filtering requires the Local API and its validated distance artifact; the presence of
@@ -185,3 +207,9 @@ the distance Parquet alone does not enable it in the static preview.
 
 Contains data from Geoscience Australia, licensed under CC BY 4.0. Regional basemap: Natural
 Earth, public domain. See the bundled notices for application dependencies.
+
+
+<!-- geomine-phase4-analyst -->
+## Grounded Analyst (Phase 4 integration)
+
+See [README_PHASE4.md](README_PHASE4.md) for the Groq/Ollama backend, preview, verification and current integration limitations.

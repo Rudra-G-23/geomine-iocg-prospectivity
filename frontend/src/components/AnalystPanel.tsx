@@ -14,6 +14,17 @@ import { presentReply } from "../analyst/presentation";
 import { resolveSelectedCell } from "../analyst/selectedCell";
 import type { SelectedCellRequest } from "../analyst/selectedCell";
 import {
+  createLiveAnalystClient,
+} from "../analyst/liveClient";
+import type {
+  AnalystIntent,
+  AnalystProvider,
+  AnalystStatus,
+  LiveAskResponse,
+} from "../analyst/liveClient";
+import { LiveAnalystControls } from "../analyst/LiveAnalystControls";
+import { LiveAnalystEvidence } from "../analyst/LiveAnalystEvidence";
+import {
   identityKey,
   sameSource,
   sourceIdentity,
@@ -47,6 +58,21 @@ export interface AnalystPanelProps {
   onOpenModel: () => void;
   active?: boolean;
 }
+
+type LiveMessage = { id: number; question: string; result: LiveAskResponse };
+
+const SCENARIO_INTENTS: Record<ScenarioId, AnalystIntent> = {
+  cloncurry: "explain",
+  targets: "targets",
+  validation: "validation",
+  regions: "regions",
+  tennant: "contributor",
+  drilling: "drilling",
+  copper: "price",
+  reliability: "coverage",
+  "ga-comparison": "ga",
+  probability: "probability",
+};
 function ActionButton({
   action,
   onAction,
@@ -488,12 +514,15 @@ export function AnalystPanel({
   active = true,
 }: AnalystPanelProps) {
   const [messages, setMessages] = useState<DemoMessage[]>([]);
+  const [liveMessages, setLiveMessages] = useState<LiveMessage[]>([]);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [showExamples, setShowExamples] = useState(false);
   const [useSelection, setUseSelection] = useState(true);
   const [announcement, setAnnouncement] = useState("");
+  const [provider, setProvider] = useState<AnalystProvider>("auto");
+  const [liveStatus, setLiveStatus] = useState<AnalystStatus | null>(null);
   const [mobile, setMobile] = useState(
     () => window.matchMedia("(max-width: 700px)").matches,
   );
@@ -506,6 +535,7 @@ export function AnalystPanel({
   const examplesSurface = useRef<HTMLDivElement>(null);
   const pendingId = useRef(0);
   const consumedRequests = useRef(new Set<string>());
+  const liveClient = useRef(createLiveAnalystClient());
   const effectiveSelection = useSelection ? selection : null;
   const identity = sourceIdentity(meta, adapter.mode);
   const identityRef = useRef(identity);
@@ -518,6 +548,18 @@ export function AnalystPanel({
     setBusy(false);
   }
   useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    if (adapter.mode !== "api") {
+      setLiveStatus(null);
+      return;
+    }
+    const request = new AbortController();
+    void liveClient.current
+      .status(request.signal)
+      .then(setLiveStatus)
+      .catch(() => setLiveStatus(null));
+    return () => request.abort();
+  }, [adapter.mode, activeIdentity]);
   useEffect(() => {
     if (previousIdentity.current === activeIdentity) return;
     previousIdentity.current = activeIdentity;
@@ -577,7 +619,7 @@ export function AnalystPanel({
         0,
         last.offsetTop - container.offsetTop - 12,
       );
-  }, [messages.length]);
+  }, [messages.length, liveMessages.length]);
   async function read(
     question: string,
     selected?: SelectedCellRequest,
@@ -593,7 +635,66 @@ export function AnalystPanel({
     setShowExamples(false);
     setText("");
     if (selected) setUseSelection(true);
+    const frozenSelection = effectiveSelection
+      ? structuredClone(effectiveSelection)
+      : null;
     try {
+      if (adapter.mode === "api") {
+        const liveRequestId = `${Date.now()}-${requestId}`;
+        const context = selected
+          ? {
+              lat: selected.latitude,
+              lon: selected.longitude,
+              cell_id: selected.cellId,
+              model_version: selected.identity.modelVersion,
+            }
+          : frozenSelection
+            ? {
+                lat: frozenSelection.latitude,
+                lon: frozenSelection.longitude,
+                cell_id: frozenSelection.cell_id,
+                model_version: frozenSelection.model_version,
+              }
+            : undefined;
+        const result = await liveClient.current.ask(
+          {
+            question,
+            scenario: selected
+              ? "explain"
+              : scenario
+                ? SCENARIO_INTENTS[scenario]
+                : undefined,
+            context,
+            provider,
+            request_id: liveRequestId,
+          },
+          request.signal,
+        );
+        if (
+          result.focus_cells.some(
+            (cell) =>
+              cell.model_version &&
+              cell.model_version !== requestedIdentity.modelVersion,
+          )
+        )
+          throw new Error(
+            "The analyst returned a different model identity. No map action was presented.",
+          );
+        if (
+          request.signal.aborted ||
+          requestId !== pendingId.current ||
+          !sameSource(requestedIdentity, identityRef.current)
+        )
+          return;
+        setLiveMessages((previous) => [
+          ...previous,
+          { id: ++counter.current, question, result },
+        ]);
+        setAnnouncement(
+          `Live analyst answer received from ${result.provider}.`,
+        );
+        return;
+      }
       const input = { adapter, meta, selection: effectiveSelection, targets };
       const reply = selected
         ? await resolveSelectedCell(selected, input, request.signal)
@@ -684,6 +785,7 @@ export function AnalystPanel({
   function clearAnswers() {
     cancelRead();
     setMessages([]);
+    setLiveMessages([]);
     setError("");
     setAnnouncement("Prepared answers cleared.");
     onClearHighlights();
@@ -734,9 +836,17 @@ export function AnalystPanel({
         </div>
         <p>
           {adapter.mode === "snapshot"
-            ? "Prepared answers from saved project results. Live AI is not connected."
-            : "Prepared answers from the active local API. Live AI is not connected."}
+            ? "Prepared answers from saved project results. Live AI requires the local API."
+            : "Grounded answers use verified API evidence before optional model selection."}
         </p>
+        {adapter.mode === "api" && (
+          <LiveAnalystControls
+            status={liveStatus}
+            provider={provider}
+            onChange={setProvider}
+            disabled={busy}
+          />
+        )}
       </div>
       <div className="analyst-context-strip">
         <div className="analyst-context-chip">
@@ -797,6 +907,32 @@ export function AnalystPanel({
           </div>
         )}
         <div className="analyst-transcript">
+          {liveMessages.map((message) => (
+            <article className="analyst-message" key={`live-${message.id}`}>
+              <p className="analyst-question">
+                <span>
+                  <Icon name="user" size={14} />
+                  You
+                </span>
+                {message.question}
+              </p>
+              <LiveAnalystEvidence
+                result={message.result}
+                onFocus={(cell) => {
+                  if (cell.model_version && cell.model_version !== meta.selected_model.version) {
+                    setError("This live answer belongs to a different model version.");
+                    return;
+                  }
+                  onSelectCell(
+                    cell.lat,
+                    cell.lon,
+                    `Analyst focus · ${cell.cell_id ?? "cell"}`,
+                    cell.cell_id,
+                  );
+                }}
+              />
+            </article>
+          ))}
           {messages.map((message) => (
             <ReplyCard
               key={message.id}
@@ -864,7 +1000,9 @@ export function AnalystPanel({
           </p>
         ) : (
           <p id="analyst-composer-help">
-            Prepared questions only · Enter to send
+            {adapter.mode === "api"
+              ? "Free text and examples use the grounded /ask endpoint · Enter to send"
+              : "Prepared questions only · Enter to send"}
           </p>
         )}
       </form>
@@ -880,7 +1018,7 @@ export function AnalystPanel({
           Examples ({SCENARIOS.length})
           <Icon name={showExamples ? "close" : "chevron"} size={14} />
         </button>
-        {messages.length > 0 && (
+        {(messages.length > 0 || liveMessages.length > 0) && (
           <button type="button" onClick={clearAnswers}>
             Clear answers
           </button>

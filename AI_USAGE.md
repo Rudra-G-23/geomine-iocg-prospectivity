@@ -67,3 +67,20 @@ This addendum records the later merge into the canonical repository, not a new U
 The integration ran 43 unittest tests, 20 imported snapshot tests, Ruff on 35 Python files, a locked npm install, TypeScript, 167 frontend tests across ten files, a production build and local DVC status. All 344 declared snapshot outputs and the seven input/four code hashes matched the local canonical artifacts; the rebuilt 355-file preview was byte-identical to the donor. The real FastAPI service returned 200 for both acceptance cells and the full grid/overlay/target routes; the Vite API proxy and the static snapshot preview each loaded the expected cell in Chromium without console or page errors. Screenshots and exact measurements are in `docs/integration-v3/INTEGRATION_REPORT.md`.
 
 No retraining, snapshot re-export, live LLM, `/ask`, Docker build, production web server, commit, push or deployment was performed. The snapshot and `dist` remain intentionally Git-ignored generated assets; no DVC remote exists. Total person-hours remain **not measured**.
+
+## Grounded Analyst integration addendum — 5 December 2026
+
+The owner authorized the supplied Phase 4 Groq/Ollama integration prompt. Assistance inspected
+the additive package, applied it with its conflict-checking installer, adapted the real Inspect
+V3 Analyst panel, added provider controls and live evidence rendering, updated API metadata, and
+preserved the OpenLayers map, ten scenario registry, prepared visualizations and scientific
+artifacts. Provider keys remain server-side. No model, score, historical validation result, raw
+source or snapshot was changed.
+
+Actual checks: 92 Python tests plus 7 subtests, 29 Phase 4 tests, 167 frontend tests, TypeScript,
+production build, Ruff format/check, real API startup and ten-question deterministic/Ollama
+transcripts. Ollama 0.32.6 and `qwen3:1.7b` were already installed and reachable. Its strict fact
+selection output was rejected and verified deterministic fallback was used; this is not reported
+as model success. Groq was blocked by the absent key. Sampled coverage ran against all eight TIFFs
+and found zero thin cells, leaving Q8 blocked/unknown. No new Chromium binary or Playwright
+package was available, so live Analyst browser screenshots were not claimed.

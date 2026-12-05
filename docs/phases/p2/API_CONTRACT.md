@@ -1,5 +1,9 @@
 # Phase 2 API contract
 
+> Current integration note: the Phase 4 entrypoint
+> `geomine_iocg_prospectivity.analyst_app:app` reuses this same FastAPI app and mounts the
+> grounded Analyst routes exactly once. See `docs/phases/p4/API_CONTRACT.md` for `/ask`.
+
 The FastAPI application is `geomine_iocg_prospectivity.api:app`. Start locally with `uv run uvicorn geomine_iocg_prospectivity.api:app --host 127.0.0.1 --port 8000`. `/docs` and `/openapi.json` expose generated OpenAPI documentation. The service loads and validates the frozen B3 cells and the Phase 2 distance table at startup. Paths can be overridden with `GEOMINE_CELLS_PATH` and `GEOMINE_DISTANCES_PATH`.
 
 All `lat` and `lon` parameters are WGS84 decimal degrees. Bboxes are `west,south,east,north` in WGS84 degrees. Grid lookup transforms to EPSG:3577 and uses the fixed 5 km origin at `(0,0)`. Output point coordinates are WGS84 cell centroids. Score and component point layers are bounded GeoJSON `FeatureCollection`s of centroids; they do not claim to be cell polygons or exact source-raster footprints. The compact grid endpoint is the full-region map source: each triple is `[grid_row, grid_col, value]` on the fixed 5 km EPSG:3577 grid with origin `(0,0)`. The client can construct projected cell squares and transform their corners for display.

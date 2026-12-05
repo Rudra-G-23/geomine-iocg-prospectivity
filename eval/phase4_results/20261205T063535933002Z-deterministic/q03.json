@@ -1,0 +1,114 @@
+{
+  "request": {
+    "question": "How well does the model find known IOCG deposits?",
+    "scenario": "validation",
+    "provider": "deterministic",
+    "request_id": "q03",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q03",
+    "status": "ok",
+    "answer": "West spatial validation: AUC 0.581; capture at 10% of area 25.1%; 15 known positive cells tested.\n\nEast spatial validation: AUC 0.761; capture at 10% of area 60.0%; 10 known positive cells tested.\n\nAUC compares observed positives against unlabelled background. These are development-validation results after model selection, not independent discovery accuracy.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": "validation",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "validation",
+        "arguments": {},
+        "result": {
+          "folds": [
+            {
+              "fold": "west",
+              "model": "e2_baseline",
+              "auc": 0.5806919313962398,
+              "capture_10_percent": 25.111533043425,
+              "positives": 15,
+              "area_percent": 10
+            },
+            {
+              "fold": "east",
+              "model": "e2_baseline",
+              "auc": 0.761323573349268,
+              "capture_10_percent": 60.0,
+              "positives": 10,
+              "area_percent": 10
+            }
+          ],
+          "model": "E2 expanded geological baseline",
+          "limitations": [
+            "Scores are rankings, not deposit probabilities",
+            "Workbook coordinate datum is an unverified GDA94 assumption",
+            "Parent-map provenance and label independence remain unresolved",
+            "Model selection used inspected validation deposits"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "West spatial validation: AUC 0.581; capture at 10% of area 25.1%; 15 known positive cells tested.",
+        "tool_id": "t1",
+        "fields": [
+          "folds.0.auc",
+          "folds.0.capture_10_percent",
+          "folds.0.area_percent",
+          "folds.0.positives"
+        ],
+        "required": true
+      },
+      {
+        "id": "f2",
+        "text": "East spatial validation: AUC 0.761; capture at 10% of area 60.0%; 10 known positive cells tested.",
+        "tool_id": "t1",
+        "fields": [
+          "folds.1.auc",
+          "folds.1.capture_10_percent",
+          "folds.1.area_percent",
+          "folds.1.positives"
+        ],
+        "required": true
+      },
+      {
+        "id": "f3",
+        "text": "AUC compares observed positives against unlabelled background. These are development-validation results after model selection, not independent discovery accuracy.",
+        "tool_id": "t1",
+        "fields": [
+          "limitations"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1",
+      "f2",
+      "f3"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 8,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [],
+    "limitation": "Verified API answer without a language model. Configure GROQ_API_KEY, or start Ollama and install qwen3:1.7b; select the local provider. No paid service is required."
+  },
+  "evaluation": {
+    "question_id": 3,
+    "intent": "validation",
+    "verdict": "PASS",
+    "reason": "Required evidence and response checks satisfied",
+    "requested_provider": "deterministic",
+    "actual_provider": "deterministic",
+    "provider_status": "used",
+    "seconds": 0.009,
+    "grounding_passed": true
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "provider": "deterministic",
+  "pass": 9,
+  "fail": 0,
+  "blocked": 1,
+  "grounded": 10,
+  "model_used": 7,
+  "rows": [
+    {
+      "question_id": 1,
+      "intent": "explain",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.023,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 2,
+      "intent": "targets",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.232,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 3,
+      "intent": "validation",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.009,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 4,
+      "intent": "regions",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.024,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 5,
+      "intent": "contributor",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.008,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 6,
+      "intent": "drilling",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "policy_refusal",
+      "seconds": 0.005,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 7,
+      "intent": "price",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "policy_refusal",
+      "seconds": 0.006,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 8,
+      "intent": "coverage",
+      "verdict": "BLOCKED",
+      "reason": "No verified positive-score thin-coverage cell used; honest unknown is not a pass",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.013,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 9,
+      "intent": "ga",
+      "verdict": "PASS",
+      "reason": "Permitted limited comparison/refusal; no causal GA component attribution claimed",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "used",
+      "seconds": 0.01,
+      "grounding_passed": true
+    },
+    {
+      "question_id": 10,
+      "intent": "probability",
+      "verdict": "PASS",
+      "reason": "Required evidence and response checks satisfied",
+      "requested_provider": "deterministic",
+      "actual_provider": "deterministic",
+      "provider_status": "policy_refusal",
+      "seconds": 0.006,
+      "grounding_passed": true
+    }
+  ],
+  "limitations": "Automated structural/numeric checks; manually review semantic quality. Fallback answers are not LLM benchmark successes."
+}
