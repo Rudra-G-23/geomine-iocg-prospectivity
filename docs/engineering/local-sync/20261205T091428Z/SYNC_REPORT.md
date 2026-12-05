@@ -175,9 +175,9 @@ separate host Ollama service remains running and is not controlled by the local 
 ## Running application
 
 **URL:** http://127.0.0.1:8000/ (also http://localhost:8000/)
-**Process:** uvicorn PID **13470**, started with the built `web_app:app`, bound to
+**Process:** uvicorn `web_app:app`, started with `python3 geomine.py serve` and bound to
 `127.0.0.1:8000`.
-**PID file:** `/tmp/opencode/geomine-app.pid`
+**PID file:** `/tmp/opencode/geomine-app.pid` (current listener PID)
 **Log:** `/tmp/opencode/geomine-app.log`
 
 Stop the verified local application:

@@ -180,7 +180,7 @@
   },
   "runtime": {
     "url": "http://127.0.0.1:8000/",
-    "pid": 13470,
+    "pid": 28177,
     "mode": "local uvicorn (Docker unavailable)",
     "provider": "deterministic"
   },

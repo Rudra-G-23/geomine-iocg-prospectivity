@@ -340,6 +340,7 @@ tests + 7 subtests, 175 frontend tests across 11 files, typecheck, production bu
 format/check, `dvc status`, 13 HTTP checks, and headless Chromium map/candidate/cell/analyst
 interaction with no console or request errors. Analyst remained deterministic (9 pass, 0
 fail, 1 blocked, 0 model used); no live LLM is claimed. App is running at
-`http://127.0.0.1:8000/`, PID 13470. Docker Compose could not run because Docker Desktop WSL
+`http://127.0.0.1:8000/`, with the current listener PID recorded in
+`/tmp/opencode/geomine-app.pid`. Docker Compose could not run because Docker Desktop WSL
 integration is disabled; that verification remains blocked. Report:
 `docs/engineering/local-sync/20261205T091428Z/SYNC_REPORT.md`.
