@@ -1,0 +1,180 @@
+{
+  "schema_version": "geomine-v3-prebuilt-startup-v1",
+  "project": "geomine-ui-inspect-v3",
+  "delivery_date": "2026-12-04",
+  "recorded_utc": "2026-12-04T15:45:01.479350+00:00",
+  "status": "PASS",
+  "command": "python3 -m http.server 5173 --bind 127.0.0.1 --directory frontend/dist",
+  "working_directory": "/workspace/scratch/5e172eca1e64/inspect-v3-qa/clean-candidate-2/geomine-ui-inspect-v3",
+  "working_directory_kind": "fresh second clean-candidate extraction, after successful locked rebuild",
+  "listen_address": "127.0.0.1:5173",
+  "runtime_origin": "http://127.0.0.1:5173",
+  "extraction_archive": "geomine-ui-inspect-v3-candidate-2.zip",
+  "extraction_archive_sha256": "61de2ca51246ba14ae4c1fb5a9c4d70dc7893ee32c58c0499679977ef6ac751e",
+  "requests": [
+    {
+      "path": "/index.html",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 1099,
+      "sha256": "2e256c6bcd4583eace786ca2c624db2a2a45534a79bc0646b4a09d481c8fc6d4",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/favicon.svg",
+      "http_status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 327,
+      "sha256": "998850c20fa61116f4ef9a2134dc60576aa76507e38807eb93fa24f6b5deab31",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/assets/index-BYrtJZwF.js",
+      "http_status": 200,
+      "content_type": "text/javascript",
+      "bytes": 840343,
+      "sha256": "1f5e357a7ac5c6c7d1a6cadce7d5cfb755ed2d0e1273081dc2e8a87a5a479daa",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/assets/index-DxFTbhPZ.css",
+      "http_status": 200,
+      "content_type": "text/css",
+      "bytes": 95528,
+      "sha256": "4fb7ab2467017467108f42113b5c1b4c5ad2cd32d938ddc3113585c153cccd60",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/metadata.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 8675,
+      "sha256": "e13f19521d80ef370081f0fae031af9dd4d215ae9cae6cda87681f30a162d595",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/manifest.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 47450,
+      "sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/grid.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 3891868,
+      "sha256": "b26928f26e44274b28eb505ea277697350be40858cbc80fe7069ab4d9823fbbb",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/deposits.geojson",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 5441,
+      "sha256": "b9da825e81643201e56fdfb1769d6a682e259eca25cfe1557f752fdc1f58b3dc",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/positive-cells.geojson",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 4548,
+      "sha256": "03304619c9c0855f9d8ffdedd3992282841be0bf44f68f76cb75979bb9c4a97c",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/targets.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 15851,
+      "sha256": "ab7bbb143cc806388d79c00053a2aa3cf77954ed16ba21c9c74d3b2141bb8d4f",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/basemap/manifest.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 2969,
+      "sha256": "4464d24f62fa022f6a6e7b016569c72869679fb3063b77850e5b18195e75ad07",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/basemap/land.geojson",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 21770,
+      "sha256": "fcc2e478e14e2d2d116c0f330d9994ec199e4df34e90d4927e28f723c33cac4d",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/basemap/boundaries.geojson",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 938,
+      "sha256": "7d248c5c34dc33825c0002d0a4706ca7a323bd244b70be85fdc724a705c5cee3",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/basemap/coastline.geojson",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 21751,
+      "sha256": "f23f4983dee2c1f22305790aa59d48451d5d4e0419b63abe6aac9727c0cc8aa6",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/basemap/towns.geojson",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 1730,
+      "sha256": "2153eb94d923d96805fd1aacea38af40f2979d0edf11e38185c8e2b1d20f2e41",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/explanations/r-46_c17.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 219740,
+      "sha256": "7954d15c0c1b2aa70a87175a9fbe193bc16cb8a8d70c52381b01e4716ec36791",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/explanations/r-43_c4.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 223889,
+      "sha256": "80d8f723ad0d8ce981aeacf685deb5b2195a6ef4be0da228c215bab94b267161",
+      "matches_extracted_file": true
+    },
+    {
+      "path": "/snapshot/explanations/r-34_c10.json",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 223842,
+      "sha256": "ee6a8a759aa739a732f82d30001d59e26f19310fec82f2d136515cf5349d9623",
+      "matches_extracted_file": true
+    }
+  ],
+  "historical_reports_used_as_current_evidence": false,
+  "scope": "Exact documented Python server command and inherited 18 representative HTTP resources, checked within one local execution namespace. Browser interaction, live API, live LLM, Docker and deployment are not checked here.",
+  "prebuilt_runtime_matches_clean_build": true,
+  "prebuilt_runtime_file_count": 355,
+  "grid_cell_count": 30380,
+  "scientific_model_version": "phase-b3-v1",
+  "capabilities": {
+    "targetMode": "saved",
+    "hasDepositSubtypes": false,
+    "hasGaGrid": false,
+    "hasMeasuredThinCoverage": false
+  },
+  "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'",
+  "server_stopped_after_check": true,
+  "server_exit_code": -15,
+  "server_stdout": "",
+  "server_log": "127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /favicon.svg HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /assets/index-BYrtJZwF.js HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /assets/index-DxFTbhPZ.css HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/metadata.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/manifest.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/grid.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/deposits.geojson HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/positive-cells.geojson HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/targets.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /basemap/manifest.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /basemap/land.geojson HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /basemap/boundaries.geojson HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /basemap/coastline.geojson HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /basemap/towns.geojson HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/explanations/r-46_c17.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/explanations/r-43_c4.json HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Dec/2026 15:45:02] \"GET /snapshot/explanations/r-34_c10.json HTTP/1.1\" 200 -\n",
+  "request_count": 18,
+  "all_http_200": true,
+  "all_response_bytes_match_extraction": true
+}

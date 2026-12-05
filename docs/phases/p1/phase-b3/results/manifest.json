@@ -1,0 +1,105 @@
+{
+  "config_version": "phase-b3-v1",
+  "config_sha256": "0fd994b7f18ae30198c7547a4b120d6c329a48688fddd7ff998ccd62c9ffdc75",
+  "code_sha256": "81e45a4785f71d9f724f0b4f7dbdd583d3bc2eb85bd1b2399b9164f01baa5592",
+  "reference_cells_sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
+  "input_hashes": {
+    "data/processed/phase-1b/phase1b_cells.parquet": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
+    "data/processed/phase-1b/phase1b_baseline.parquet": "b229528a6f194915de5f5f3ab8faffc00fc672286c7878ecfc18eb5902cd9551",
+    "data/processed/phase-1b/phase1b_expert_comparison.parquet": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180",
+    "data/raw/149917_01_1.xlsx": "615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif": "e242095b18a8cca7a0a116ffb625e0d23380c876961e1d3258a14236a82b8bb1",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S2_norm_int.tif": "c37ed8b1dd1f5f8d47c9e00b598fcfe9668ae27f05ff193cdda84149734271a9",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif": "1528c2827614809c1115547442e55426cc6811d33b93f3d3be1ba9e9b1797949",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1a_norm_int.tif": "0ad02c0f77bc0c8f0d0453c48897ed6eda4ac6def35e3285f9e1fd49231460cb",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif": "1fa14788e0857b8c6d85790a41cdc12d6fafb803cfb49aab663632e52af461d9",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P4_norm_int.tif": "a3c7a8eb9aa1d638d038569ec525a732bb2203231fd48a18aed42825cc142c0b",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif": "8a99fec488f0cf9ebec73bb93550b99ec04ab79c9716ba68dfc09754d8ff4e4d",
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c4_norm_int.tif": "8d11fab9c5333bcb6824a1b1a105134c55ca96faf3333ceee3d2c3842d378430"
+  },
+  "cells": 30380,
+  "positives": 25,
+  "shared_cells": 30380,
+  "shared_positives": 25,
+  "feature_coverage": {
+    "source_s6": 30380,
+    "source_s2": 30380,
+    "driver_d3": 30380,
+    "driver_d1a": 30380,
+    "pathway_p3": 30380,
+    "pathway_p4": 30380,
+    "trap_t1b1": 30380,
+    "trap_t1c4": 30380
+  },
+  "feature_zeros": {
+    "source_s6": 9221,
+    "source_s2": 27768,
+    "driver_d3": 95,
+    "driver_d1a": 28967,
+    "pathway_p3": 96,
+    "pathway_p4": 8486,
+    "trap_t1b1": 29233,
+    "trap_t1c4": 28366
+  },
+  "baseline_zeros": {
+    "e0": 29319,
+    "e2": 28040
+  },
+  "component_coverage_complete": {
+    "source": 30380,
+    "energy": 30380,
+    "pathway": 30380,
+    "deposition": 30380
+  },
+  "folds": [
+    {
+      "fold": "west",
+      "train_cells": 11747,
+      "train_positives": 10,
+      "test_cells": 16982,
+      "test_positives": 15,
+      "shared_cells": 16982,
+      "shared_positives": 15
+    },
+    {
+      "fold": "east",
+      "train_cells": 15325,
+      "train_positives": 15,
+      "test_cells": 13398,
+      "test_positives": 10,
+      "shared_cells": 13398,
+      "shared_positives": 10
+    }
+  ],
+  "serving_family": "expanded_geological_baseline",
+  "selected_serving_family": "expanded_geological_baseline",
+  "selected_model_version": "phase-b3-v1",
+  "selected_score_transform": "100 * product(component_maxima) ** 0.25",
+  "evaluated_bagged_intercept": -1.9813262829164437,
+  "target_exclusion_deposit_count": 1069,
+  "target_rule": "10 km from any coordinate-valid workbook deposit; 20 km between targets; post-score only",
+  "note": "Full-data bagged map is training-inclusive. Held-out model selection remains exploratory.",
+  "runtime_seconds": 24.014886941999976,
+  "outputs": {
+    "data/processed/phase-b3/phase_b3_cells.parquet": {
+      "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "bytes": 1169014
+    },
+    "docs/phases/p1/phase-b3/results/bagged_model.pkl": {
+      "sha256": "92111ef4b136571d0d95f86b318a3ae08213aa2417854fda0dbde8ce9450e18d",
+      "bytes": 9646
+    },
+    "docs/phases/p1/phase-b3/results/metrics.csv": {
+      "sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+      "bytes": 954
+    },
+    "docs/phases/p1/phase-b3/results/held_out_positive_ranks.csv": {
+      "sha256": "67ed29b12d9365fc38165a87fe1f9b41340f78bf1c0768e23eef8ff582774c48",
+      "bytes": 3405
+    },
+    "docs/phases/p1/phase-b3/results/greenfield_targets.csv": {
+      "sha256": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+      "bytes": 3147
+    }
+  }
+}

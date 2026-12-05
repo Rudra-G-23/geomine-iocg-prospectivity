@@ -1,0 +1,67 @@
+{
+  "status": "VERIFIED_SOURCE_AND_LOCAL",
+  "source": "Natural Earth",
+  "repository": "https://github.com/nvkelso/natural-earth-vector",
+  "revision": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "repository_version_file": "5.2.0-pre",
+  "accessed": "2026-12-04",
+  "license": "Public domain",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "crs": "EPSG:4326",
+  "coordinate_order": "longitude, latitude",
+  "bounds": [
+    126.0,
+    -26.0,
+    147.0,
+    -8.0
+  ],
+  "transformation": "Intersect Natural Earth 1:50m land and Australia admin-1 lines with the bbox; derive coastline from ORIGINAL land boundaries before clipping to avoid artificial bbox edges; select 10 named Australia towns from 1:10m populated places. No coordinate-system transformation, added simplification, or invented geography.",
+  "dependencies": {
+    "shapely": "2.2.0"
+  },
+  "sources": {
+    "ne_50m_land.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson",
+      "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+      "bytes": 1636166
+    },
+    "ne_50m_admin_1_states_provinces_lines.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_admin_1_states_provinces_lines.geojson",
+      "sha256": "72cca93c850d412628a5da4bc5ebfe21ba4d376eb34611bde6b623ee73f0fdcf",
+      "bytes": 882513
+    },
+    "ne_10m_populated_places_simple.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_populated_places_simple.geojson",
+      "sha256": "fd3fa867a320cbd5c5b6bb5bc550afeec2939fb2cef688e508007282a55ac42f",
+      "bytes": 4932147
+    },
+    "LICENSE.md": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/LICENSE.md",
+      "sha256": "2631b5b39b6d1acc56de75235109b5af2dbb4b0ac5a127b6f06185977247fd4b",
+      "bytes": 4636
+    }
+  },
+  "outputs": {
+    "land.geojson": {
+      "bytes": 21770,
+      "sha256": "fcc2e478e14e2d2d116c0f330d9994ec199e4df34e90d4927e28f723c33cac4d",
+      "features": 27
+    },
+    "coastline.geojson": {
+      "bytes": 21751,
+      "sha256": "f23f4983dee2c1f22305790aa59d48451d5d4e0419b63abe6aac9727c0cc8aa6",
+      "features": 27
+    },
+    "boundaries.geojson": {
+      "bytes": 938,
+      "sha256": "7d248c5c34dc33825c0002d0a4706ca7a323bd244b70be85fdc724a705c5cee3",
+      "features": 5
+    },
+    "towns.geojson": {
+      "bytes": 1730,
+      "sha256": "2153eb94d923d96805fd1aacea38af40f2979d0edf11e38185c8e2b1d20f2e41",
+      "features": 10
+    }
+  },
+  "limitations": "Generalized cartographic context, not street-level geography or a geological predictor. Town locations are map label points, not acceptance test locations or deposit records."
+}

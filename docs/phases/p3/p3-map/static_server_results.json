@@ -1,0 +1,81 @@
+{
+  "command": "python3 -m http.server 5173 --bind 127.0.0.1 --directory frontend/dist",
+  "working_directory": "extracted geomine-phase3-map root",
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1099
+    },
+    {
+      "path": "./assets/index-D91HUfSc.js",
+      "status": 200,
+      "bytes": 721226
+    },
+    {
+      "path": "./assets/index-D2h2T0AL.css",
+      "status": 200,
+      "bytes": 46794
+    },
+    {
+      "path": "snapshot/metadata.json",
+      "status": 200,
+      "bytes": 8675
+    },
+    {
+      "path": "snapshot/grid.json",
+      "status": 200,
+      "bytes": 3891868
+    },
+    {
+      "path": "snapshot/deposits.geojson",
+      "status": 200,
+      "bytes": 5441
+    },
+    {
+      "path": "snapshot/targets.json",
+      "status": 200,
+      "bytes": 15851
+    },
+    {
+      "path": "snapshot/explanations/r-43_c4.json",
+      "status": 200,
+      "bytes": 223889
+    },
+    {
+      "path": "basemap/land.geojson",
+      "status": 200,
+      "bytes": 21770
+    },
+    {
+      "path": "basemap/coastline.geojson",
+      "status": 200,
+      "bytes": 21751
+    },
+    {
+      "path": "basemap/boundaries.geojson",
+      "status": 200,
+      "bytes": 938
+    },
+    {
+      "path": "basemap/towns.geojson",
+      "status": 200,
+      "bytes": 1730
+    }
+  ],
+  "grid_keys": [
+    "schema_version",
+    "model_version",
+    "crs",
+    "proj4",
+    "grid_origin_m",
+    "grid_resolution_m",
+    "columns",
+    "cells",
+    "count",
+    "bounds"
+  ],
+  "grid_cells": 30380,
+  "success": true,
+  "server_stopped": true
+}

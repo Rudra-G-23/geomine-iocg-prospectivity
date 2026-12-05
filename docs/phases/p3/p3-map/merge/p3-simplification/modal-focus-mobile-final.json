@@ -1,0 +1,20 @@
+{
+  "bundle": [
+    "./assets/index-DKVCdDeN.js"
+  ],
+  "afterInputTab": {
+    "inside": true,
+    "tag": "SUMMARY",
+    "text": "Enter coordinates "
+  },
+  "afterLastTab": {
+    "inside": true,
+    "label": "Close location search",
+    "tag": "BUTTON"
+  },
+  "afterFirstShiftTab": {
+    "inside": true,
+    "tag": "SUMMARY",
+    "text": "Enter coordinates "
+  }
+}

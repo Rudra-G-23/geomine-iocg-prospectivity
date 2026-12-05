@@ -1,0 +1,142 @@
+{
+  "request": {
+    "question": "Which data layer contributes most to the score at Tennant Creek (-19.65, 134.19)?",
+    "scenario": "contributor",
+    "provider": "deterministic",
+    "request_id": "q05",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q05",
+    "status": "ok",
+    "answer": "Source is a strongest responding component at 1.000; winning criterion or tied criteria: source_s2.\n\nThese are maxima of geological criteria, not additive attributions.\n\nThe deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.\n\nThe score is a relative geological evidence ranking, not a deposit probability.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": "contributor",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "contributor",
+        "arguments": {
+          "lat": -19.65,
+          "lon": 134.19
+        },
+        "result": {
+          "cell_id": "r-422_c45",
+          "latitude": -19.65334835530084,
+          "longitude": 134.17777172122496,
+          "model_version": "phase-b3-v1",
+          "score": 0.0,
+          "percentile": 46.15042791310072,
+          "percentile_is_informative": false,
+          "components": {
+            "source": 1.0,
+            "energy": 0.738,
+            "pathway": 0.327,
+            "deposition": 0.0
+          },
+          "drivers": [
+            "Source is 1.000, set by Solid Geology source proxy (source_s2).",
+            "Energy is 0.738, set by AusREM crustal tomography (driver_d3).",
+            "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+          ],
+          "winning_criteria": {
+            "source": [
+              "source_s2"
+            ],
+            "energy": [
+              "driver_d3"
+            ],
+            "pathway": [
+              "pathway_p3"
+            ],
+            "deposition": [
+              "trap_t1b1",
+              "trap_t1c4"
+            ]
+          },
+          "limiting_evidence": [
+            "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+          ],
+          "zero_score_explanation": "The deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.",
+          "score_scale_max": 100
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "Source is a strongest responding component at 1.000; winning criterion or tied criteria: source_s2.",
+        "tool_id": "t1",
+        "fields": [
+          "components.source",
+          "winning_criteria.source"
+        ],
+        "required": true
+      },
+      {
+        "id": "f2",
+        "text": "These are maxima of geological criteria, not additive attributions.",
+        "tool_id": "t1",
+        "fields": [
+          "winning_criteria"
+        ],
+        "required": true
+      },
+      {
+        "id": "f3",
+        "text": "The deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.",
+        "tool_id": "t1",
+        "fields": [
+          "zero_score_explanation"
+        ],
+        "required": true
+      },
+      {
+        "id": "f4",
+        "text": "The score is a relative geological evidence ranking, not a deposit probability.",
+        "tool_id": "t1",
+        "fields": [
+          "score_scale_max"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 1,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [
+      {
+        "lat": -19.65334835530084,
+        "lon": 134.17777172122496,
+        "cell_id": "r-422_c45",
+        "model_version": "phase-b3-v1"
+      }
+    ],
+    "limitation": "Verified API answer without a language model. Configure GROQ_API_KEY, or start Ollama and install qwen3:1.7b; select the local provider. No paid service is required."
+  },
+  "evaluation": {
+    "question_id": 5,
+    "intent": "contributor",
+    "verdict": "PASS",
+    "reason": "Required evidence and response checks satisfied",
+    "requested_provider": "deterministic",
+    "actual_provider": "deterministic",
+    "provider_status": "used",
+    "seconds": 0.008,
+    "grounding_passed": true
+  }
+}

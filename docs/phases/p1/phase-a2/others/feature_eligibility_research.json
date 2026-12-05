@@ -1,0 +1,1215 @@
+{
+  "review_date": "2026-12-02",
+  "evidence_status": "VERIFIED_LOCAL descriptions; INFERRED aggregation and risk judgments; UNVERIFIED parent independence",
+  "features": [
+    {
+      "layer": "S1b_norm_int",
+      "criterion": "S1b",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "S1b: Evaporite-bearing rocks; no buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Sulfate- and evaporite-bearing units extracted from Solid Geology as informed from ASUD",
+      "workbook_row": 5,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "6188.194063518506",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "6.2269691425547",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "78.665075246379"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 5",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S1b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "S2_norm_int",
+      "criterion": "S2",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "I- and A-type felsic igneous rocks; 5 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD; OZCHEM",
+      "extraction": "Granites extracted from Solid Geology, informed from whole-rock geochemical data used to classify granite type, cross referenced with ASUD.",
+      "workbook_row": 6,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "63186.63564026385",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "67.780883080997",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "251.36952010987"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 6",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "S3a_norm_int",
+      "criterion": "S3a",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "S3a: Mafic-ultramafic igneous rocks (abundant); 5 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Mafic and ultramafic units extracted from solid geology, informed and classified as major or minor component of unit;  as inferred by ASUD",
+      "workbook_row": 7,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "67068.38022940932",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "72.294937506836",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "258.97563636259"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 7",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S3a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "S3b_norm_int",
+      "criterion": "S3b",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "S3b: Mafic-ultramafic igneous rocks (minor); 5 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Mafic and ultramafic units extracted from solid geology, informed and classified as major or minor component of unit;  as inferred by ASUD",
+      "workbook_row": 8,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "62721.4388319868",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "67.243068416492",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "250.44248607612"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 8",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S3b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "S4_norm_int",
+      "criterion": "S4",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "Fe-oxide-rich (meta)sedimentary rocks incl. BIF, epigenetic ironstones, magnetic rocks, hematitic rocks",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Solid geology; hematite-bearing, ironstone, BIF or magnetic sediment polygons extracted; as inferred by ASUD",
+      "workbook_row": 9,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "4349.635799733919",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "4.3687214809564",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "65.95176873848"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 9",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "S5_norm_int",
+      "criterion": "S5",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "Na- and Na-Ca regional alteration zones, affecting any host rock type including mafic igneous; (20km buffer)",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Solid geology; sodic-altered units extracted; As inferred by ASUD",
+      "workbook_row": 10,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "16713.24168170313",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "17.002320403454",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "129.27970328595"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 10",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S5_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "S6_norm_int",
+      "criterion": "S6",
+      "component": "1. Sources of metals, fluids and ligands",
+      "meaning": "Metasomatised lithospheric mantle",
+      "parent": "AUSLAMP (Mantle)",
+      "source_reference": "Duan et al. (2019)",
+      "extraction": "3D model, conductive highs identified between 100km and at the MoHo, projected vertically up to 2D surface, exported as ESRI raster.",
+      "workbook_row": 11,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "146045.6848106343",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "449.34468254594",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "382.15924012201"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 11",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D1a_norm_int",
+      "criterion": "D1a",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D1a: A- and high-temperature I-type felsic intrusive and volcanic rocks; 10 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD; OZCHEM; Watson and Harrison (1983);",
+      "extraction": "Solid geology polygons; whole-rock geochemical data used for classification; zircon saturation temperatures used to subdivide high-temp (>850\u00b0C, more favourable) and lower temperature (<850\u00b0C) units",
+      "workbook_row": 12,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "36971.71303836972",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "38.450124738453",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "192.28029810246"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 12",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D1b_norm_int",
+      "criterion": "D1b",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D1b: A- and high-temp I-type felsic intrusive and volcanic rocks; 30 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD; OZCHEM; Watson and Harrison (1983);",
+      "extraction": "Solid geology polygons; whole-rock geochemical data used for classification; zircon saturation temperatures used to subdivide high-temp (>850\u00b0C, more favourable) and lower temperature (<850\u00b0C) units",
+      "workbook_row": 13,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "47929.9497127561",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "50.477975182702",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "218.92909745567"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 13",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D1c_norm_int",
+      "criterion": "D1c",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D1c Other I-type intrusive (10 km Buffer)",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD; OZCHEM; Watson and Harrison (1983);",
+      "extraction": "Solid geology polygons; whole-rock geochemical data used for classification; zircon saturation temperatures used to subdivide high-temp (>850\u00b0C, more favourable) and lower temperature (<850\u00b0C) units",
+      "workbook_row": 14,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "83672.74696390702",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "92.167615405554",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "289.26241885856"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 14",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1c_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D2a_norm_int",
+      "criterion": "D2a",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D2a: Mafic-ultramafic intrusive and extrusive igneous rocks (abundant); 10 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Polygons extracted from Solid Geology, based on presence of  abundant or minor component of mafic igneous in unit as inferred by ASUD.",
+      "workbook_row": 15,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "96427.85996579062",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "108.11718453415",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "310.52835613804"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 15",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D2b_norm_int",
+      "criterion": "D2b",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D2b: Mafic-ultramafic intrusive and extrusive igneous rocks (minor); 10 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Polygons extracted from Solid Geology, based on presence of  abundant or minor component of mafic igneous in unit as inferred by ASUD.",
+      "workbook_row": 16,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "79238.94834643988",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "86.767556338606",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "281.49413554538"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 16",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D2c_norm_int",
+      "criterion": "D2c",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D2c: Mafic-ultramafic intrusive and extrusive igneous rocks (abundant); 30 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Polygons extracted from Solid Geology, based on presence of  abundant or minor component of mafic igneous in unit as inferred by ASUD.",
+      "workbook_row": 17,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "101481.0918331331",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "114.61848871057",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "318.56097035439"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 17",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2c_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D2d_norm_int",
+      "criterion": "D2d",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "D2d: Mafic-ultramafic intrusive and extrusive igneous rocks (minor); 30 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Polygons extracted from Solid Geology, based on presence of  abundant or minor component of mafic igneous in unit as inferred by ASUD.",
+      "workbook_row": 18,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "51748.24793607539",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "54.745294676129",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "227.48241236648"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 18",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2d_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "D3_norm_int",
+      "criterion": "D3",
+      "component": "2. Energy sources / fluid-flow drivers",
+      "meaning": "Mafic intrusive complexes in crust and/or underplates",
+      "parent": "AusREM (Crust)",
+      "source_reference": "Dulfer et al. (2016 and references therein)",
+      "extraction": "Proxy for mafic igneous rocks in crust derived from AuSREM seismic tomography, Vp>7.1 km/s above Moho.",
+      "workbook_row": 19,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "70699.64660650883",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "420.3408660282",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "265.89405146883"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 19",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "P1_norm_int",
+      "criterion": "P1",
+      "component": "3. Fluid-flow pathways and architecture",
+      "meaning": "Faults; 2.5 km buffer",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019)",
+      "extraction": "Polylines extracted from Solid Geology",
+      "workbook_row": 20,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "164268.2857446848",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "207.2002117515",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "405.30024148116"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 20",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P1_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "P2a_norm_int",
+      "criterion": "P2a",
+      "component": "3. Fluid-flow pathways and architecture",
+      "meaning": "P2a: Crustal domain boundaries; 75 km buffer (hanging wall)",
+      "parent": "Major Crustal Boundaries",
+      "source_reference": "Korsch and Doublier (2016)",
+      "extraction": "Updated from Korsch and Doublier (2016) based on seismic reflection, passive seismic, gravity, magnetic, and Nd and Pb isotope data",
+      "workbook_row": 21,
+      "status": "excluded",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Workbook explicitly motivates asymmetric buffer and weighting using known IOCG deposit positions. Excluded from training pending independent redesign.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "155093.8521378773",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "191.93158307311",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "393.81956799768"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 21",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P2a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "P2b_norm_int",
+      "criterion": "P2b",
+      "component": "3. Fluid-flow pathways and architecture",
+      "meaning": "P2b: Crustal domain boundaries; 10 km buffer (footwall)",
+      "parent": "Major Crustal Boundaries",
+      "source_reference": "Korsch and Doublier (2016)",
+      "extraction": "Updated from Korsch and Doublier (2016) based on seismic reflection, passive seismic, gravity, magnetic, and Nd and Pb isotope data",
+      "workbook_row": 22,
+      "status": "excluded",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Workbook explicitly motivates asymmetric buffer and weighting using known IOCG deposit positions. Excluded from training pending independent redesign.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "26270.41636881062",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "26.99938275944",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "162.08151149595"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 22",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P2b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "P3_norm_int",
+      "criterion": "P3",
+      "component": "3. Fluid-flow pathways and architecture",
+      "meaning": "Lithospheric block boundary zones",
+      "parent": "AusREM (Mantle)",
+      "source_reference": "Dulfer et al. (2016 and references therein)",
+      "extraction": "AusREM mantle component, horizontal gradient of Vsv.",
+      "workbook_row": 23,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "23596.15570259156",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "304.78344431954",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "153.61040232547"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 23",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "P4_norm_int",
+      "criterion": "P4",
+      "component": "3. Fluid-flow pathways and architecture",
+      "meaning": "Fluid and/or melt pathways mapped by high-conductivity zones in crust",
+      "parent": "AUSLAMP (Crust)",
+      "source_reference": "Duan et al. (2019)",
+      "extraction": "3D model, crustal conductive highs identified above MoHo to 15 km depth, projected vertically up to 2D surface, exported as ESRI raster.",
+      "workbook_row": 24,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "154045.8377076091",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "471.95468199171",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "392.48673570913"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 24",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1a_norm_int",
+      "criterion": "T1a",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1a: Pre- or syn-IOCG iron oxide-rich rocks",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Polygons of Solid Geology, Fe-rich lithologies, as inferred by ASUD, extracted and classified as abundant or minor based on description of Fe in the unit",
+      "workbook_row": 25,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "4349.635799733919",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "4.3687214809564",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "65.95176873848"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 25",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1b1_norm_int",
+      "criterion": "T1b1",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1b1: Magnetite-rich rocks - magnetic (>0.030 SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 26,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "21198.44753066111",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "21.667947243464",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "145.59686648641"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 26",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1b2_norm_int",
+      "criterion": "T1b2",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1b2: Magnetite-rich rocks - magnetic (0.026-0.030 SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 27,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "5555.58522269777",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "5.5867974697115",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "74.535798262967"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 27",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1b3_norm_int",
+      "criterion": "T1b3",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1b3: Magnetite-rich rocks - magnetic (0.022-0.026 SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 28,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "8272.422224544662",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "8.3420112891104",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "90.952857154378"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 28",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1b4_norm_int",
+      "criterion": "T1b4",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1b4: Magnetite-rich rocks - magnetic (0.018-0.022SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 29,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "16690.74127505979",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "16.979028506993",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "129.1926517843"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 29",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1c1_norm_int",
+      "criterion": "T1c1",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1c1: Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (>2.85 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 30,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "1865.672968403655",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "1.8691667328816",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "43.193436635716"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 30",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c1_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1c2_norm_int",
+      "criterion": "T1c2",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1c2: Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (2.84-2.85g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 31,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "3565.383701967774",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "3.5781870869639",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "59.710834041803"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 31",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1c3_norm_int",
+      "criterion": "T1c3",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1c3: Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (2.83-2.84 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 32,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "8884.371483511741",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "8.9647379151251",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "94.25694395381"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 32",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T1c4_norm_int",
+      "criterion": "T1c4",
+      "component": "4. Ore depositional gradients",
+      "meaning": "T1c4 Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (2.82-2.83 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "3D inversion model of magnetic and gravity data; volumes of magnetite and hematite proxies modelled separately then projected up to 2D surface. Exported as .Tiff, converted to ESRI Raster.",
+      "workbook_row": 33,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "18633.92780023563",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "18.994727266434",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "136.50614565006"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 33",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T2_norm_int",
+      "criterion": "T2",
+      "component": "4. Ore depositional gradients",
+      "meaning": "Spatial intersection between T1c hematite and T1b magnetite projected areas, each buffered 500 m",
+      "parent": "Magnetite/Hematite Inversions",
+      "source_reference": "Goodwin and Skirrow (2019 and references therein)",
+      "extraction": "Derived from the outputs of T1b and T1c",
+      "workbook_row": 34,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "13277.49618861817",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "13.458630790474",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "115.22801824477"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.0008333333333467618
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 34",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    },
+    {
+      "layer": "T3_norm_int",
+      "criterion": "T3",
+      "component": "4. Ore depositional gradients",
+      "meaning": "Potassic alteration (K-feldspar, biotite, sericite)",
+      "parent": "Solid Geology",
+      "source_reference": "Stewart (2019); ASUD",
+      "extraction": "Solid geology polygons extracted, based on potassic altered units identified by ASUD",
+      "workbook_row": 35,
+      "status": "unresolved",
+      "training_eligible": false,
+      "eligibility_evidence": "Workbook criterion and extraction establish geological meaning, but not complete parent-source independence.",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "encoding": "Unitless normalized integer criterion score, documented 0-1000; physical thresholds describe parent data, not raster units.",
+      "range_metadata": {
+        "STATISTICS_COVARIANCES": "14114.05762936072",
+        "STATISTICS_EXCLUDEDVALUES": null,
+        "STATISTICS_MAXIMUM": "1000",
+        "STATISTICS_MEAN": "14.319093930588",
+        "STATISTICS_MINIMUM": "0",
+        "STATISTICS_SKIPFACTORX": "1",
+        "STATISTICS_SKIPFACTORY": "1",
+        "STATISTICS_STDDEV": "118.80259942173"
+      },
+      "zero": "Valid stored score, not declared NoData. Inferred low/absent mapped criterion response; cannot distinguish true geological absence from unmapped evidence without original processing.",
+      "nodata": 2147483647.0,
+      "nodata_meaning": "Declared missing/undefined raster sample; retain mask and never turn into zero.",
+      "pixel_degrees": [
+        0.0008333333333467605,
+        0.000833333333346762
+      ],
+      "effective_resolution": "Unresolved per criterion; metadata reports source positional accuracy from hundreds of metres to tens of kilometres. Raster pixel spacing is not geological resolution.",
+      "aggregation": "Area-weighted mean over valid source pixels on common metric grid, with separate fractional coverage; do not average NoData. For buffered mapped classes mean measures mapped response fraction, not probability.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 35",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ]
+    }
+  ]
+}

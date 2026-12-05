@@ -1,0 +1,7 @@
+{
+  "command": "VITE_DATA_MODE=api npm run build -- --outDir <temporary API QA directory>",
+  "exit_code": 0,
+  "stdout": "\n> geomine-explorer@3.0.0 build\n> tsc -b && vite build --outDir /workspace/scratch/5e172eca1e64/simplification-qa/api-dist\n\nvite v8.4.1 building client environment for production...\ntransforming...\n\u2713 313 modules transformed.\nrendering chunks...\ncomputing gzip size...\n../../simplification-qa/api-dist/index.html                   1.09 kB \u2502 gzip:   0.59 kB\n../../simplification-qa/api-dist/assets/index-CqmPmip4.css   78.56 kB \u2502 gzip:  14.43 kB\n../../simplification-qa/api-dist/assets/index-DfZJYHRV.js   794.63 kB \u2502 gzip: 240.64 kB\n\n\u2713 built in 714ms\n",
+  "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n(!) outDir /workspace/scratch/5e172eca1e64/simplification-qa/api-dist is not inside project root and will not be emptied.\nUse --emptyOutDir to override.\n\n",
+  "delivered_build_mode": "snapshot"
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "delivery_date": "2026-12-04",
+  "recorded_utc": "2026-12-04T12:05:38.610613+00:00",
+  "scope": "Identity of final runtime, source, data, configuration and tests with the freshly extracted/rebuilt candidate and separately extracted HTTP-smoke payload. Completed reports may differ. The final ZIP manifest is independently verified during packaging.",
+  "comparisons": [
+    {
+      "comparison": "clean_rebuild_inputs",
+      "file_count": 759,
+      "all_bytes_identical": true,
+      "changed_or_missing": []
+    },
+    {
+      "comparison": "static_server_extraction",
+      "file_count": 759,
+      "all_bytes_identical": true,
+      "changed_or_missing": []
+    }
+  ],
+  "covered_prefixes": [
+    "frontend/",
+    "src/",
+    "data/",
+    "scripts/",
+    "tests/",
+    "docs/phases/p1/phase-b3/"
+  ],
+  "covered_root_files": [
+    ".nvmrc",
+    "requirements-export.txt",
+    "ruff.toml"
+  ],
+  "runtime_source_tree_sha256": "8b0630c6a81e758232ee5f04d00647dc9d79dec6799f37b653ef374d50aa28ee",
+  "clean_rebuild_report": "clean-package-results.json",
+  "static_server_report": "static-server-results.json",
+  "source_parity_report": "source-parity.json",
+  "excluded_from_archive": [
+    "node_modules",
+    "Python bytecode",
+    "compiler cache",
+    "test caches",
+    "virtual environments",
+    "raw GIS collections",
+    "secrets",
+    "Git object database"
+  ],
+  "no_dependency_changes": true,
+  "no_live_llm": true,
+  "no_deployment": true
+}

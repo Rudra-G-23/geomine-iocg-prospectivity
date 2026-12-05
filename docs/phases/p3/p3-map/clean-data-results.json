@@ -1,0 +1,132 @@
+{
+  "package": "geomine-phase3-map",
+  "snapshot_generated_at": "2026-12-04T10:40:30Z",
+  "source_revision": "ebf2b1b2e71d10de85ab1a34b2af1a8283129d58",
+  "verified_imports": [
+    "src/geomine_iocg_prospectivity/explanation.py",
+    "src/geomine_iocg_prospectivity/serving_contract.py",
+    "src/geomine_iocg_prospectivity/phase1b_dataset.py"
+  ],
+  "verified_inputs": [
+    "data/processed/phase-b3/phase_b3_cells.parquet",
+    "data/processed/phase-1b/phase1b_deposit_audit.parquet",
+    "docs/phases/p1/phase-b3/feature_config_v1.json",
+    "docs/phases/p1/phase-b3/results/manifest.json",
+    "docs/phases/p1/phase-b3/results/metrics.csv",
+    "docs/phases/p1/phase-b3/results/greenfield_targets.csv",
+    "data/processed/phase-1b/phase1b_manifest.json"
+  ],
+  "verified_code": [
+    "scripts/export_phase3_snapshot.py",
+    "src/geomine_iocg_prospectivity/explanation.py",
+    "src/geomine_iocg_prospectivity/serving_contract.py",
+    "src/geomine_iocg_prospectivity/phase1b_dataset.py"
+  ],
+  "verified_outputs": 344,
+  "dependencies": [
+    {
+      "name": "affine",
+      "version": "3.0.1"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "name": "geopandas",
+      "version": "1.2.1"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4"
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0"
+    },
+    {
+      "name": "polars",
+      "version": "2.2.0"
+    },
+    {
+      "name": "polars-runtime-32",
+      "version": "2.2.0"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0"
+    },
+    {
+      "name": "pyogrio",
+      "version": "0.13.0"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3"
+    },
+    {
+      "name": "pyproj",
+      "version": "3.8.0"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0"
+    },
+    {
+      "name": "rasterio",
+      "version": "1.5.2"
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6"
+    },
+    {
+      "name": "shapely",
+      "version": "2.2.0"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6"
+    }
+  ],
+  "dist_snapshot_matches_source": true,
+  "status": "PASS",
+  "api_dependency_status": {
+    "dynamic_targets_available": false,
+    "missing": "data/processed/phase-b3/phase_b3_deposit_distances.parquet",
+    "expected_limitation": true
+  },
+  "python_tests": {
+    "command": "python -m pytest -q tests/test_snapshot.py",
+    "status": "PASS",
+    "passed": 20,
+    "duration_seconds": 4.08,
+    "environment": "Existing pinned .venv-export Python3.12.16; working directory is the clean extracted package",
+    "source_isolation": "All canonical module imports and their ROOT resolve within the extracted package; no original reviewed-source imports"
+  },
+  "verification_scope": "Clean extracted candidate package. No model regeneration, raw GIS extraction, source edits or full notebooks. All344public snapshot outputs verified against manifests and equal built dist copies."
+}

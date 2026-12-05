@@ -1,0 +1,130 @@
+{
+  "desktop": {
+    "coverage": {
+      "bottom": 710.15625,
+      "height": 103.390625,
+      "width": 349,
+      "x": 1061,
+      "y": 606.765625
+    },
+    "header": {
+      "bottom": 56,
+      "height": 56,
+      "width": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "inspector": {
+      "bottom": 872,
+      "height": 816,
+      "width": 400,
+      "x": 1040,
+      "y": 56
+    },
+    "map": {
+      "bottom": 846,
+      "height": 746,
+      "width": 1040,
+      "x": 0,
+      "y": 100
+    },
+    "score": {
+      "bottom": 278.78125,
+      "height": 88.390625,
+      "width": 349,
+      "x": 1061,
+      "y": 190.390625
+    },
+    "toolbar": {
+      "bottom": 100,
+      "height": 44,
+      "width": 1040,
+      "x": 0,
+      "y": 56
+    },
+    "viewport": 900
+  },
+  "laptop": {
+    "coverage": {
+      "bottom": 744.34375,
+      "height": 120.1875,
+      "width": 301,
+      "x": 697,
+      "y": 624.15625
+    },
+    "inspector": {
+      "bottom": 740,
+      "height": 684,
+      "width": 344,
+      "x": 680,
+      "y": 56
+    },
+    "map": {
+      "bottom": 714,
+      "height": 614,
+      "width": 680,
+      "x": 0,
+      "y": 100
+    }
+  },
+  "mobile": {
+    "attribution": {
+      "bottom": 480,
+      "height": 41.59375,
+      "width": 375,
+      "x": 0,
+      "y": 438.40625
+    },
+    "inspector": {
+      "bottom": 1316.59375,
+      "height": 690,
+      "width": 375,
+      "x": 0,
+      "y": 626.59375
+    },
+    "legend": {
+      "bottom": 600.59375,
+      "height": 120.59375,
+      "width": 375,
+      "x": 0,
+      "y": 480
+    },
+    "map": {
+      "bottom": 480,
+      "height": 380,
+      "width": 375,
+      "x": 0,
+      "y": 100
+    },
+    "scale": {
+      "bottom": 415,
+      "height": 29.1875,
+      "width": 148,
+      "x": 215,
+      "y": 385.8125
+    }
+  },
+  "beforeDesktop": {
+    "header": {
+      "bottom": 76,
+      "height": 76,
+      "width": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "inspector": {
+      "bottom": 852.375,
+      "height": 646,
+      "width": 350,
+      "x": 1061,
+      "y": 206.375
+    },
+    "map": {
+      "bottom": 817.375,
+      "height": 550,
+      "width": 1032,
+      "x": 29,
+      "y": 267.375
+    }
+  }
+}

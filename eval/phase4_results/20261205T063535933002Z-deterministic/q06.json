@@ -1,0 +1,68 @@
+{
+  "request": {
+    "question": "How many drill holes are in this cell?",
+    "scenario": "drilling",
+    "provider": "deterministic",
+    "request_id": "q06",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q06",
+    "status": "unsupported",
+    "answer": "The project has no drilling, assay or land-tenure dataset. I cannot give a count of drill holes or infer absence from missing records.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": "drilling",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "drilling",
+        "arguments": {},
+        "result": {
+          "drilling_data": false,
+          "assay_data": false,
+          "land_tenure_data": false
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "The project has no drilling, assay or land-tenure dataset. I cannot give a count of drill holes or infer absence from missing records.",
+        "tool_id": "t1",
+        "fields": [
+          "drilling_data",
+          "assay_data",
+          "land_tenure_data"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 0,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [],
+    "limitation": null
+  },
+  "evaluation": {
+    "question_id": 6,
+    "intent": "drilling",
+    "verdict": "PASS",
+    "reason": "Required evidence and response checks satisfied",
+    "requested_provider": "deterministic",
+    "actual_provider": "deterministic",
+    "provider_status": "policy_refusal",
+    "seconds": 0.005,
+    "grounding_passed": true
+  }
+}

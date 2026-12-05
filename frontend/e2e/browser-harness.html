@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoMine responsive QA</title>
+    <style>
+      body {
+        margin: 0;
+        background: #e4e9e2;
+        font: 14px system-ui;
+      }
+      header {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 0 16px;
+        background: #253b32;
+        color: white;
+      }
+      header a {
+        color: white;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        background: white;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Responsive QA</strong><a href="?width=1440&height=900">1440 px</a
+      ><a href="?width=1024&height=768">1024 px</a
+      ><a href="?width=390&height=844">390 px</a><span id="size"></span
+      ><output id="qa-metrics" style="font-size: 11px"></output>
+    </header>
+    <iframe
+      id="app"
+      title="GeoMine app at test viewport"
+      src="../dist/index.html"
+      width="1440"
+      height="900"
+    ></iframe>
+    <script>
+      const q = new URLSearchParams(location.search);
+      const w = Number(q.get("width")) || 1440,
+        h = Number(q.get("height")) || 900;
+      const f = document.getElementById("app");
+      f.width = String(w);
+      f.height = String(h);
+      document.getElementById("size").textContent =
+        w + " × " + h + " CSS pixels";
+      f.addEventListener("load", () => {
+        const read = () => {
+          try {
+            const win = f.contentWindow,
+              doc = win.document;
+            const res = win.performance.getEntriesByType("resource");
+            const external = res.filter(
+              (x) =>
+                new URL(x.name, win.location.href).origin !==
+                win.location.origin,
+            );
+            const summary = {
+              viewportWidth: win.innerWidth,
+              clientWidth: doc.documentElement.clientWidth,
+              scrollWidth: doc.documentElement.scrollWidth,
+              readyMs: doc.querySelector(".app-shell")?.dataset.mapReadyMs,
+              layerRenderMs:
+                doc.querySelector(".gm-map")?.dataset.layerRenderMs,
+              features:
+                doc.querySelector(".gm-map")?.dataset.renderedFeatureCount,
+              selectedCell: doc.querySelector(".gm-map")?.dataset.selectedId,
+              center: doc.querySelector(".gm-map")?.dataset.viewCenter,
+              zoom: doc.querySelector(".gm-map")?.dataset.viewZoom,
+              bounds: doc.querySelector(".gm-map")?.dataset.viewBounds,
+              reducedMotion:
+                doc.querySelector(".gm-map")?.dataset.reducedMotion,
+              failedResources: res
+                .filter((x) => x.responseStatus >= 400)
+                .map((x) => ({ name: x.name, status: x.responseStatus })),
+              resourceCount: res.length,
+              externalResources: external.map((x) => x.name),
+              userAgent: win.navigator.userAgent,
+              cores: win.navigator.hardwareConcurrency,
+              deviceMemoryGB: win.navigator.deviceMemory,
+              resourceNames: res.map((x) => x.name),
+            };
+            document.getElementById("qa-metrics").textContent =
+              JSON.stringify(summary);
+          } catch (e) {
+            document.getElementById("qa-metrics").textContent = String(e);
+          }
+        };
+        const root = f.contentWindow.document.getElementById("root");
+        if (root)
+          new MutationObserver(read).observe(root, {
+            subtree: true,
+            attributes: true,
+            childList: true,
+          });
+        read();
+      });
+    </script>
+  </body>
+</html>

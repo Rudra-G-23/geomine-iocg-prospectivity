@@ -1,0 +1,422 @@
+{
+  "status": "VERIFIED_LOCAL",
+  "review_date": "2026-12-04",
+  "baseline": "geomine-ui-ux-refresh (preserved prior delivery working copy)",
+  "current": "geomine-ui-simplification-v2",
+  "method": "Direct SHA-256 comparison of actual local files. Group hashes concatenate sorted scope-relative path, NUL, decimal byte size, NUL, per-file SHA-256 and newline. Generated __pycache__ directories excluded.",
+  "all_protected_files_identical": true,
+  "protected_group_count": 11,
+  "protected_file_count": 382,
+  "groups": [
+    {
+      "name": "Canonical scientific Python",
+      "scope": "src/geomine_iocg_prospectivity",
+      "selected_files": null,
+      "baseline_files": 4,
+      "current_files": 4,
+      "baseline_bytes": 34485,
+      "current_bytes": 34485,
+      "baseline_tree_sha256": "1446223b47b9278159e0f6b6d30b92a30aa1cb722b111ce73601bc32378864bf",
+      "current_tree_sha256": "1446223b47b9278159e0f6b6d30b92a30aa1cb722b111ce73601bc32378864bf",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Existing scientific adapters",
+      "scope": "frontend/src/data",
+      "selected_files": [
+        "api.ts",
+        "http.ts",
+        "index.ts",
+        "projection.ts",
+        "snapshot.ts",
+        "types.ts"
+      ],
+      "baseline_files": 6,
+      "current_files": 6,
+      "baseline_bytes": 29439,
+      "current_bytes": 29439,
+      "baseline_tree_sha256": "6cd6f7face972b829e74f2dee9243535fda887fbdade848dc14183820e591e90",
+      "current_tree_sha256": "6cd6f7face972b829e74f2dee9243535fda887fbdade848dc14183820e591e90",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Complete browser snapshot",
+      "scope": "frontend/public/snapshot",
+      "selected_files": null,
+      "baseline_files": 345,
+      "current_files": 345,
+      "baseline_bytes": 72908985,
+      "current_bytes": 72908985,
+      "baseline_tree_sha256": "93cfe4b8f37d7476b49e058f64b145213ebed97fbb6ac27d8d142031dd323f08",
+      "current_tree_sha256": "93cfe4b8f37d7476b49e058f64b145213ebed97fbb6ac27d8d142031dd323f08",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Local basemap assets and notices",
+      "scope": "frontend/public/basemap",
+      "selected_files": null,
+      "baseline_files": 6,
+      "current_files": 6,
+      "baseline_bytes": 53794,
+      "current_bytes": 53794,
+      "baseline_tree_sha256": "f4dd9ff880adca17f81058e5047cd4ad8eed243e74b8185dac73ad95422fd67c",
+      "current_tree_sha256": "f4dd9ff880adca17f81058e5047cd4ad8eed243e74b8185dac73ad95422fd67c",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Processed Parquets and manifests",
+      "scope": "data/processed",
+      "selected_files": null,
+      "baseline_files": 8,
+      "current_files": 8,
+      "baseline_bytes": 1501477,
+      "current_bytes": 1501477,
+      "baseline_tree_sha256": "729db4424fbe066e7f3240b44534719d22404be6906d2e3c7c9e926c6d91891f",
+      "current_tree_sha256": "729db4424fbe066e7f3240b44534719d22404be6906d2e3c7c9e926c6d91891f",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "B3 metrics, targets and manifest",
+      "scope": "docs/phases/p1/phase-b3/results",
+      "selected_files": null,
+      "baseline_files": 3,
+      "current_files": 3,
+      "baseline_bytes": 8626,
+      "current_bytes": 8626,
+      "baseline_tree_sha256": "46ff59c532ce79dad79b83055f7ff03148124490ae8826afdf6b696f26336eb2",
+      "current_tree_sha256": "46ff59c532ce79dad79b83055f7ff03148124490ae8826afdf6b696f26336eb2",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Scientific export scripts",
+      "scope": "scripts",
+      "selected_files": [
+        "export_phase3_snapshot.py",
+        "build_phase3_basemap.py"
+      ],
+      "baseline_files": 2,
+      "current_files": 2,
+      "baseline_bytes": 35676,
+      "current_bytes": 35676,
+      "baseline_tree_sha256": "124a210e4383f57d80041635fe1f6de05a34d4287b60a890e114be56f6c2d16f",
+      "current_tree_sha256": "124a210e4383f57d80041635fe1f6de05a34d4287b60a890e114be56f6c2d16f",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Model feature configuration",
+      "scope": "docs/phases/p1/phase-b3",
+      "selected_files": [
+        "feature_config_v1.json"
+      ],
+      "baseline_files": 1,
+      "current_files": 1,
+      "baseline_bytes": 1171,
+      "current_bytes": 1171,
+      "baseline_tree_sha256": "51bf3509532692fc46213047fde53a155c5b5571c437d9eb94d8978263bef883",
+      "current_tree_sha256": "51bf3509532692fc46213047fde53a155c5b5571c437d9eb94d8978263bef883",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Dependency locks and pins",
+      "scope": ".",
+      "selected_files": [
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "frontend/.nvmrc",
+        "requirements-export.txt"
+      ],
+      "baseline_files": 4,
+      "current_files": 4,
+      "baseline_bytes": 63921,
+      "current_bytes": 63921,
+      "baseline_tree_sha256": "15fe5e976a5629fa56b77b14792f008aa96ce1ed0340352cf647810e54f65032",
+      "current_tree_sha256": "15fe5e976a5629fa56b77b14792f008aa96ce1ed0340352cf647810e54f65032",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Existing scientific regression files",
+      "scope": ".",
+      "selected_files": [
+        "tests/test_snapshot.py",
+        "frontend/src/tests/data.test.ts"
+      ],
+      "baseline_files": 2,
+      "current_files": 2,
+      "baseline_bytes": 23066,
+      "current_bytes": 23066,
+      "baseline_tree_sha256": "c0d7e1acc6fed427f5c41c429f5197366a79d5133a9e60e367dd68a41e8f235f",
+      "current_tree_sha256": "c0d7e1acc6fed427f5c41c429f5197366a79d5133a9e60e367dd68a41e8f235f",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    },
+    {
+      "name": "Historical third-party notices",
+      "scope": "docs/phases/p3",
+      "selected_files": [
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "baseline_files": 1,
+      "current_files": 1,
+      "baseline_bytes": 52697,
+      "current_bytes": 52697,
+      "baseline_tree_sha256": "22d073ba0f927667b056914228a9a132f41d10795ca3a51527de9976b1cf631d",
+      "current_tree_sha256": "22d073ba0f927667b056914228a9a132f41d10795ca3a51527de9976b1cf631d",
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "identical": true
+    }
+  ],
+  "critical_files": [
+    {
+      "path": "frontend/src/data/projection.ts",
+      "bytes": 3560,
+      "baseline_sha256": "fc71e931a7bee4255ace48502793d910b745a945ad3013e900008787680b76a8",
+      "current_sha256": "fc71e931a7bee4255ace48502793d910b745a945ad3013e900008787680b76a8",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-b3/phase_b3_cells.parquet",
+      "bytes": 1169014,
+      "baseline_sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "current_sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-1b/phase1b_deposit_audit.parquet",
+      "bytes": 6176,
+      "baseline_sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+      "current_sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-b3/phase_b3_deposit_distances.parquet",
+      "bytes": 257371,
+      "baseline_sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+      "current_sha256": "96ce377aa721b6c6a6f0fcfbbeee71d0f6dacff9842efcd10d0dce5a5d26b509",
+      "identical": true
+    },
+    {
+      "path": "docs/phases/p1/phase-b3/results/metrics.csv",
+      "bytes": 954,
+      "baseline_sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+      "current_sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+      "identical": true
+    },
+    {
+      "path": "docs/phases/p1/phase-b3/results/greenfield_targets.csv",
+      "bytes": 3147,
+      "baseline_sha256": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+      "current_sha256": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+      "identical": true
+    },
+    {
+      "path": "frontend/public/snapshot/targets.json",
+      "bytes": 15851,
+      "baseline_sha256": "ab7bbb143cc806388d79c00053a2aa3cf77954ed16ba21c9c74d3b2141bb8d4f",
+      "current_sha256": "ab7bbb143cc806388d79c00053a2aa3cf77954ed16ba21c9c74d3b2141bb8d4f",
+      "identical": true
+    },
+    {
+      "path": "frontend/public/snapshot/metadata.json",
+      "bytes": 8675,
+      "baseline_sha256": "e13f19521d80ef370081f0fae031af9dd4d215ae9cae6cda87681f30a162d595",
+      "current_sha256": "e13f19521d80ef370081f0fae031af9dd4d215ae9cae6cda87681f30a162d595",
+      "identical": true
+    },
+    {
+      "path": "frontend/public/snapshot/manifest.json",
+      "bytes": 47450,
+      "baseline_sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "current_sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "identical": true
+    },
+    {
+      "path": "data/processed/phase-3/snapshot_manifest.json",
+      "bytes": 47450,
+      "baseline_sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "current_sha256": "e8370646b57c995ecd251c9974c8064ee9ff4de1a9a6216ef0a41dc885b307c6",
+      "identical": true
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 731,
+      "baseline_sha256": "b4b019c109e480a764d4098ef76bf22f743afb866f32c5a58bba728ea58b42fb",
+      "current_sha256": "b4b019c109e480a764d4098ef76bf22f743afb866f32c5a58bba728ea58b42fb",
+      "identical": true
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 62831,
+      "baseline_sha256": "245a29980c83696357b6ac4462bf69b6b31fb7b4d90cce1dfc4c73fcaa6cd322",
+      "current_sha256": "245a29980c83696357b6ac4462bf69b6b31fb7b4d90cce1dfc4c73fcaa6cd322",
+      "identical": true
+    },
+    {
+      "path": "frontend/.nvmrc",
+      "bytes": 8,
+      "baseline_sha256": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+      "current_sha256": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+      "identical": true
+    },
+    {
+      "path": "requirements-export.txt",
+      "bytes": 351,
+      "baseline_sha256": "a3ed2488e5b82b2b178c4069c472769fc0ee1c4c213a098683505bb9738660ce",
+      "current_sha256": "a3ed2488e5b82b2b178c4069c472769fc0ee1c4c213a098683505bb9738660ce",
+      "identical": true
+    }
+  ],
+  "polygon_generation_helper": {
+    "path": "frontend/src/data/projection.ts",
+    "symbol": "makeGeometry",
+    "bytes": 1654,
+    "baseline_sha256": "5070b44190cd91aac78a7d4bab22fe0466c7dae0e73659f5aa3b7df02ba6ba63",
+    "current_sha256": "5070b44190cd91aac78a7d4bab22fe0466c7dae0e73659f5aa3b7df02ba6ba63",
+    "identical": true,
+    "entire_projection_module_identical": true
+  },
+  "preserved_snapshot_summary": {
+    "model_version": "phase-b3-v1",
+    "cell_count": 30380,
+    "counts": {
+      "cells": 30380,
+      "zero_score_cells": 28040,
+      "nonzero_score_cells": 2340,
+      "known_iocg_records": 28,
+      "covered_iocg_records": 27,
+      "positive_cells": 25,
+      "saved_targets": 20,
+      "audited_cell_ids": 26,
+      "zero_score_percentile": 46.15042791310072,
+      "coordinate_valid_workbook_records_for_saved_distances": 1069
+    },
+    "target_mode": "saved",
+    "saved_target_rule": {
+      "min_km_from_known": 10,
+      "spacing_km": 20,
+      "source_deposit_count": 1069,
+      "distances_independently_recomputed": false,
+      "label": "Saved targets \u2014 10 km exclusion, 20 km spacing"
+    },
+    "saved_targets": 20,
+    "target_order_and_all_fields_identical": true
+  },
+  "preserved_dependency_pins": {
+    "engines": {
+      "node": ">=24.0.0 <25"
+    },
+    "dependencies": {
+      "ol": "10.11.0",
+      "proj4": "2.23.0",
+      "react": "19.3.1",
+      "react-dom": "19.3.1"
+    },
+    "devDependencies": {
+      "@types/geojson": "7946.0.16",
+      "@types/node": "26.6.11",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "@vitejs/plugin-react": "6.3.1",
+      "typescript": "7.0.2",
+      "vite": "8.4.1",
+      "vitest": "5.1.2"
+    },
+    "nvmrc": "24.22.3"
+  },
+  "frontend_presentation_and_test_changes_observed": {
+    "added": [
+      "components/MapOptions.tsx",
+      "components/SearchDialog.tsx",
+      "components/evidence-format.ts",
+      "map/displayPreferences.test.ts",
+      "map/displayPreferences.ts",
+      "map/scales.test.ts",
+      "map/scales.ts",
+      "search/localSearch.test.ts",
+      "search/localSearch.ts",
+      "styles/search.css",
+      "tests/presentation.test.ts"
+    ],
+    "removed": [],
+    "changed": [
+      "App.tsx",
+      "analyst/scenarios.ts",
+      "components/AnalystPanel.tsx",
+      "components/CellDetails.tsx",
+      "components/EvidenceVisuals.tsx",
+      "components/Icon.tsx",
+      "components/ModelGuide.tsx",
+      "data/glossary.ts",
+      "map/MapView.tsx",
+      "map/map.css",
+      "styles/analyst.css",
+      "styles/app.css"
+    ]
+  },
+  "limits": [
+    "Presentation/search/analyst UI changes and new focused tests are intentionally outside the byte-identical groups.",
+    "Byte parity preserves existing scientific evidence and limitations; it is not new geological validation.",
+    "No export, model training, raw raster processing, live API run, build or browser check was performed by this comparison.",
+    "The previously restored distance Parquet is unchanged; dynamic snapshot filtering remains disabled."
+  ],
+  "final_source_recheck": {
+    "date": "2026-12-04",
+    "stage": "Final keyboard-focus correction included; integrated build and browser QA owned by coordinator",
+    "all_protected_files_identical": true,
+    "protected_file_count": 382,
+    "new_frontend_files_since_initial_review": [
+      "components/evidence-format.ts",
+      "map/displayPreferences.test.ts"
+    ],
+    "qa_fix_after_initial_review": "MapView now clears stale deposit hover labels on pointer leave/cancel/blur, click, selection/focus/visibility changes, map movement and reset; tooltip updates are suppressed during camera animation.",
+    "scope_note": "These QA corrections change presentation/focus state only. All protected scientific scopes, the projection module and makeGeometry were rehashed after both corrections. This recheck made no source/test edits and ran no build.",
+    "qa_fixes_after_initial_review": [
+      {
+        "file": "frontend/src/map/MapView.tsx",
+        "change": "Clear stale deposit hover labels on pointer leave/cancel/blur, click, selection/focus/visibility changes, map movement and reset; suppress tooltip updates during camera animation."
+      },
+      {
+        "file": "frontend/src/components/SearchDialog.tsx",
+        "change": "After coordinator keyboard QA, explicitly wrap Tab/Shift+Tab between first and last dialog controls and remove the combobox popup from sequential tab order (tabIndex=-1).",
+        "source_sha256": "e17abf29f294f21b1d85323ff42ed95ecc8b5b768fa9b789827de34b16494627"
+      }
+    ]
+  },
+  "frontend_source_tree_identity": {
+    "scope": "frontend/src",
+    "files": 34,
+    "bytes": 413996,
+    "sha256": "e56f58fe778dbdd28bccd310ab1a00b5b521b630e677a4729308ae2873734f1c",
+    "definition": "Same sorted scope-relative path, byte-size and per-file SHA-256 construction as the protected groups; this hash identifies changed UI source and is not an unchanged-source claim."
+  }
+}
