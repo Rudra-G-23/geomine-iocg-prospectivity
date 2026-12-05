@@ -1,0 +1,26 @@
+# Allowlist: neither input data, generated models, credentials nor local caches enter an image.
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!src/**
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/index.html
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/favicon.svg
+!frontend/public/basemap/
+!frontend/public/basemap/**
+!deploy/
+!deploy/healthcheck.py
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

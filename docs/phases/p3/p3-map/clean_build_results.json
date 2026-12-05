@@ -1,0 +1,74 @@
+{
+  "verification": "Clean extraction install, typecheck, tests and reproducible production build",
+  "api_integration": "Not tested against a live service; transport contract tests only",
+  "runtime": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "before": {
+    "files": 355,
+    "bytes": 73732225,
+    "manifest_sha256": "a9570ce8bb78c57e3034ff31abe7102c669ac1750f843f4a96baa8dd9d285b4d",
+    "matches_reference_dist": true,
+    "differences": {
+      "missing": [],
+      "extra": [],
+      "changed": []
+    }
+  },
+  "commands": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exit_code": 0,
+      "elapsed_seconds": 2.327,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\nadded 73 packages in 2s\n"
+    },
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "elapsed_seconds": 0.672,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> geomine-explorer@3.0.0 typecheck\n> tsc -b\n\n"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "elapsed_seconds": 2.518,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> geomine-explorer@3.0.0 test\n> vitest run --maxWorkers=1\n\n\n RUN  v5.1.2 <clean-package>/frontend\n\n\n Test Files  1 passed (1)\n      Tests  13 passed (13)\n   Start at  10:55:00\n   Duration  1.89s (tests 90%, transform 7%, import 2%)\n\n"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "elapsed_seconds": 1.485,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> geomine-explorer@3.0.0 build\n> tsc -b && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n\u2713 300 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.09 kB \u2502 gzip:   0.59 kB\ndist/assets/index-D2h2T0AL.css   46.79 kB \u2502 gzip:  10.16 kB\ndist/assets/index-D91HUfSc.js   721.22 kB \u2502 gzip: 221.02 kB\n\n\u2713 built in 588ms\n"
+    }
+  ],
+  "after": {
+    "files": 355,
+    "bytes": 73732225,
+    "manifest_sha256": "a9570ce8bb78c57e3034ff31abe7102c669ac1750f843f4a96baa8dd9d285b4d",
+    "matches_initial_clean_dist": true,
+    "matches_reference_dist": true,
+    "reference_unchanged": true,
+    "differences_from_initial": {
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    "differences_from_reference": {
+      "missing": [],
+      "extra": [],
+      "changed": []
+    }
+  },
+  "installed_versions": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "ol": "10.11.0",
+    "proj4": "2.23.0"
+  },
+  "success": true
+}

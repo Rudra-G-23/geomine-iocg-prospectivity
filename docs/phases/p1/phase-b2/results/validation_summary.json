@@ -1,0 +1,130 @@
+{
+  "folds": [
+    {
+      "fold": "west",
+      "train_cells": 11747,
+      "train_positives": 10,
+      "test_cells": 16982,
+      "test_positives": 15,
+      "common_cells": 16982,
+      "common_positives": 15,
+      "test_blocks": 187
+    },
+    {
+      "fold": "east",
+      "train_cells": 15325,
+      "train_positives": 15,
+      "test_cells": 13398,
+      "test_positives": 10,
+      "common_cells": 13398,
+      "common_positives": 10,
+      "test_blocks": 151
+    }
+  ],
+  "metrics": [
+    {
+      "fold": "west",
+      "model": "logistic",
+      "auc_positive_vs_unlabelled": 0.44704426239170153,
+      "positives": 15,
+      "cells": 16982,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.0
+    },
+    {
+      "fold": "west",
+      "model": "bagged_logistic",
+      "auc_positive_vs_unlabelled": 0.5954539203551993,
+      "positives": 15,
+      "cells": 16982,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.0
+    },
+    {
+      "fold": "west",
+      "model": "baseline",
+      "auc_positive_vs_unlabelled": 0.4989391171096835,
+      "positives": 15,
+      "cells": 16982,
+      "capture_5": 0.0479818246193792,
+      "capture_10": 0.09808804437625399,
+      "capture_20": 0.19830048389000351
+    },
+    {
+      "fold": "west",
+      "model": "ga_expert",
+      "auc_positive_vs_unlabelled": 0.9682167344452958,
+      "positives": 15,
+      "cells": 16982,
+      "capture_5": 0.8,
+      "capture_10": 0.8666666666666667,
+      "capture_20": 1.0
+    },
+    {
+      "fold": "east",
+      "model": "logistic",
+      "auc_positive_vs_unlabelled": 0.4736144308335823,
+      "positives": 10,
+      "cells": 13398,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.0
+    },
+    {
+      "fold": "east",
+      "model": "bagged_logistic",
+      "auc_positive_vs_unlabelled": 0.7736144308335823,
+      "positives": 10,
+      "cells": 13398,
+      "capture_5": 0.5,
+      "capture_10": 0.5,
+      "capture_20": 0.5
+    },
+    {
+      "fold": "east",
+      "model": "baseline",
+      "auc_positive_vs_unlabelled": 0.7730803704810277,
+      "positives": 10,
+      "cells": 13398,
+      "capture_5": 0.5,
+      "capture_10": 0.610176998302756,
+      "capture_20": 0.6534906651580054
+    },
+    {
+      "fold": "east",
+      "model": "ga_expert",
+      "auc_positive_vs_unlabelled": 0.7669031968927398,
+      "positives": 10,
+      "cells": 13398,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.8
+    }
+  ],
+  "runtime_seconds": 9.222572769000067,
+  "dataset_sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
+  "method": "C=1 balanced logistic, standardization fitted inside training folds; no tuning; full unlabelled background; no calibrated probability",
+  "additional_model": "Ten bagged logistic models per fold; fixed seeds 0-9; retain all training positives and sample up to 20 unlabelled cells per positive without replacement within each bag; average logits; no tuning",
+  "tie_rule": "Fractional expected capture at exact area budget; uniform within boundary tie",
+  "target_exclusion_deposit_count": 1069,
+  "target_rule": "At least 10 km from every coordinate-valid workbook deposit across all commodities, at least 20 km between centroid targets; full-data ranking, not validated discoveries",
+  "model_manifest": {
+    "feature_order": [
+      "source_s6",
+      "driver_d3",
+      "pathway_p3",
+      "trap_t1b1"
+    ],
+    "intercept": -1.349528431892395,
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.5",
+    "hashes": {
+      "src/geomine_iocg_prospectivity/spatial_ml.py": "2130da35b1bf2f64efdfbe37f386cd5115ca54b1e943b607623532def8e75f96",
+      "data/processed/phase-1b/phase1b_cells.parquet": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
+      "data/processed/phase-1b/phase1b_baseline.parquet": "b229528a6f194915de5f5f3ab8faffc00fc672286c7878ecfc18eb5902cd9551",
+      "data/processed/phase-1b/phase1b_expert_comparison.parquet": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180"
+    }
+  }
+}

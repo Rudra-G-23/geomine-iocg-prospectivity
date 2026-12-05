@@ -1,0 +1,62 @@
+{
+  "request": {
+    "question": "Describe the evidence under the marker",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    },
+    "provider": "deterministic",
+    "request_id": "unseen-native"
+  },
+  "response": {
+    "request_id": "unseen-native",
+    "status": "unsupported",
+    "answer": "I cannot answer that from the connected geological tools. Select a cell or ask about targets, validation, regional comparison, geological evidence or coverage.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": null,
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "unavailable",
+        "arguments": {},
+        "result": {
+          "supported_questions": [
+            "cell explanation",
+            "greenfield targets",
+            "spatial validation",
+            "regional summaries",
+            "strongest criteria",
+            "coverage",
+            "GA reference comparison"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "I cannot answer that from the connected geological tools. Select a cell or ask about targets, validation, regional comparison, geological evidence or coverage.",
+        "tool_id": "t1",
+        "fields": [
+          "supported_questions"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 0,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [],
+    "limitation": null
+  },
+  "native_tool_call_passed": false,
+  "seconds": 0.007
+}

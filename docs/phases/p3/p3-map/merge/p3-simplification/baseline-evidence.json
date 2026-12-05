@@ -1,0 +1,2185 @@
+{
+  "desktop": {
+    "dataNodes": [
+      {
+        "class": "app-shell",
+        "data": {
+          "mapReadyMs": "2186"
+        },
+        "rect": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "gm-map",
+        "data": {
+          "cellCount": "30380",
+          "layerRenderMs": "471",
+          "moving": "false",
+          "ready": "true",
+          "reducedMotion": "false",
+          "renderedFeatureCount": "30380",
+          "renderer": "OpenLayers Canvas 2D",
+          "selectedId": "r-422_c45",
+          "targetFitRequest": "0",
+          "viewBounds": "130.349391,-22.640017,143.959644,-13.367584",
+          "viewCenter": "137.154517,-18.064939",
+          "viewZoom": "6.7476"
+        },
+        "rect": {
+          "height": 746,
+          "width": 1040,
+          "x": 0,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "inspector-body",
+        "data": {
+          "inspectedCell": "r-422_c45"
+        },
+        "rect": {
+          "height": 1001.9375,
+          "width": 389,
+          "x": 1041,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c101"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-445_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-434_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-450_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-428_c58"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c65"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-432_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-451_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-447_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-321_c110"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-438_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c97"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-335_c105"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-440_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-435_c173"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      }
+    ],
+    "dialogs": [
+      {
+        "label": null,
+        "labelledBy": "search-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": null,
+        "labelledBy": "source-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "document": {
+      "clientHeight": 900,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "scrollWidth": 1440
+    },
+    "focus": {
+      "label": null,
+      "tag": "BODY",
+      "text": "\n    Skip to contentGeoMineExplorerTennant Creek–Mount IsaIOCG explorationExplor"
+    },
+    "scripts": [
+      "./assets/index-CTgtobAc.js"
+    ],
+    "styles": [
+      "./assets/index-D4Ey7NVc.css"
+    ],
+    "url": "http://127.0.0.1:4173/before/index.html",
+    "viewport": {
+      "height": 900,
+      "width": 1440
+    }
+  },
+  "searchDesktop": {
+    "dataNodes": [
+      {
+        "class": "app-shell",
+        "data": {
+          "mapReadyMs": "2186"
+        },
+        "rect": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "gm-map",
+        "data": {
+          "cellCount": "30380",
+          "layerRenderMs": "471",
+          "moving": "false",
+          "ready": "true",
+          "reducedMotion": "false",
+          "renderedFeatureCount": "30380",
+          "renderer": "OpenLayers Canvas 2D",
+          "selectedId": "r-422_c45",
+          "targetFitRequest": "0",
+          "viewBounds": "130.349391,-22.640017,143.959644,-13.367584",
+          "viewCenter": "137.154517,-18.064939",
+          "viewZoom": "6.7476"
+        },
+        "rect": {
+          "height": 746,
+          "width": 1040,
+          "x": 0,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "inspector-body",
+        "data": {
+          "inspectedCell": "r-422_c45"
+        },
+        "rect": {
+          "height": 1001.9375,
+          "width": 389,
+          "x": 1041,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c101"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-445_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-434_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-450_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-428_c58"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c65"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-432_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-451_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-447_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-321_c110"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-438_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c97"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-335_c105"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-440_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-435_c173"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      }
+    ],
+    "dialogs": [
+      {
+        "label": null,
+        "labelledBy": "search-title",
+        "modal": true,
+        "open": true,
+        "rect": {
+          "height": 539.765625,
+          "width": 500,
+          "x": 470,
+          "y": 180.109375
+        }
+      },
+      {
+        "label": null,
+        "labelledBy": "source-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "document": {
+      "clientHeight": 900,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "scrollWidth": 1440
+    },
+    "focus": {
+      "label": "Close location search",
+      "tag": "BUTTON",
+      "text": ""
+    },
+    "scripts": [
+      "./assets/index-CTgtobAc.js"
+    ],
+    "styles": [
+      "./assets/index-D4Ey7NVc.css"
+    ],
+    "url": "http://127.0.0.1:4173/before/index.html",
+    "viewport": {
+      "height": 900,
+      "width": 1440
+    }
+  },
+  "overlayAfterOutside": [
+    {
+      "open": true,
+      "text": "OverlaysMap overlaysKnown IOCG deposits28Positive cell centroids25Deposit records and grid-cell centres are different locations."
+    }
+  ],
+  "overlayAfterEscape": [
+    {
+      "open": true
+    }
+  ],
+  "zoomed": {
+    "dataNodes": [
+      {
+        "class": "app-shell",
+        "data": {
+          "mapReadyMs": "2186"
+        },
+        "rect": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "gm-map",
+        "data": {
+          "cellCount": "30380",
+          "layerRenderMs": "471",
+          "moving": "false",
+          "ready": "true",
+          "reducedMotion": "false",
+          "renderedFeatureCount": "30380",
+          "renderer": "OpenLayers Canvas 2D",
+          "selectedId": "r-422_c45",
+          "targetFitRequest": "0",
+          "viewBounds": "132.749549,-20.615202,135.605994,-18.685693",
+          "viewCenter": "134.177772,-19.653348",
+          "viewZoom": "9.0000"
+        },
+        "rect": {
+          "height": 746,
+          "width": 1040,
+          "x": 0,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "inspector-body",
+        "data": {
+          "inspectedCell": "r-422_c45"
+        },
+        "rect": {
+          "height": 1001.9375,
+          "width": 389,
+          "x": 1041,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c101"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-445_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-434_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-450_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-428_c58"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c65"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-432_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-451_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-447_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-321_c110"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-438_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c97"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-335_c105"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-440_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-435_c173"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      }
+    ],
+    "dialogs": [
+      {
+        "label": null,
+        "labelledBy": "search-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": null,
+        "labelledBy": "source-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "document": {
+      "clientHeight": 900,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "scrollWidth": 1440
+    },
+    "focus": {
+      "label": null,
+      "tag": "BUTTON",
+      "text": "+"
+    },
+    "scripts": [
+      "./assets/index-CTgtobAc.js"
+    ],
+    "styles": [
+      "./assets/index-D4Ey7NVc.css"
+    ],
+    "url": "http://127.0.0.1:4173/before/index.html#explore",
+    "viewport": {
+      "height": 900,
+      "width": 1440
+    }
+  },
+  "laptop": {
+    "dataNodes": [
+      {
+        "class": "app-shell",
+        "data": {
+          "mapReadyMs": "2186"
+        },
+        "rect": {
+          "height": 768,
+          "width": 1024,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "gm-map",
+        "data": {
+          "cellCount": "30380",
+          "layerRenderMs": "471",
+          "moving": "false",
+          "ready": "true",
+          "reducedMotion": "false",
+          "renderedFeatureCount": "30380",
+          "renderer": "OpenLayers Canvas 2D",
+          "selectedId": "r-422_c45",
+          "targetFitRequest": "0",
+          "viewBounds": "130.349391,-22.640017,143.959644,-13.367584",
+          "viewCenter": "137.154517,-18.064939",
+          "viewZoom": "6.7476"
+        },
+        "rect": {
+          "height": 614,
+          "width": 680,
+          "x": 0,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "inspector-body",
+        "data": {
+          "inspectedCell": "r-422_c45"
+        },
+        "rect": {
+          "height": 1036.125,
+          "width": 333,
+          "x": 681,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c101"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-445_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-434_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-450_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-428_c58"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c65"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-432_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-451_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-447_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-321_c110"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-438_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c97"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-335_c105"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-440_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-435_c173"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      }
+    ],
+    "dialogs": [
+      {
+        "label": null,
+        "labelledBy": "search-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": null,
+        "labelledBy": "source-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "document": {
+      "clientHeight": 768,
+      "clientWidth": 1024,
+      "scrollHeight": 768,
+      "scrollWidth": 1024
+    },
+    "focus": {
+      "label": "Reset map to full study extent",
+      "tag": "BUTTON",
+      "text": ""
+    },
+    "scripts": [
+      "./assets/index-CTgtobAc.js"
+    ],
+    "styles": [
+      "./assets/index-D4Ey7NVc.css"
+    ],
+    "url": "http://127.0.0.1:4173/before/index.html#explore",
+    "viewport": {
+      "height": 768,
+      "width": 1024
+    }
+  },
+  "mobile": {
+    "dataNodes": [
+      {
+        "class": "app-shell",
+        "data": {
+          "mapReadyMs": "2186"
+        },
+        "rect": {
+          "height": 1398.59375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "gm-map",
+        "data": {
+          "cellCount": "30380",
+          "layerRenderMs": "471",
+          "moving": "false",
+          "ready": "true",
+          "reducedMotion": "false",
+          "renderedFeatureCount": "30380",
+          "renderer": "OpenLayers Canvas 2D",
+          "selectedId": "r-422_c45",
+          "targetFitRequest": "0",
+          "viewBounds": "134.014521,-21.086587,140.294513,-15.039905",
+          "viewCenter": "137.154517,-18.089293",
+          "viewZoom": "6.3918"
+        },
+        "rect": {
+          "height": 380,
+          "width": 375,
+          "x": 0,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "inspector-body",
+        "data": {
+          "inspectedCell": "r-422_c45"
+        },
+        "rect": {
+          "height": 1018.734375,
+          "width": 365,
+          "x": 0,
+          "y": 673.59375
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c101"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-445_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-434_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-450_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-428_c58"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c65"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-432_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-451_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-447_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-321_c110"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-438_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c97"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-335_c105"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-440_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-435_c173"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      }
+    ],
+    "dialogs": [
+      {
+        "label": null,
+        "labelledBy": "search-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": null,
+        "labelledBy": "source-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "document": {
+      "clientHeight": 844,
+      "clientWidth": 375,
+      "scrollHeight": 1399,
+      "scrollWidth": 375
+    },
+    "focus": {
+      "label": "Reset map to full study extent",
+      "tag": "BUTTON",
+      "text": ""
+    },
+    "scripts": [
+      "./assets/index-CTgtobAc.js"
+    ],
+    "styles": [
+      "./assets/index-D4Ey7NVc.css"
+    ],
+    "url": "http://127.0.0.1:4173/before/index.html#explore",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  "searchMobile": {
+    "dataNodes": [
+      {
+        "class": "app-shell",
+        "data": {
+          "mapReadyMs": "2186"
+        },
+        "rect": {
+          "height": 1398.59375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "gm-map",
+        "data": {
+          "cellCount": "30380",
+          "layerRenderMs": "471",
+          "moving": "false",
+          "ready": "true",
+          "reducedMotion": "false",
+          "renderedFeatureCount": "30380",
+          "renderer": "OpenLayers Canvas 2D",
+          "selectedId": "r-422_c45",
+          "targetFitRequest": "0",
+          "viewBounds": "130.678210,-24.081043,143.630825,-12.111316",
+          "viewCenter": "137.154517,-18.198819",
+          "viewZoom": "5.4040"
+        },
+        "rect": {
+          "height": 380,
+          "width": 375,
+          "x": 0,
+          "y": 100
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "inspector-body",
+        "data": {
+          "inspectedCell": "r-422_c45"
+        },
+        "rect": {
+          "height": 1018.734375,
+          "width": 365,
+          "x": 0,
+          "y": 673.59375
+        },
+        "tag": "DIV"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c101"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-445_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-434_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-450_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-428_c58"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-430_c65"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-432_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-451_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-447_c178"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-443_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-321_c110"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-438_c170"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-332_c97"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-335_c105"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-440_c136"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c176"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-439_c180"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      },
+      {
+        "class": "",
+        "data": {
+          "targetCell": "r-435_c173"
+        },
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "tag": "LI"
+      }
+    ],
+    "dialogs": [
+      {
+        "label": null,
+        "labelledBy": "search-title",
+        "modal": true,
+        "open": true,
+        "rect": {
+          "height": 570.90625,
+          "width": 337,
+          "x": 19,
+          "y": 136.546875
+        }
+      },
+      {
+        "label": null,
+        "labelledBy": "source-title",
+        "modal": false,
+        "open": false,
+        "rect": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "document": {
+      "clientHeight": 844,
+      "clientWidth": 375,
+      "scrollHeight": 1399,
+      "scrollWidth": 375
+    },
+    "focus": {
+      "label": "Close location search",
+      "tag": "BUTTON",
+      "text": ""
+    },
+    "scripts": [
+      "./assets/index-CTgtobAc.js"
+    ],
+    "styles": [
+      "./assets/index-D4Ey7NVc.css"
+    ],
+    "url": "http://127.0.0.1:4173/before/index.html#explore",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  }
+}

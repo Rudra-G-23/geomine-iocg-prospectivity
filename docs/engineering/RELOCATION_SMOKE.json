@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "delivered_source_used": true,
+  "raw_sources_present": false,
+  "dependency_environment_inside_delivery": false,
+  "active_run": "organized-final-20261205",
+  "bundle_sha256": "bfb2c259db7ff5444c01f120dc84dc44a75fe9abf175b42518a371dc332498e7",
+  "checks": {
+    "/": 200,
+    "/api/health": 200,
+    "/api/meta": 200,
+    "/api/explain?lat=-20.7&lon=140.5": 200,
+    "/api/targets?n=5": 200,
+    "/api/ask": 200
+  },
+  "note": "Relocated delivery tree tested with existing verified dependencies; does not claim a fresh Docker installation."
+}

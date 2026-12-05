@@ -1,0 +1,54 @@
+{
+  "delivery_date": "2026-12-04",
+  "status": "PASS",
+  "method": "Assertions over recorded real browser observations; this is not an automated end-to-end runner or complete accessibility audit.",
+  "final_bundle": "index-DKVCdDeN.js",
+  "css": "index-CqmPmip4.css",
+  "passed": 23,
+  "checks": {
+    "final_bundle_verified": true,
+    "desktop_modal_tab_and_shift_tab_contained": true,
+    "mobile_modal_tab_and_shift_tab_contained": true,
+    "modal_escape_closes_and_returns_focus": true,
+    "backdrop_closes_and_returns_focus": true,
+    "low_positive_not_printed_as_zero": true,
+    "old_hover_removed_after_new_search": true,
+    "all_five_layers_keep_overall_score": true,
+    "layer_camera_preserved": true,
+    "candidate_scroll_restored": true,
+    "candidate_fit_only_on_explicit_action": true,
+    "one_identical_source_dialog": true,
+    "all_ten_scripted_examples_recorded": true,
+    "old_analyst_answer_context_immutable": true,
+    "clearing_analyst_context_keeps_map_selection": true,
+    "replay_has_stop_then_cancels": true,
+    "replay_finishes_without_looping": true,
+    "replay_static_values_retained": true,
+    "no_horizontal_page_overflow": true,
+    "snapshot_checkpoint_local_no_failed_resources": true,
+    "api_failure_keeps_api_identity_no_snapshot_fetch": true,
+    "contrast_no_observed_failures": true,
+    "first_use_has_no_selected_cell": true
+  },
+  "prior_observation_preserved": {
+    "path": "after-evidence.json:finalBuild.modalTabContained",
+    "value": false,
+    "resolution": "Direct top-level native keyboard check reproduced focus leaving at dialog end. Explicit wrapping was added; final direct and mobile evidence passes."
+  },
+  "evidence": [
+    "baseline-evidence.json",
+    "after-evidence.json",
+    "screenshot-states.json",
+    "modal-focus-before-explicit-wrap.json",
+    "modal-focus-final.json",
+    "modal-focus-mobile-final.json",
+    "motion-follow-up-final.json",
+    "contrast-audit.json"
+  ],
+  "limits": [
+    "No true reduced-motion-preference emulation available",
+    "No physical mobile keyboard/device execution",
+    "No live API, Docker or unseen-question/live-LLM acceptance",
+    "No user study, full accessibility conformance or controlled performance benchmark"
+  ]
+}

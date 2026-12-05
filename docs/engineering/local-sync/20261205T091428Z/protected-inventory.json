@@ -1,0 +1,32 @@
+{
+  "protected_paths": [
+    "data/raw/",
+    "data/raw/zip/130587_00_1.zip",
+    "data/raw/TISA_IOCG_Prospectivity/",
+    ".env (absent)",
+    ".git/",
+    ".dvc/",
+    ".venv/",
+    "frontend/node_modules/",
+    ".cache/",
+    ".pytest_cache/",
+    ".ruff_cache/",
+    "models/ (absent locally)",
+    "geomine-organized-product.zip"
+  ],
+  "raw": {
+    "total_bytes": 5241926211,
+    "outer_zip_sha256": "bcf574cd765e725fd116bb98e16efec395ea77800208b47c6dea741b9fdbc468",
+    "outer_zip_bytes": 102321657,
+    "workbook_sha256": "615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca",
+    "workbook_bytes": 1052874,
+    "file_count": 1284
+  },
+  "dvc": {
+    "config": "[cache]\n    dir = cache\n",
+    "cache_files": 13
+  },
+  "env_present": false,
+  "frontend_node_modules_present": true,
+  "venv_present": true
+}

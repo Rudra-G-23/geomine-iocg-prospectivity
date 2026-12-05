@@ -1,3 +1,43 @@
+# Data
+data/raw/*
+*.pdf
+
+!data/samples/
+!data/samples/phase0_sample_manifest.json
+!data/samples/synthetic_spatial_ml.parquet
+!data/raw/README.md
+
+# Rebuilt local Phase 1A data and private deposit audit
+data/processed/*
+!data/processed/README.md
+!data/processed/phase-1a/
+!data/processed/phase-1b/
+!data/processed/phase-b3/
+data/processed/phase-1a/*
+data/processed/phase-1b/*
+data/processed/phase-b3/*
+!data/processed/phase-1a/*.json
+!data/processed/phase-1b/*.json
+!data/processed/phase-1a/*.parquet.dvc
+!data/processed/phase-1b/*.parquet.dvc
+!data/processed/phase-b3/*.parquet.dvc
+!data/processed/phase-b3/phase2_distance_manifest.json
+!data/processed/phase-3/
+!data/processed/phase-3/*.json
+
+# Phase 3 V3 frontend
+# The source tree, lockfile, tests and small basemap assets are tracked.
+# The 73 MB offline snapshot and the rebuilt preview stay local/generated;
+# restore them from the donor package or regenerate deliberately.
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/*.tsbuildinfo
+frontend/public/snapshot/
+frontend/qa.html
+.cache/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +261,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Phase 1B reproducibility metadata
+
+# Reproducible build/run registry (source and folder guides remain tracked)
+.tools/
+data/runs/*
+!data/runs/README.md
+models/runs/
+models/active.json
+models/active.tmp
+data/processed/input_manifest.json
+data/processed/inventory/
+data/processed/validation/
+eval/runs/
+# Temporary atomic writes and original local synchronization backups
+*.part
+.sync-backups/

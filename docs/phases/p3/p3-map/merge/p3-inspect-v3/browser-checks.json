@@ -1,0 +1,245 @@
+{
+  "status": "VERIFIED_LOCAL_WITH_LIMITS",
+  "ui_build": "inspect-v3",
+  "review_date": "2026-12-04",
+  "host": "Local managed preview; no deployment",
+  "baseline": "Verified V2 dist",
+  "checks": [
+    {
+      "id": "explicit-cell-after-cleared-context",
+      "result": "PASS",
+      "cell": "r-335_c41",
+      "score": 33.1
+    },
+    {
+      "id": "analyst-resize-keeps-map",
+      "result": "PASS",
+      "map_instance": "79",
+      "centre_before_and_after": "14908313.141261905,-1772624.8155443976",
+      "resolution_before_and_after": 611.4962262814101
+    },
+    {
+      "id": "analyst-local-focus",
+      "result": "PASS",
+      "native_scale": "50 km",
+      "resolution": 519.4347790166354
+    },
+    {
+      "id": "input-modal-keyboard",
+      "result": "PASS",
+      "initial_focus": "Close input values",
+      "shift_tab_wrap": "Exact values & source record",
+      "escape_return": "Input values"
+    },
+    {
+      "id": "tour-normal-restoration",
+      "result": "PASS",
+      "centre_before_and_after": "14908313.141261905,-1772624.8155443976",
+      "resolution_before_and_after": 519.4347790166354
+    },
+    {
+      "id": "native-copy-paste",
+      "result": "PASS",
+      "method": "Clicked actual Copy, opened search, used native browser Control+v (not virtual clipboard); located r-335_c41"
+    },
+    {
+      "id": "copy-conflict",
+      "result": "PASS",
+      "observed": "Wrong cell ID with original coordinates rejected; no locate button"
+    },
+    {
+      "id": "copy-version-mismatch",
+      "result": "PASS",
+      "observed": "Different model warning; Enter cannot bypass explicit Locate in current model decision"
+    },
+    {
+      "id": "copy-flattened-report",
+      "result": "PASS",
+      "observed": "Exact report with line breaks removed still validates"
+    },
+    {
+      "id": "baseline-copy-failure",
+      "result": "REPRODUCED",
+      "observed": "V2 actual Copy -> native paste yielded No matching named object or cell"
+    },
+    {
+      "id": "inspect-hierarchy",
+      "result": "PASS",
+      "observed": "At1440x900 the identity, action, score, reason, four components and data status are visible; optional rows continue below."
+    },
+    {
+      "id": "actual-positive-cell",
+      "result": "PASS",
+      "observed": "r-335_c41:33.1 E2,94.8 percentile,0.333/0.382/0.333/0.282 components; actual0.1185 separate GA units."
+    },
+    {
+      "id": "actual-zero-cell",
+      "result": "PASS",
+      "observed": "r-422_c45:0.0, Zero-score tie and zero Deposition; no moderate-prospectivity claim."
+    },
+    {
+      "id": "actual-tiny-cell-inspect-and-analyst",
+      "result": "PASS",
+      "observed": "r-409_c154:2.1 E2 and positive Deposition<0.001 in both paths."
+    },
+    {
+      "id": "input-component-independent",
+      "result": "PASS",
+      "observed": "With Deposition painted on the map, selecting Energy in input dialog changed its two inputs but did not switch map layer."
+    },
+    {
+      "id": "information-popovers",
+      "result": "PASS",
+      "observed": "Score opened by click and dismissed by Escape; coverage opened with Enter and dismissed by outside click."
+    },
+    {
+      "id": "grouped-evidence-and-ga",
+      "result": "PASS",
+      "observed": "Grouped summaries/calculation/source record and canonical technical disclosure remain available; collapsed GA displays actual selected value with separate units."
+    },
+    {
+      "id": "frozen-answered-cell",
+      "result": "PASS",
+      "observed": "Old r-422_c45 zero reply stayed zero after r-409_c154 selection; old reply Show on map targeted r-422_c45."
+    },
+    {
+      "id": "original-ten-scenarios",
+      "result": "PASS",
+      "observed": "All10 prepared aliases exercised; responses and fields retained in browser-observations.json; regional,drilling,price,coverage,GA,probability limitations retained."
+    },
+    {
+      "id": "single-examples-control",
+      "result": "PASS",
+      "observed": "Exactly1 Examples control below composer;10 questions reachable; desktop upward menu and Escape; mobile tenth question selected successfully."
+    },
+    {
+      "id": "mobile-examples-focus",
+      "result": "PASS",
+      "observed": "Shift+Tab from Close wraps to tenth item, Tab returns Close, Escape returns focus to Examples."
+    },
+    {
+      "id": "responsive-widths",
+      "result": "PASS",
+      "observed": "Analyst576/512/440px at1440/1280/1024;map864/768/584px;native50km. Inspect/Candidates400pxdesktop. Mobile390x844 clientWidth=scrollWidth375."
+    },
+    {
+      "id": "palette-selection-and-stable-camera",
+      "result": "PASS",
+      "observed": "Blues,Cividis,Viridis visibly retain selection; centre/resolution stable across changes."
+    },
+    {
+      "id": "regional-and-close-zoom-selection",
+      "result": "PASS",
+      "observed": "Regional cell~3.958CSSpx uses open locator. Close cell33.746CSSpx uses true outlined boundary with locator=false; native20km."
+    },
+    {
+      "id": "map-controls-and-attribution",
+      "result": "PASS",
+      "observed": "North upper-left;zoom/reset upper-right;native scale lower-right;legend and attribution retained."
+    },
+    {
+      "id": "all-targets-fit",
+      "result": "PASS",
+      "observed": "Five saved targets fit together with native100km; separate from single-cell50km focus."
+    },
+    {
+      "id": "tour-five-active-layers",
+      "result": "PASS",
+      "observed": "r-409_c154:E2 2.1/100;Source0.333/1;Energy0.123/1;Pathway0.247/1;Deposition<0.001/1;actual legend marker and distinct component meaning."
+    },
+    {
+      "id": "tour-empty-selection-and-keep",
+      "result": "PASS",
+      "observed": "Default no-selection walkthrough selected first real loaded r-473_c184. Close restored empty; subsequent Keep retained that real cell."
+    },
+    {
+      "id": "tour-manual-cancel",
+      "result": "PASS",
+      "observed": "Manual Source layer change and native keyboard map pan dismissed tour without restoring obsolete state."
+    },
+    {
+      "id": "tour-explicit-exit-focus",
+      "result": "PASS",
+      "observed": "Explicit Close/Done/Keep returned focus to legend help."
+    },
+    {
+      "id": "retained-supporting-pages",
+      "result": "PASS",
+      "observed": "Candidates20 rows, Model & data, Help and fixed unsupported Analyst response remained functional."
+    },
+    {
+      "id": "local-runtime-observation",
+      "result": "PASS",
+      "observed": "Observed final assetURLs BYrtJZwF/DxFTbhPZ,inspect-v3 marker,OpenLayersCanvas2D/30380 features,14same-originresources,0external,0failed."
+    }
+  ],
+  "tool_note": "An initial Playwright virtual-clipboard paste could not access the native clipboard. Native browser Control+v completed the real round trip; this is not an application limitation.",
+  "recorded_utc": "2026-12-04T15:47:32.893224+00:00",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "source_and_fixture_checks_not_browser_claims": [
+    "Missing/ineligible/nonfinite/tied exceptional states use identified test fixtures, not production data.",
+    "Full mode/model/revision/export identity and stale tour/answer guards are unit-tested and source-reviewed.",
+    "Reduced-motion code paths remain present; OS preference-on browser run was not performed.",
+    "Copy success occurs after awaited clipboard write; rejection/reset branches reviewed. Forced permission-denial browser experiment not performed."
+  ],
+  "unverified": [
+    "Physical touch device",
+    "Full accessibility or screen-reader audit",
+    "Owner-laptop performance benchmark",
+    "OS reduced-motion preference emulation",
+    "Live API or Docker startup",
+    "Delayed live-source end-to-end race experiment",
+    "Forced clipboard permission denial"
+  ],
+  "console_sampling": {
+    "observed": "Sampled error log entries originated from chrome-extension metadata delivery, not the application URL.",
+    "scope": "Sampling is not a full console-history audit."
+  },
+  "screenshots": [
+    "after-analyst-1024.jpg",
+    "after-analyst-1280.jpg",
+    "after-analyst-1440.jpg",
+    "after-analyst-selected-cell.jpg",
+    "after-close-selection.jpg",
+    "after-component-walkthrough.jpg",
+    "after-copy-search.jpg",
+    "after-evidence-details.jpg",
+    "after-examples.jpg",
+    "after-input-values.jpg",
+    "after-inspect.jpg",
+    "after-mobile-examples.jpg",
+    "after-mobile-input-values.jpg",
+    "after-mobile-inspect.jpg",
+    "after-palette-blues.jpg",
+    "after-palette-cividis.jpg",
+    "after-palette-viridis.jpg",
+    "after-regional-selection.jpg",
+    "after-saved-targets.jpg",
+    "after-tiny-analyst.jpg",
+    "after-tiny-positive.jpg",
+    "after-walkthrough.jpg",
+    "after-zero-cell.jpg",
+    "before-analyst-cleared-context.jpg",
+    "before-copy-search.jpg",
+    "before-evidence-details.jpg",
+    "before-input-values.jpg",
+    "before-inspect.jpg"
+  ]
+}

@@ -1,0 +1,5 @@
+# Model selection
+
+Development decision, 2026-12-04: select the expanded geological baseline E2 for the Phase 2 prototype. It has a transparent four-component equation, complete coverage on the frozen grid and better western capture than E0, with a small eastern decline. The expanded logistic and bagged models remain regionally unstable and are not defensible as the serving ranking. This selection is informed by the already inspected validation deposits and must not be described as independently confirmed.
+
+Serving score is `100 * (source * energy * pathway * deposition) ** 0.25`, where each component is the maximum of its two normalized criteria. Display percentile is average rank divided by 30,380 times 100. Equal scores share average rank. There is no fitted intercept or probability calibration for E2. Cell-specific explanation should give all eight criterion values, four component maxima, their winning proxies, coverage flags and the exact equation. The full-data bagged model and contributions are exploratory comparison artifacts; do not report its validation metrics as E2 metrics.

@@ -1,0 +1,42 @@
+{
+  "text": "Skip to content\nGeoMineExplorer\nTennant Creek–Mount Isa\nIOCG exploration\nExplore\nModel & data\nHelp\nLocal API\nProspectivity\nSource\nEnergy\nPathway\nDeposition\nFind a location\nMap options\n+\n–\n50 km\nContains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public domain.\nN\nProspectivity\nE2 · 0–100\n>0\n25\n50\n75\n100\nZero response\nMissing\nHow to read this scale\nInspect\nCandidates\n20\nAnalyst\nDemo\nCloncurry review point\n5 km cell\nr-451_c175\nCell centre: 20.7122°S, 140.4806°E\nCopy\nExplain this cell\nDemo\nOverall prospectivity score\n0.0\n/ 100\nZero-score tie\nE2 · phase-b3-v1\n\nRelative evidence ranking\n\nWhy this score\nComponents · 0–1\n\nDeposition has a zero response, which makes the E2 score zero.\n\nSource\n1.000\nEnergy\n0.336\nPathway\n1.000\nDeposition\nLowest\n0.000\nInputs\n8/8 available\nThin coverage\nNot flagged\nInput values\n8/8 available · 4 components\nEvidence details\nCalculation, sources & limitations\nGA expert reference\n0.1840\nGA units · Separate scale",
+  "errors": [],
+  "api": [
+    {
+      "url": "http://127.0.0.1:8000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/meta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/layers/known-positive-cells",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/layers/known-deposits",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/targets?n=20&min_km_from_known=10&spacing_km=20",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/layers/score/grid",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/analyst/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/cell?lat=-20.7&lon=140.5",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/explain?lat=-20.7&lon=140.5",
+      "status": 200
+    }
+  ]
+}

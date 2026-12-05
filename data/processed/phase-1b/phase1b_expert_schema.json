@@ -1,0 +1,32 @@
+{
+  "expert_iocg_final": {
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final.tif",
+    "role": "comparison_only",
+    "aggregation": "mean",
+    "training_allowed": false
+  },
+  "expert_iocg_final_d_norm": {
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_D_norm.tif",
+    "role": "comparison_only",
+    "aggregation": "mean",
+    "training_allowed": false
+  },
+  "expert_iocg_final_p_norm": {
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_P_norm.tif",
+    "role": "comparison_only",
+    "aggregation": "mean",
+    "training_allowed": false
+  },
+  "expert_iocg_final_s_norm": {
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_S_norm.tif",
+    "role": "comparison_only",
+    "aggregation": "mean",
+    "training_allowed": false
+  },
+  "expert_iocg_final_t_norm": {
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_T_norm.tif",
+    "role": "comparison_only",
+    "aggregation": "mean",
+    "training_allowed": false
+  }
+}

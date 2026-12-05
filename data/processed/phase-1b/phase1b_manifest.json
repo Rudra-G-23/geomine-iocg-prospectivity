@@ -1,0 +1,441 @@
+{
+  "resolution_m": 5000,
+  "datum_assumption": "GDA94",
+  "grid_origin_m": [
+    0,
+    0
+  ],
+  "footprint": "union of all 31 input raster extents; complete core coverage at 25 subcell centres",
+  "candidate_cells": 30678,
+  "coverage_helper_sha256": "558d4b26cc202ab92a1da25c1bf3f0fdd8b3cbf48cfd6226fc7cf3fa1f785b9c",
+  "extent_sources": {
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1a_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "0ad02c0f77bc0c8f0d0453c48897ed6eda4ac6def35e3285f9e1fd49231460cb"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1b_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "2049076192da771ba1bbee6ebfc88bb4efd10b7f56e908c97b9cc3711273fe34"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1c_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "66724322e27ddc8b8381680f83e3da5b65b389c08a45d58e8367662b241e51fa"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2a_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "dcfba5d7ea67f2bcf9bc9a83e853574facb514aa7ccae161028c8c952e8a9f7c"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2b_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "c036f5e40fa43978b6125628c354d772649619717fe9a130bc3e8362bce289c7"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2c_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "4e2fd7f2dd1111402bf6e157c9ae8da4e07aeb6fdb5379d57dd6c16a0fb03cd3"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2d_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "c100130db4f6827b4acd687363c7f4bd8466477f57484fc476e75b0e9ac4c644"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "1528c2827614809c1115547442e55426cc6811d33b93f3d3be1ba9e9b1797949"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P1_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "9e008beb93797ac6a8b9f16e6cea7452886b1a1d43c953964021f5b8f427e7c9"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P2a_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "dbdedc914e7b9787eb23b1fb9720bfccba48c2514eddc95b189b4a8a90ab3cf8"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P2b_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "9b37339ee127372d7c10d3f0c995c5aed57909027ae27764f80d42f539f1b5f5"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "1fa14788e0857b8c6d85790a41cdc12d6fafb803cfb49aab663632e52af461d9"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P4_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "a3c7a8eb9aa1d638d038569ec525a732bb2203231fd48a18aed42825cc142c0b"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S1b_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "ab606ed0d11492f17a9bb0128f582b7210e86bd65386a62f03522694bfef77a8"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S2_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "c37ed8b1dd1f5f8d47c9e00b598fcfe9668ae27f05ff193cdda84149734271a9"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S3a_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "5e2bf9d06f8614db90828c6ad838d988a30f3491043bea7f2305f621dde7762b"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S3b_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "23e509c0f02874d03547c87484430cf80697dddc07ea21f4754ff0204e14affb"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S4_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "d5f1ad8009865ae08916607d64b51371a8ef642394c67e987d02e3db81fd0872"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S5_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "a55e8545ae03ad5d49ac2fa319a92338403efb5446806bda9c8c2ad52784cfc2"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "e242095b18a8cca7a0a116ffb625e0d23380c876961e1d3258a14236a82b8bb1"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1a_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "d5f1ad8009865ae08916607d64b51371a8ef642394c67e987d02e3db81fd0872"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "8a99fec488f0cf9ebec73bb93550b99ec04ab79c9716ba68dfc09754d8ff4e4d"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b2_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "1583587f035aa8f820c239ddd964490e52612c8fe16cbc2de279a277e9dca85a"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b3_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "8990fa5208e9adc47b1bb60af4b698b44bafd293c03856ea7dd6d7d6d23907f8"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b4_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "5bdc03736f1f4b0455ebb56b9c056b8c1d529fdd8bc1f2a6a7ed8f4724ac2ee2"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c1_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "160f68fa75eca5ab3d21d9594e1adb55ff0b751f056546f7f95f9c4344266061"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c2_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "015629205ff447bfbee5bba6f844c315bfee5f29192f33be7ec29a443c53599d"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c3_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "04825c104f40a703839c7d653cc141d2860d1391ebed3712fb8d8e9784b114aa"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c4_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "8d11fab9c5333bcb6824a1b1a105134c55ca96faf3333ceee3d2c3842d378430"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T2_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820167
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "d5800c5be36e0c1b63a1043a6fe8d87bfffc28cbe946bd465a853c3977ece800"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T3_norm_int.tif": {
+      "bounds": [
+        132.79457484819383,
+        -21.69119847827445,
+        141.51540818166768,
+        -14.185365144820166
+      ],
+      "crs": "EPSG:4283",
+      "sha256": "e4d5549b4ec627f2d348173306c9748f9a740812ab1d8601b7cdd5275e44595d"
+    }
+  },
+  "producing_command": "python -m geomine_iocg_prospectivity.phase1b_dataset",
+  "cells": 30380,
+  "labels": {
+    "named": 1094,
+    "numeric_coordinates": 1069,
+    "coordinate_records": 1069,
+    "iocg_group": 43,
+    "tennant_creek_type": 20,
+    "ernest_henry_type": 13,
+    "inside_footprint": 28,
+    "unique_positive_cells": 25,
+    "covered_records": 27
+  },
+  "feature_coverage": {
+    "source_s6": 30380,
+    "driver_d3": 30380,
+    "pathway_p3": 30380,
+    "trap_t1b1": 30380
+  },
+  "feature_config": "docs/phases/p1/phase-b2/feature_eligibility.json",
+  "feature_config_sha256": "daec157cbf208d6b481b44ac4faa7d329d9377fd31421b3a65af84b6825fdfab",
+  "code_sha256": "1ead3a7693a721bde02e873a09382301623b9ed5b0309c3169a6a9cc9302351b",
+  "inputs": {
+    "data/raw/149917_01_1.xlsx": {
+      "bytes": 1052874,
+      "sha256": "615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.cpg": {
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.dbf": {
+      "bytes": 546,
+      "sha256": "80e98231760006738100ec94d02623ab5547ab1d43c5230e1c9ab35b3583ac82"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.prj": {
+      "bytes": 145,
+      "sha256": "bc5b0145c9d454b8e35e2cc47793a3bae2efb5b2cfc74a252e16b4cd35e63d57"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.sbn": {
+      "bytes": 132,
+      "sha256": "84708575c8fc042281118c2036513f9724898d4b9be35fb28b7b3d53d397407d"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.sbx": {
+      "bytes": 116,
+      "sha256": "50f1f55fdbc12962532dd178633b2180409d7c5fe40561e93d6c377ae9632f01"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp": {
+      "bytes": 300,
+      "sha256": "5316240629397c4a965dd1c86838a6997ac9b2876cf270e05a993f63e4556894"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp.xml": {
+      "bytes": 11441,
+      "sha256": "ab962187c13c15301a5b20487e8000db5e7def82b19a5f7e5f9d2d17db896b49"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shx": {
+      "bytes": 108,
+      "sha256": "697389ff11d1deb133b34483e2fec2877ed6df0020501c1217b5b32d1469fc3a"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif": {
+      "bytes": 4792247,
+      "sha256": "e242095b18a8cca7a0a116ffb625e0d23380c876961e1d3258a14236a82b8bb1"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif": {
+      "bytes": 6352525,
+      "sha256": "1528c2827614809c1115547442e55426cc6811d33b93f3d3be1ba9e9b1797949"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif": {
+      "bytes": 6374243,
+      "sha256": "1fa14788e0857b8c6d85790a41cdc12d6fafb803cfb49aab663632e52af461d9"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif": {
+      "bytes": 2777291,
+      "sha256": "8a99fec488f0cf9ebec73bb93550b99ec04ab79c9716ba68dfc09754d8ff4e4d"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final.tif": {
+      "bytes": 11928863,
+      "sha256": "ed35a1fe9a6671fee1db053b82a36f0d2d5cd389f592e8750c8df2de4a3fcbd7"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_D_norm.tif": {
+      "bytes": 7237593,
+      "sha256": "c1c293e4f0276414af4e12f8ef3ee68be95802f3ecee1c4728211affe9b06b26"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_P_norm.tif": {
+      "bytes": 8729993,
+      "sha256": "ac9390d71209740a750727ca13af4322515f510ff9b7f970f6ec5c8c8953ed52"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_S_norm.tif": {
+      "bytes": 5724519,
+      "sha256": "98b7dee6f2d5d3ba211ea54cbd5e861b535128f822403e5c3068766802974ba9"
+    },
+    "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/IOCG_Final_T_norm.tif": {
+      "bytes": 4068155,
+      "sha256": "b4ae72eadbb3502cc1b9ff2c10c60144e0b86f98bc54e2208e57c29f41c511c2"
+    }
+  },
+  "outputs": {
+    "data/processed/phase-1b/phase1b_cells.parquet": {
+      "bytes": 536180,
+      "sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d"
+    },
+    "data/processed/phase-1b/phase1b_deposit_audit.parquet": {
+      "bytes": 6176,
+      "sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52"
+    },
+    "data/processed/phase-1b/phase1b_expert_comparison.parquet": {
+      "bytes": 255332,
+      "sha256": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180"
+    },
+    "data/processed/phase-1b/phase1b_schema.json": {
+      "bytes": 5906,
+      "sha256": "f8d6148211551fa9e36a890e63f500219f44c483ded2d1aa808b2bd4cff1e317"
+    },
+    "data/processed/phase-1b/phase1b_expert_schema.json": {
+      "bytes": 1069,
+      "sha256": "638ea2050d53b109c53e79f49c3d6c89e5b64623ca0463f39a1fd83f0d4c4fda"
+    }
+  }
+}
