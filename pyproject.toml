@@ -1,0 +1,49 @@
+[project]
+name = "geomine-iocg-prospectivity"
+version = "0.1.0"
+description = "Explainable mineral prospectivity mapping using geospatial ML, spatial cross-validation, and a grounded AI analyst."
+readme = "README.md"
+authors = [
+    { name = "Rudra Prasad Bhuyan", email = "rudraprasadbhuyan999@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "dvc>=3.67.1",
+    "geopandas>=1.1.0",
+    "ipykernel>=6.29.0",
+    "ipython>=9.19.1",
+    "matplotlib>=3.9.0",
+    "nbclient>=0.10.0",
+    "nbformat>=5.10.0",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.0",
+    "pandas>=3.1.2",
+    "polars>=1.0.0",
+    "pyarrow>=17.0.0",
+    "pyogrio>=0.10.0",
+    "pyproj>=3.7.0",
+    "rasterio>=1.4.0",
+    "scikit-learn>=1.5.0",
+    "seaborn>=0.13.2",
+    "wordcloud>=1.9.6",
+]
+
+[project.scripts]
+geomine-iocg-prospectivity = "geomine_iocg_prospectivity:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+include = ["*.py", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "I"]

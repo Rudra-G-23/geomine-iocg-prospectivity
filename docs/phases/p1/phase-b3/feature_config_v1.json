@@ -1,0 +1,21 @@
+{
+  "version": "phase-b3-v1",
+  "source_review": "docs/phases/p1/phase-b2/feature_eligibility.json",
+  "components": {
+    "source": ["source_s6", "source_s2"],
+    "energy": ["driver_d3", "driver_d1a"],
+    "pathway": ["pathway_p3", "pathway_p4"],
+    "deposition": ["trap_t1b1", "trap_t1c4"]
+  },
+  "features": [
+    {"column": "source_s6", "layer": "S6_norm_int", "parent": "AusLAMP mantle conductivity"},
+    {"column": "source_s2", "layer": "S2_norm_int", "parent": "Solid Geology"},
+    {"column": "driver_d3", "layer": "D3_norm_int", "parent": "AusREM crustal tomography"},
+    {"column": "driver_d1a", "layer": "D1a_norm_int", "parent": "Solid Geology"},
+    {"column": "pathway_p3", "layer": "P3_norm_int", "parent": "AusREM mantle Vsv gradient"},
+    {"column": "pathway_p4", "layer": "P4_norm_int", "parent": "AusLAMP crustal conductivity"},
+    {"column": "trap_t1b1", "layer": "T1b1_norm_int", "parent": "Magnetite/hematite inversion"},
+    {"column": "trap_t1c4", "layer": "T1c4_norm_int", "parent": "Magnetite/hematite inversion"}
+  ],
+  "excluded": ["P2a_norm_int", "P2b_norm_int", "GA component and final potential maps", "deposit-derived predictors"]
+}

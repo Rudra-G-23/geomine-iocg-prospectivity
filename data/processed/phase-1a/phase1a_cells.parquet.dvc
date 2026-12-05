@@ -1,0 +1,5 @@
+outs:
+- md5: 774265c0fe466015602ddf3313b9f690
+  size: 318057
+  hash: md5
+  path: phase1a_cells.parquet

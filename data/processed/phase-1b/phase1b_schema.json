@@ -1,0 +1,186 @@
+{
+  "cell_id": {
+    "type": "string",
+    "units": null,
+    "role": "identifier",
+    "meaning": "Stable fixed-origin grid identifier",
+    "source": "derived_grid",
+    "modelling_eligibility": "INDEX_OR_VALIDATION_ONLY"
+  },
+  "grid_row": {
+    "type": "integer",
+    "units": null,
+    "role": "grid",
+    "meaning": "Northing index",
+    "source": "derived_grid",
+    "modelling_eligibility": "INDEX_OR_VALIDATION_ONLY"
+  },
+  "grid_col": {
+    "type": "integer",
+    "units": null,
+    "role": "grid",
+    "meaning": "Easting index",
+    "source": "derived_grid",
+    "modelling_eligibility": "INDEX_OR_VALIDATION_ONLY"
+  },
+  "x_m": {
+    "type": "float",
+    "units": "m EPSG:3577",
+    "role": "location",
+    "meaning": "Cell centroid easting",
+    "source": "derived_grid",
+    "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL"
+  },
+  "y_m": {
+    "type": "float",
+    "units": "m EPSG:3577",
+    "role": "location",
+    "meaning": "Cell centroid northing",
+    "source": "derived_grid",
+    "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL"
+  },
+  "longitude": {
+    "type": "float",
+    "units": "degrees EPSG:4326",
+    "role": "location",
+    "meaning": "Cell centroid longitude",
+    "source": "derived_grid",
+    "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL"
+  },
+  "latitude": {
+    "type": "float",
+    "units": "degrees EPSG:4326",
+    "role": "location",
+    "meaning": "Cell centroid latitude",
+    "source": "derived_grid",
+    "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL"
+  },
+  "spatial_block_id": {
+    "type": "string",
+    "units": "50 km block",
+    "role": "validation",
+    "meaning": "50 km spatial validation group",
+    "source": "derived_grid",
+    "modelling_eligibility": "INDEX_OR_VALIDATION_ONLY"
+  },
+  "known_iocg": {
+    "type": "boolean",
+    "units": null,
+    "role": "label",
+    "meaning": "At least one known IOCG deposit in cell",
+    "source": "data/raw/149917_01_1.xlsx",
+    "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL"
+  },
+  "label_status": {
+    "type": "string",
+    "units": null,
+    "role": "label",
+    "meaning": "Positive or unlabelled status",
+    "source": "data/raw/149917_01_1.xlsx",
+    "modelling_eligibility": "EXCLUDED_LOCATION_OR_LABEL"
+  },
+  "source_s6": {
+    "type": "float32",
+    "units": "GA normalised criterion units",
+    "role": "predictor",
+    "component": "S",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif",
+    "meaning": "AusLAMP mantle conductivity model criterion area mean",
+    "modelling_eligibility": "APPROVED_CORE",
+    "training_allowed": true
+  },
+  "coverage_source_s6": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif",
+    "meaning": "Valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "missing_source_s6": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif",
+    "meaning": "No valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "driver_d3": {
+    "type": "float32",
+    "units": "GA normalised criterion units",
+    "role": "predictor",
+    "component": "D",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif",
+    "meaning": "AusREM crustal seismic tomography criterion area mean",
+    "modelling_eligibility": "APPROVED_CORE",
+    "training_allowed": true
+  },
+  "coverage_driver_d3": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif",
+    "meaning": "Valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "missing_driver_d3": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif",
+    "meaning": "No valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "pathway_p3": {
+    "type": "float32",
+    "units": "GA normalised criterion units",
+    "role": "predictor",
+    "component": "P",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif",
+    "meaning": "AusREM mantle Vsv gradient criterion area mean",
+    "modelling_eligibility": "APPROVED_CORE",
+    "training_allowed": true
+  },
+  "coverage_pathway_p3": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif",
+    "meaning": "Valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "missing_pathway_p3": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif",
+    "meaning": "No valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "trap_t1b1": {
+    "type": "float32",
+    "units": "GA normalised criterion units",
+    "role": "predictor",
+    "component": "T",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif",
+    "meaning": "Magnetite/hematite inversion criterion area mean",
+    "modelling_eligibility": "APPROVED_CORE",
+    "training_allowed": true
+  },
+  "coverage_trap_t1b1": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif",
+    "meaning": "Valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  },
+  "missing_trap_t1b1": {
+    "type": "boolean",
+    "units": null,
+    "role": "coverage",
+    "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif",
+    "meaning": "No valid warped raster value",
+    "modelling_eligibility": "COVERAGE_INDICATOR"
+  }
+}
