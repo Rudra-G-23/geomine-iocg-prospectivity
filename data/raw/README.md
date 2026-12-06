@@ -37,6 +37,6 @@ describe peak RAM use. [Current execution evidence](../../docs/engineering/VERIF
 
 [Dataset lineage](../../docs/data/DATA_LINEAGE.md) ·
 [Historical detailed raw-data guide](../../docs/data/archive/RAW_README_BEFORE_ORGANIZATION.md) ·
-[Setup prompt](../../.agents/prompt/setup/00-complete-setup.md)
+[Setup prompt](../../.agents/prompts/setup/00-complete-setup.md)
 
 Contains data from Geoscience Australia, licensed under CC BY 4.0.

@@ -5,10 +5,10 @@
 ## Start with your coding agent
 
 ```text
-Follow this prompt for installation and setup: .agents/prompt/setup/00-complete-setup.md
+Follow this prompt for installation and setup: .agents/prompts/setup/00-complete-setup.md
 ```
 
-The prompt guides cloning, Docker installation checks, data acquisition, optional Ollama or API setup, pipeline execution, and opening the verified app URL. Have an existing local checkout? Use [the safe synchronization prompt](.agents/prompt/sync/01-sync-local-repository.md).
+The prompt guides cloning, Docker installation checks, data acquisition, optional Ollama or API setup, pipeline execution, and opening the verified app URL. Have an existing local checkout? Use [the safe synchronization prompt](.agents/prompts/sync/01-sync-local-repository.md).
 
 ## Run it yourself
 

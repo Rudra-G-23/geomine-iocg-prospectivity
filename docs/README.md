@@ -8,8 +8,8 @@ started” records that phase's state and is not the application's current capab
 
 | Need | Read |
 |---|---|
-| One agent-assisted setup | [Complete setup prompt](../.agents/prompt/setup/00-complete-setup.md) |
-| Merge the delivery into an existing local checkout | [Safe synchronization prompt](../.agents/prompt/sync/01-sync-local-repository.md) |
+| One agent-assisted setup | [Complete setup prompt](../.agents/prompts/setup/00-complete-setup.md) |
+| Merge the delivery into an existing local checkout | [Safe synchronization prompt](../.agents/prompts/sync/01-sync-local-repository.md) |
 | Understand input → model → API → map | [Architecture](engineering/ARCHITECTURE.md) |
 | Start, stop, diagnose, or choose a provider | [Operations](engineering/OPERATIONS.md) and [container guide](../deploy/README.md) |
 | Add, retain, activate, or compare versions | [Model versions](engineering/MODEL_VERSIONS.md) |

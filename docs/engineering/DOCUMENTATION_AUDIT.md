@@ -97,7 +97,7 @@ public-service security hardening, a measured sub-30-minute runtime on every lap
 errors on an untested machine.
 
 The ZIP does not push or update the owner's remote repository. Use the
-[synchronization prompt](../../.agents/prompt/sync/01-sync-local-repository.md), review the
+[synchronization prompt](../../.agents/prompts/sync/01-sync-local-repository.md), review the
 local result, and publish only when explicitly requested. The README's fresh-clone workflow
 applies to a branch containing this delivery. Current test, raw-data, browser, and Docker
 evidence is reported separately in [VERIFICATION](VERIFICATION.md).

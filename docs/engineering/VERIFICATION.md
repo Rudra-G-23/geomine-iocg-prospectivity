@@ -192,6 +192,6 @@ The optional container-managed Ollama profile is included in the same Compose li
 An independently running host Ollama service has its own lifecycle.
 
 For local synchronization, execute
-`.agents/prompt/sync/01-sync-local-repository.md`. It requires a staged comparison, backups,
+`.agents/prompts/sync/01-sync-local-repository.md`. It requires a staged comparison, backups,
 protection of raw data/secrets/local-only edits, coordinated dependency updates, rebuilding,
 and verification of the actual resulting application.
