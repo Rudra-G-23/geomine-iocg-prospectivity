@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+echo "Running Python Ruff format check..."
+uv run --frozen ruff format --check .
+
+echo "Running Python Ruff lint check..."
+uv run --frozen ruff check .
+
+echo "Running frontend lint check..."
+npm --prefix frontend run lint

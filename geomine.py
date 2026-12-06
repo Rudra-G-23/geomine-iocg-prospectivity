@@ -48,7 +48,7 @@ def main() -> int:
             "  python geomine.py models activate RUN_ID  Select a verified serving build\n\n"
             "Start containers: docker compose up --build -d\n"
             "Stop containers:  docker compose down\n"
-            "Setup guide: .agents/prompt/setup/00-complete-setup.md"
+            "Setup guide: .agents/prompts/setup/00-complete-setup.md"
         )
         return 0
     env = os.environ.copy()

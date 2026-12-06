@@ -1,6 +1,9 @@
 name: Build or publish container
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       publish:
@@ -32,18 +35,55 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Validate requested tag
+      - name: Resolve release tag
+        id: release
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            raw_tag="$GITHUB_REF_NAME"
+            if [[ "$raw_tag" != v* ]]; then
+              echo "Release tags must start with v" >&2
+              exit 1
+            fi
+            image_tag="${raw_tag#v}"
+            publish="true"
+          else
+            image_tag="${{ inputs.tag }}"
+            publish="${{ inputs.publish }}"
+          fi
+          echo "tag=$image_tag" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - name: Validate image tag and release version
         env:
-          IMAGE_TAG: ${{ inputs.tag }}
+          IMAGE_TAG: ${{ steps.release.outputs.tag }}
+          PUBLISH_IMAGE: ${{ steps.release.outputs.publish }}
         run: |
           python - <<'PY'
-          import os, re
-          if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}", os.environ["IMAGE_TAG"]):
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          image_tag = os.environ["IMAGE_TAG"]
+          if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}", image_tag):
               raise SystemExit("Invalid container tag")
+
+          if os.environ["PUBLISH_IMAGE"] == "true":
+              project_version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+              lock_data = tomllib.loads(Path("uv.lock").read_text())
+              lock_version = next(
+                  package["version"]
+                  for package in lock_data["package"]
+                  if package["name"] == "geomine-iocg-prospectivity"
+              )
+              if project_version != image_tag or lock_version != image_tag:
+                  raise SystemExit(
+                      f"Release tag {image_tag} must match pyproject.toml ({project_version}) "
+                      f"and uv.lock ({lock_version})"
+                  )
           PY
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Log in to GHCR only for explicit publication
-        if: ${{ inputs.publish }}
+        if: ${{ steps.release.outputs.publish == 'true' }}
         uses: docker/login-action@f4ef78c080cd8ba55a85445d5b36e214a81df20a
         with:
           registry: ghcr.io
@@ -54,8 +94,8 @@ jobs:
         with:
           context: .
           target: runtime
-          push: ${{ inputs.publish }}
-          tags: ghcr.io/rudra-g-23/geomine-iocg-prospectivity:${{ inputs.tag }}
+          push: ${{ steps.release.outputs.publish == 'true' }}
+          tags: ghcr.io/rudra-g-23/geomine-iocg-prospectivity:${{ steps.release.outputs.tag }}
           provenance: true
           sbom: true
           cache-from: type=gha

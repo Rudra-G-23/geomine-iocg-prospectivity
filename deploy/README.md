@@ -83,9 +83,9 @@ rebuild the source run; do not disable validation. A port conflict can be resolv
 guide for Docker Desktop / Engine + the Compose plugin; the legacy `docker-compose` program
 is not the supported command here.
 
-## Future registry delivery
+## Registry delivery
 
-No image has been published by this reorganization. Once a version is published, run:
+After a release tag is published, run:
 
 ```bash
 docker compose -f compose.yaml -f compose.registry.yaml up -d --no-build
@@ -100,9 +100,10 @@ Stop with the same pair of files followed by `down`.
 | GitHub Container Registry | `ghcr.io/rudra-g-23/geomine-iocg-prospectivity` |
 | Docker Hub (optional later) | `rudrag23/geomine-iocg-prospectivity` |
 
-`.github/workflows/container.yml` is manual, starts with publication disabled, and logs in
-with `GITHUB_TOKEN` only when publication is deliberately selected. Docker Hub credentials
-are not needed for the GHCR workflow.
+`.github/workflows/container.yml` publishes automatically for release tags such as `v0.0.2`
+after CI passes and the tag matches both package version files. It also supports manual
+build-only or deliberate publication runs. It logs in with `GITHUB_TOKEN`; Docker Hub
+credentials are not needed for the GHCR workflow. See the [release guide](../docs/engineering/RELEASING.md).
 
 ## Official references checked for this setup
 

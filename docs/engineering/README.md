@@ -3,6 +3,7 @@
 [Architecture](ARCHITECTURE.md) defines code ownership and data flow.
 [Operations](OPERATIONS.md) covers setup, providers and troubleshooting.
 [Model versions](MODEL_VERSIONS.md) explains run identity and future extension.
+[Release guide](RELEASING.md) documents versioning, Git tags and GHCR publication.
 [Verification](VERIFICATION.md) records actual checks for this delivery.
 
 [Documentation audit](DOCUMENTATION_AUDIT.md), [complete document index](DOCUMENT_INDEX.md),
