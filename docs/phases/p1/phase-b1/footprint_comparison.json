@@ -1,0 +1,153 @@
+{
+  "status": "VERIFIED_LOCAL",
+  "grid_crs": "EPSG:3577",
+  "cell_resolution_m": 5000,
+  "grid_origin_m": [
+    0,
+    0
+  ],
+  "brief_bounds_lonlat": [
+    130.25,
+    -22.55,
+    142.12,
+    -13.11
+  ],
+  "datum_assumption": "GDA94 for workbook positions; source datum unverified",
+  "layers": [
+    "S6_norm_int",
+    "D3_norm_int",
+    "P3_norm_int",
+    "T1b1_norm_int"
+  ],
+  "candidates": [
+    {
+      "candidate": "supplied_polygon",
+      "grid_cells_before_coverage_rule": 17830,
+      "grid_cells_selected": 17830,
+      "area_km2_selected": 445750.0,
+      "grid_bbox_epsg3577_m": [
+        157500.0,
+        -2277500.0,
+        967500.0,
+        -1597500.0
+      ],
+      "feature_valid_cells_before_rule": {
+        "S6_norm_int": 17830,
+        "D3_norm_int": 17830,
+        "P3_norm_int": 17830,
+        "T1b1_norm_int": 17830
+      },
+      "feature_fully_sampled_cells_before_rule": {
+        "S6_norm_int": 17830,
+        "D3_norm_int": 17830,
+        "P3_norm_int": 17830,
+        "T1b1_norm_int": 17830
+      },
+      "all_four_area_mean_valid_cells_before_rule": 17830,
+      "all_four_valid_cells_before_rule": 17830,
+      "feature_coverage_percent_before_rule": {
+        "S6_norm_int": 100.0,
+        "D3_norm_int": 100.0,
+        "P3_norm_int": 100.0,
+        "T1b1_norm_int": 100.0
+      },
+      "iocg_records_selected": 16,
+      "iocg_subtype_records_selected": {
+        "Tennant Creek-type copper-gold": 16
+      },
+      "unique_positive_cells": 14,
+      "spatial_blocks_total": 207,
+      "spatial_blocks_with_positives": 4,
+      "positive_cells_per_occupied_block": {
+        "r-42_c3": 1,
+        "r-42_c4": 4,
+        "r-43_c3": 1,
+        "r-43_c4": 8
+      },
+      "coverage_rule": "supplied polygon only"
+    },
+    {
+      "candidate": "brief_box_all_four_covered",
+      "grid_cells_before_coverage_rule": 52546,
+      "grid_cells_selected": 30380,
+      "area_km2_selected": 759500.0,
+      "grid_bbox_epsg3577_m": [
+        -192500.0,
+        -2467500.0,
+        1112500.0,
+        -1387500.0
+      ],
+      "feature_valid_cells_before_rule": {
+        "S6_norm_int": 31022,
+        "D3_norm_int": 31022,
+        "P3_norm_int": 31022,
+        "T1b1_norm_int": 31022
+      },
+      "feature_fully_sampled_cells_before_rule": {
+        "S6_norm_int": 30380,
+        "D3_norm_int": 30380,
+        "P3_norm_int": 30380,
+        "T1b1_norm_int": 30380
+      },
+      "all_four_area_mean_valid_cells_before_rule": 31022,
+      "all_four_valid_cells_before_rule": 30380,
+      "feature_coverage_percent_before_rule": {
+        "S6_norm_int": 59.038,
+        "D3_norm_int": 59.038,
+        "P3_norm_int": 59.038,
+        "T1b1_norm_int": 59.038
+      },
+      "iocg_records_selected": 27,
+      "iocg_subtype_records_selected": {
+        "Ernest Henry-type copper-gold": 10,
+        "Tennant Creek-type copper-gold": 17
+      },
+      "unique_positive_cells": 25,
+      "spatial_blocks_total": 338,
+      "spatial_blocks_with_positives": 12,
+      "positive_cells_per_occupied_block": {
+        "r-42_c3": 1,
+        "r-42_c4": 4,
+        "r-43_c2": 1,
+        "r-43_c3": 1,
+        "r-43_c4": 8,
+        "r-44_c16": 1,
+        "r-45_c17": 2,
+        "r-45_c18": 2,
+        "r-46_c16": 1,
+        "r-46_c17": 1,
+        "r-46_c18": 1,
+        "r-47_c17": 2
+      },
+      "coverage_rule": "all four reference rasters have valid area means and valid nearest-neighbour support at all 25 one-km subcell centres",
+      "regional_two_fold_proposal": [
+        {
+          "held_out_region": "west",
+          "split_easting_m": 600000,
+          "training_exclusion_from_split_m": 50000,
+          "test_cells": 16982,
+          "training_cells_after_embargo": 11747,
+          "test_positive_cells": 15,
+          "training_positive_cells_after_embargo": 10,
+          "test_iocg_subtype_records": {
+            "Tennant Creek-type copper-gold": 17
+          },
+          "nearest_test_to_training_positive_m": 605825.9
+        },
+        {
+          "held_out_region": "east",
+          "split_easting_m": 600000,
+          "training_exclusion_from_split_m": 50000,
+          "test_cells": 13398,
+          "training_cells_after_embargo": 15325,
+          "test_positive_cells": 10,
+          "training_positive_cells_after_embargo": 15,
+          "test_iocg_subtype_records": {
+            "Ernest Henry-type copper-gold": 10
+          },
+          "nearest_test_to_training_positive_m": 605825.9
+        }
+      ]
+    }
+  ]
+}

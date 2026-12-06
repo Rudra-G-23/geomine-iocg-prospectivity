@@ -6,13 +6,13 @@ place, re-scan so nested zips are extracted too, then move all archives into
 a ``zip`` subfolder; invalid zips are left in place with a warning; nothing
 is deleted.
 
-Input: 
+Input:
     RAW_DIR (optional) — directory to scan for zips; defaults to
     ``data/raw`` in this repository. Zips may be at the top level or in any
     subfolder (including inside extracted archives); anything already in
     ``<raw>/zip/`` is ignored.
 
-Output: 
+Output:
     extracted contents next to each zip; all archives relocated
     (moved, not copied) to ``<raw>/zip/`` (``data/raw/zip/`` by default).
 
@@ -62,9 +62,7 @@ def extract_zip(zip_path: Path, dest_dir: Path) -> None:
         for member in zf.infolist():
             target = (dest_root / member.filename).resolve()
             if not target.is_relative_to(dest_root):
-                raise zipfile.BadZipFile(
-                    f"unsafe member path in {zip_path}: {member.filename!r}"
-                )
+                raise zipfile.BadZipFile(f"unsafe member path in {zip_path}: {member.filename!r}")
         zf.extractall(dest_root)
 
 

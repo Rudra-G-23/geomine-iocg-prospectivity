@@ -1159,3 +1159,11 @@ The actual 5 GB dataset remains local. Keep the source data unchanged. The knowl
 ## Phase 1A verification update (2026-12-02)
 
 See [final verification](../../phases/p1/docs/PHASE1A_FINAL_REPORT.md). A polygon is not its bounding rectangle: all ten Ernest Henry candidates have input coverage but fall outside the stepped supplied boundary. Valid zero is not NoData and is not proof that a mineral-system ingredient is absent. Multiplying incomplete proxies creates a zero veto. Four adjacent positive blocks do not provide four independent regions. Stored fine pixels do not establish effective source resolution. D2b is minor mafic rocks / 10 km; D2c is abundant mafic rocks / 30 km, corrected against the original workbook. Expert final maps are stored separately and excluded from training.
+
+
+## Phase 1B authorization update (2026-12-03)
+
+The reviewer permits geological input/proxy rasters and requests the full input-raster study area. Historical approval gates in this teaching guide are superseded by [the scientific decision record](../../phases/p1/phase-b2/SCIENTIFIC_DECISIONS.md). GA component/final maps remain comparison-only. Missing values remain distinct from genuine zeros. The geometric baseline tests whether the four chosen proxies jointly respond; a zero proxy veto is a limitation of the proxy model, not proof that mineralization is impossible. Spatially held-out logistic scores rank known positives against unlabelled cells and are not discovery probabilities. See the Phase 1B report for executed results when available.
+# Phase 1B.5 learning note (2026-12-04)
+
+VERIFIED_LOCAL: a zero normalized criterion response means the criterion threshold did not respond, not that an entire mineral-system ingredient is absent. T1b1 is zero in 29,233 of 30,380 cells. A complementary hematite criterion can reduce geometric-baseline vetoes, but shared inversion sources can be correlated. The Phase B3 experiment uses a within-component maximum and a four-component geometric mean; see `docs/phases/p1/phase-b3/MODEL_IMPROVEMENT_REPORT.md`. Expanded logistic regression remained unstable across west-east spatial tests. Its logits and the selected geological baseline are relative rankings, not deposit probabilities. The same positive cells informed exploratory improvement, so new held-out metrics are not an independent final test.

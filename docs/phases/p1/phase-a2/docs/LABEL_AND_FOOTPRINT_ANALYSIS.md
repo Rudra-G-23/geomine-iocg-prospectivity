@@ -1,6 +1,6 @@
 # Label and footprint verification
 
-Status: VERIFIED_LOCAL, 2026-12-02. Reproduce with `OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=2 .venv/bin/python scripts/verify_phase1a_spatial.py`. The script samples 29 points in each of 31 TIFFs, without loading full rasters. Results are in `docs/phases/p1/phase-a2/data/processed/phase1a_spatial_verification.json` and `phase1a_footprint_audit.parquet`.
+Status: VERIFIED_LOCAL, 2026-12-02. Reproduce with `OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=2 .venv/bin/python scripts/verify_phase1a_spatial.py`. The script samples 29 points in each of 31 TIFFs, without loading full rasters. Results are in `data/processed/phase1a_spatial_verification.json` and `phase1a_footprint_audit.parquet`.
 
 ## Why Ernest Henry-type records disappear
 

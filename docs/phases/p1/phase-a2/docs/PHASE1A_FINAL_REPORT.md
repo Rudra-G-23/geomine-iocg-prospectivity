@@ -30,7 +30,7 @@ OMP_NUM_THREADS=1 POLARS_MAX_THREADS=2 .venv/bin/python -m geomine_iocg_prospect
 
 The stale moved allowlist path was reproduced as a FileNotFoundError and repaired. The real build completed in 33.76 seconds, peak RSS 887,640 KiB, exit 0. Nine tests pass, including valid zero/NoData, CRS roundtrip, grid alignment, label deduplication, prohibited component-map rejection and expert-table isolation. The main Parquet remains 318,057 bytes and its SHA-256 is unchanged from the previous reference run.
 
-Five IOCG_Final TIFF maps are averaged onto identical cell IDs in `docs/phases/p1/phase-a2/data/processed/phase1a_expert_comparison.parquet`, with source/role metadata in `phase1a_expert_schema.json`. These are comparison scores only, never joined into predictors or labels. Their companion coverage flags have the same boolean limitation. No predictive performance has been calculated.
+Five IOCG_Final TIFF maps are averaged onto identical cell IDs in `data/processed/phase1a_expert_comparison.parquet`, with source/role metadata in `phase1a_expert_schema.json`. These are comparison scores only, never joined into predictors or labels. Their companion coverage flags have the same boolean limitation. No predictive performance has been calculated.
 
 Fractional area coverage and full-grid distributions for all 31 candidates remain unfinished. Exact effective resolution is unknown for several parent datasets; nominal fine pixel size must not be presented as independent detail. Existing teaching notebooks were inspected but not re-executed in this verification; no notebook content changed. Raw sources and the user's prompt relocation were preserved. No commits or publication were performed.
 

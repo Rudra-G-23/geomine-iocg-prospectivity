@@ -1,0 +1,486 @@
+{
+  "status": "approved_by_reviewer_clarifications_2026-12-03",
+  "training_features": [
+    "source_s6",
+    "driver_d3",
+    "pathway_p3",
+    "trap_t1b1"
+  ],
+  "eligibility_review": "docs/phases/p1/phase-a2/others/feature_eligibility_research.json",
+  "features": [
+    {
+      "column": "source_s6",
+      "source_layer": "S6_norm_int",
+      "component": "S",
+      "eligibility": "APPROVED_CORE",
+      "aggregation": "mean",
+      "parent": "AusLAMP mantle conductivity model"
+    },
+    {
+      "column": "driver_d3",
+      "source_layer": "D3_norm_int",
+      "component": "D",
+      "eligibility": "APPROVED_CORE",
+      "aggregation": "mean",
+      "parent": "AusREM crustal seismic tomography"
+    },
+    {
+      "column": "pathway_p3",
+      "source_layer": "P3_norm_int",
+      "component": "P",
+      "eligibility": "APPROVED_CORE",
+      "aggregation": "mean",
+      "parent": "AusREM mantle Vsv gradient"
+    },
+    {
+      "column": "trap_t1b1",
+      "source_layer": "T1b1_norm_int",
+      "component": "T",
+      "eligibility": "APPROVED_CORE",
+      "aggregation": "mean",
+      "parent": "Magnetite/hematite inversion"
+    }
+  ],
+  "excluded": {
+    "P2a/P2b": "Deposit-informed buffer rationale",
+    "other_27_criteria": "Not selected: retain predeclared parsimonious four-component core; see 31-criterion research",
+    "GA_component_and_final": "comparison_only"
+  },
+  "criterion_review": [
+    {
+      "layer": "S1b_norm_int",
+      "meaning": "S1b: Evaporite-bearing rocks; no buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 5",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S1b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "S2_norm_int",
+      "meaning": "I- and A-type felsic igneous rocks; 5 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 6",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "S3a_norm_int",
+      "meaning": "S3a: Mafic-ultramafic igneous rocks (abundant); 5 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 7",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S3a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "S3b_norm_int",
+      "meaning": "S3b: Mafic-ultramafic igneous rocks (minor); 5 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 8",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S3b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "S4_norm_int",
+      "meaning": "Fe-oxide-rich (meta)sedimentary rocks incl. BIF, epigenetic ironstones, magnetic rocks, hematitic rocks",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 9",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_mapped_mineralization_or_alteration_risk"
+    },
+    {
+      "layer": "S5_norm_int",
+      "meaning": "Na- and Na-Ca regional alteration zones, affecting any host rock type including mafic igneous; (20km buffer)",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 10",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S5_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_mapped_mineralization_or_alteration_risk"
+    },
+    {
+      "layer": "S6_norm_int",
+      "meaning": "Metasomatised lithospheric mantle",
+      "parent": "AUSLAMP (Mantle)",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 11",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": true,
+      "decision": "selected_core"
+    },
+    {
+      "layer": "D1a_norm_int",
+      "meaning": "D1a: A- and high-temperature I-type felsic intrusive and volcanic rocks; 10 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 12",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D1b_norm_int",
+      "meaning": "D1b: A- and high-temp I-type felsic intrusive and volcanic rocks; 30 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 13",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D1c_norm_int",
+      "meaning": "D1c Other I-type intrusive (10 km Buffer)",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 14",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1c_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D2a_norm_int",
+      "meaning": "D2a: Mafic-ultramafic intrusive and extrusive igneous rocks (abundant); 10 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 15",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D2b_norm_int",
+      "meaning": "D2b: Mafic-ultramafic intrusive and extrusive igneous rocks (minor); 10 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 16",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D2c_norm_int",
+      "meaning": "D2c: Mafic-ultramafic intrusive and extrusive igneous rocks (abundant); 30 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 17",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2c_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D2d_norm_int",
+      "meaning": "D2d: Mafic-ultramafic intrusive and extrusive igneous rocks (minor); 30 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 18",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D2d_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "D3_norm_int",
+      "meaning": "Mafic intrusive complexes in crust and/or underplates",
+      "parent": "AusREM (Crust)",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 19",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": true,
+      "decision": "selected_core"
+    },
+    {
+      "layer": "P1_norm_int",
+      "meaning": "Faults; 2.5 km buffer",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 20",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P1_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "P2a_norm_int",
+      "meaning": "P2a: Crustal domain boundaries; 75 km buffer (hanging wall)",
+      "parent": "Major Crustal Boundaries",
+      "leakage_risk": "Workbook explicitly motivates asymmetric buffer and weighting using known IOCG deposit positions. Excluded from training pending independent redesign.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 21",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P2a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "excluded_deposit_informed_buffer"
+    },
+    {
+      "layer": "P2b_norm_int",
+      "meaning": "P2b: Crustal domain boundaries; 10 km buffer (footwall)",
+      "parent": "Major Crustal Boundaries",
+      "leakage_risk": "Workbook explicitly motivates asymmetric buffer and weighting using known IOCG deposit positions. Excluded from training pending independent redesign.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 22",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P2b_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "excluded_deposit_informed_buffer"
+    },
+    {
+      "layer": "P3_norm_int",
+      "meaning": "Lithospheric block boundary zones",
+      "parent": "AusREM (Mantle)",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 23",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": true,
+      "decision": "selected_core"
+    },
+    {
+      "layer": "P4_norm_int",
+      "meaning": "Fluid and/or melt pathways mapped by high-conductivity zones in crust",
+      "parent": "AUSLAMP (Crust)",
+      "leakage_risk": "Geophysical measurement proxy; no direct deposit-distance input documented. Original model constraints and version-specific independence unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 24",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1a_norm_int",
+      "meaning": "T1a: Pre- or syn-IOCG iron oxide-rich rocks",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 25",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1a_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_mapped_mineralization_or_alteration_risk"
+    },
+    {
+      "layer": "T1b1_norm_int",
+      "meaning": "T1b1: Magnetite-rich rocks - magnetic (>0.030 SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 26",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": true,
+      "decision": "selected_core"
+    },
+    {
+      "layer": "T1b2_norm_int",
+      "meaning": "T1b2: Magnetite-rich rocks - magnetic (0.026-0.030 SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 27",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1b3_norm_int",
+      "meaning": "T1b3: Magnetite-rich rocks - magnetic (0.022-0.026 SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 28",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1b4_norm_int",
+      "meaning": "T1b4: Magnetite-rich rocks - magnetic (0.018-0.022SI) and dense (>2.80 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 29",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1c1_norm_int",
+      "meaning": "T1c1: Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (>2.85 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 30",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c1_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1c2_norm_int",
+      "meaning": "T1c2: Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (2.84-2.85g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 31",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1c3_norm_int",
+      "meaning": "T1c3: Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (2.83-2.84 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 32",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T1c4_norm_int",
+      "meaning": "T1c4 Hematite-rich rocks - low magnetic sus. (<0.01 SI) and dense (2.82-2.83 g/cm)",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 33",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1c4_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T2_norm_int",
+      "meaning": "Spatial intersection between T1c hematite and T1b magnetite projected areas, each buffered 500 m",
+      "parent": "Magnetite/Hematite Inversions",
+      "leakage_risk": "Gravity/magnetic inversion proxy; non-unique physical interpretation and parent inversion constraints require review.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 34",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T2_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_parsimony_and_shared_parent_redundancy"
+    },
+    {
+      "layer": "T3_norm_int",
+      "meaning": "Potassic alteration (K-feldspar, biotite, sericite)",
+      "parent": "Solid Geology",
+      "leakage_risk": "Parent mapping may reflect exploration intensity; version-specific independence from deposit labels unresolved.",
+      "evidence": [
+        "data/raw/TISA_IOCG_Prospectivity/IOCG Assessment Criteria Table.xlsx sheet TISA IOCG ASSESSMENT row 35",
+        "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T3_norm_int.tif.xml",
+        "data/raw/TISA_IOCG_Prospectivity/Metadata Statement180920.docx"
+      ],
+      "input_proxy_permission": "permitted_by_reviewer_with_risk_disclosure",
+      "selected": false,
+      "decision": "not_selected_mapped_mineralization_or_alteration_risk"
+    }
+  ],
+  "selection_rationale": "Retain predeclared four physical proxies, one per component; avoid correlated alternative bands and mapped mineralization risk. Selection precedes model fitting and does not optimize held-out response."
+}

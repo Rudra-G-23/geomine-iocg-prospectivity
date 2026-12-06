@@ -10,9 +10,17 @@ data/raw/*
 # Rebuilt local Phase 1A data and private deposit audit
 data/processed/*
 !data/processed/README.md
-!data/processed/phase1a_manifest.json
-!data/processed/phase1a_schema.json
-!data/processed/*.parquet.dvc
+!data/processed/phase-1a/
+!data/processed/phase-1b/
+!data/processed/phase-b3/
+data/processed/phase-1a/*
+data/processed/phase-1b/*
+data/processed/phase-b3/*
+!data/processed/phase-1a/*.json
+!data/processed/phase-1b/*.json
+!data/processed/phase-1a/*.parquet.dvc
+!data/processed/phase-1b/*.parquet.dvc
+!data/processed/phase-b3/*.parquet.dvc
 
 
 # Byte-compiled / optimized / DLL files
@@ -238,3 +246,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Phase 1B reproducibility metadata

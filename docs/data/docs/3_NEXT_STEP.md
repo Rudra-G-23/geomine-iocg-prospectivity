@@ -1,3 +1,7 @@
+# Current checkpoint: Phase 1B review
+
+The owner authorized modelling through `.agents/prompts/p1/04-prompt-phase-b2.md`. See [scientific decisions](../../phases/p1/phase-b2/SCIENTIFIC_DECISIONS.md) and the Phase 1B report for the current handoff. Review spatial performance, zero-veto failures, sparse positives and target limitations before authorizing API, UI or analyst development. Earlier planning below is historical and does not reimpose the superseded feature/footprint gate.
+
 # GeoMine Phase 0 handoff and Phase 1 proposal
 
 Status: Phase 0.5 data access resolution and practical learning is complete as far as local evidence permits. This is an approval-gated plan, not authorisation to begin production development.

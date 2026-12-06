@@ -86,7 +86,8 @@
     "component": "S",
     "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/S6_norm_int.tif",
     "meaning": "AusLAMP mantle conductivity model criterion area mean",
-    "modelling_eligibility": "PENDING_PROVENANCE"
+    "modelling_eligibility": "OWNER_APPROVAL_PENDING",
+    "training_allowed": false
   },
   "coverage_source_s6": {
     "type": "boolean",
@@ -111,7 +112,8 @@
     "component": "D",
     "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D3_norm_int.tif",
     "meaning": "AusREM crustal seismic tomography criterion area mean",
-    "modelling_eligibility": "PENDING_PROVENANCE"
+    "modelling_eligibility": "OWNER_APPROVAL_PENDING",
+    "training_allowed": false
   },
   "coverage_driver_d3": {
     "type": "boolean",
@@ -136,7 +138,8 @@
     "component": "P",
     "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/P3_norm_int.tif",
     "meaning": "AusREM mantle Vsv gradient criterion area mean",
-    "modelling_eligibility": "PENDING_PROVENANCE"
+    "modelling_eligibility": "OWNER_APPROVAL_PENDING",
+    "training_allowed": false
   },
   "coverage_pathway_p3": {
     "type": "boolean",
@@ -161,7 +164,8 @@
     "component": "T",
     "source": "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/T1b1_norm_int.tif",
     "meaning": "Magnetite/hematite inversion criterion area mean",
-    "modelling_eligibility": "PENDING_PROVENANCE"
+    "modelling_eligibility": "OWNER_APPROVAL_PENDING",
+    "training_allowed": false
   },
   "coverage_trap_t1b1": {
     "type": "boolean",
