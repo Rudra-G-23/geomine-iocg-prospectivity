@@ -29,3 +29,8 @@ Check the following:
 The app’s Content Security Policy disallows external assets and external fetches. Dev-server HMR requests may appear when the harness is opened through Vite; the final static-server check must have only the production bundle and local data/basemap requests.
 
 API-offline UI is checked with a separate temporary API-mode build while no backend is available. Mocked adapter contract tests separately cover 404/422/500, malformed JSON, timeout and cancellation. The restored distance Parquet is now included, but a real API end-to-end test and dynamic target execution were not run in this UI-only task. No LLM or `/ask` request is made by the scripted Analyst.
+
+
+## Current release: real-map acceptance
+
+Run `python frontend/e2e/verify_map_workflows.py --stage p12 --url http://127.0.0.1:8000/ --out /tmp/geomine-real-p12` in an environment with Playwright and Chromium. This script is an additional local acceptance gate; it was not run against real serving artifacts in this handoff. See `docs/product-next/p12/RELEASE.md`.

@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
+import type View from "ol/View.js";
+import { classifyComponents, deriveLowestGrid, FULL_RANGE, requireAlignedGrid, visibleInRange, isRangeActive } from "./analysis/mapEvidence";
+import type { LowestGrid, ValueRange } from "./analysis/mapEvidence";
+import { LayerPicker, LowestLegend, RangeSummary, ScalarLegend, layerLabel } from "./analysis/MapAnalysisControls";
 import { createAdapter, isCancelled } from "./data";
 import type {
   Bounds,
+  Component,
   DataMode,
   Explanation,
   GridDataset,
@@ -52,6 +57,7 @@ import { GuidePage, ModelPage } from "./components/ModelGuide";
 import { AnalystPanel } from "./components/AnalystPanel";
 import "./styles/app.css";
 import "./styles/search.css";
+import "./styles/map-analysis.css";
 
 const LAYER_ITEMS: {
   id: Layer;
@@ -72,6 +78,7 @@ const LAYER_ITEMS: {
     description: COMPONENT_INFO[id].description + " · 0–1",
   })),
 ];
+const EMPTY_CATEGORIES = [] as const;
 const EMPTY_POINTS: PointCollection = {
   type: "FeatureCollection",
   features: [],
@@ -105,19 +112,9 @@ const initialPage = (): Page =>
 const errText = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 function targetReason(target: Target) {
-  if (COMPONENTS.some((component) => target.components[component] === null))
-    return "Read available inputs";
-  const minimum = Math.min(
-    ...COMPONENTS.map((component) => target.components[component]!),
-  );
-  return (
-    "Lowest: " +
-    COMPONENTS.filter(
-      (component) => Math.abs(target.components[component]! - minimum) < 1e-12,
-    )
-      .map((component) => COMPONENT_INFO[component].label)
-      .join(" / ")
-  );
+  const { category, weakest } = classifyComponents(target.components);
+  if (category === "missing") return "Read available inputs";
+  return "Lowest: " + weakest.map(component => COMPONENT_INFO[component].label).join(" / ");
 }
 function exportTargets(rows: Target[]) {
   const header = [
@@ -185,7 +182,8 @@ function TargetsPanel({
     [n, setN] = useState(20),
     [distance, setDistance] = useState(10),
     [spacing, setSpacing] = useState(20),
-    [formError, setFormError] = useState("");
+    [formError, setFormError] = useState(""),
+    [requested, setRequested] = useState({ distance: 10, spacing: 20 });
   const list = useMemo(
     () =>
       inView && bounds
@@ -217,6 +215,7 @@ function TargetsPanel({
       return;
     }
     setFormError("");
+    setRequested({ distance, spacing });
     onRefresh(n, distance, spacing, inView && bounds ? bounds : undefined);
   }
   return (
@@ -237,10 +236,10 @@ function TargetsPanel({
               " km from recorded deposits · at least " +
               (meta?.saved_target_rule?.spacing_km ?? 20) +
               " km apart"
-            : "Local API · current request: " +
-              distance +
+            : "Local API · latest requested: " +
+              requested.distance +
               " km exclusion · " +
-              spacing +
+              requested.spacing +
               " km spacing"}
         </p>
         <details className="target-source-note">
@@ -465,6 +464,17 @@ export default function App() {
   const [townsUnavailable, setTownsUnavailable] = useState(false);
   const [preferences, setPreferences] = useState(loadDisplayPreferences);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [workspace, setWorkspace] = useState<"explore" | "compare">("explore");
+  const [rightLayer, setRightLayer] = useState<Layer>("deposition");
+  const [rightGrid, setRightGrid] = useState<GridDataset | null>(null);
+  const [compareError, setCompareError] = useState("");
+  const [compareRenderError, setCompareRenderError] = useState("");
+  const [primaryView, setPrimaryView] = useState<View | null>(null);
+  const [range, setRange] = useState<ValueRange>(FULL_RANGE);
+  const [lowestActive, setLowestActive] = useState(false);
+  const [lowestResult, setLowestResult] = useState<LowestGrid | null>(null);
+  const [lowestError, setLowestError] = useState("");
+  const [analysisRetry, setAnalysisRetry] = useState(0);
   const [recordPoint, setRecordPoint] = useState<DepositSelection | null>(null);
   const currentGrid = useRef<GridDataset | null>(null);
   const currentMeta = useRef<Metadata | null>(null);
@@ -691,6 +701,8 @@ export default function App() {
     setLoading(true);
     setLoadError("");
     setMapReady(false);
+    setRightGrid(null);
+    setLowestResult(null);
     (async () => {
       try {
         const metadata = await adapter.getMeta(controller.signal);
@@ -795,13 +807,48 @@ export default function App() {
         setLayerLoading(false);
       })
       .catch((error) => {
-        if (!isCancelled(error)) {
+        if (!controller.signal.aborted && !isCancelled(error)) {
           setLayerError(errText(error));
           setLayerLoading(false);
         }
       });
     return () => controller.abort();
   }, [adapter, layer, loading]);
+  // Only load the second map while Compare is open. Adapter caches reuse the
+  // validated geometry; no new model run or per-cell requests are necessary.
+  useEffect(() => {
+    if (workspace !== "compare" || loading || !grid) return;
+    const controller = new AbortController();
+    setCompareError("");
+    setCompareRenderError("");
+    void adapter.getGrid(rightLayer, controller.signal).then(next => {
+      if (controller.signal.aborted) return;
+      requireAlignedGrid(grid, next);
+      setRightGrid(next);
+    }).catch(error => {
+      if (!controller.signal.aborted && !isCancelled(error)) setCompareError(errText(error));
+    });
+    return () => controller.abort();
+  }, [adapter, workspace, rightLayer, loading, grid, analysisRetry]);
+  // The four grids are already exposed by both adapters. Read serially to
+  // avoid simultaneous geometry construction on a small laptop.
+  useEffect(() => {
+    if (!lowestActive || workspace !== "explore" || loading || !grid) return;
+    const controller = new AbortController();
+    setLowestError("");
+    void (async () => {
+      const components = {} as Record<Component, GridDataset>;
+      for (const component of COMPONENTS) {
+        components[component] = await adapter.getGrid(component, controller.signal);
+        if (controller.signal.aborted) return;
+      }
+      const result = deriveLowestGrid(grid, components);
+      if (!controller.signal.aborted) setLowestResult(result);
+    })().catch(error => {
+      if (!controller.signal.aborted && !isCancelled(error)) setLowestError(errText(error));
+    });
+    return () => controller.abort();
+  }, [adapter, lowestActive, workspace, loading, grid, analysisRetry]);
   useEffect(() => {
     const controller = new AbortController();
     fetchJson<PointCollection>(
@@ -1072,10 +1119,30 @@ export default function App() {
     document.getElementById(`${next}-tab`)?.focus();
   }
   const layerItem = LAYER_ITEMS.find((item) => item.id === loadedLayer)!;
+  const comparing = workspace === "compare";
+  const categorical = !comparing && lowestActive;
+  const currentLowest = !lowestError && lowestResult?.base.geometry === grid?.geometry ? lowestResult : null;
+  const renderRight = rightGrid && rightGrid.geometry === grid?.geometry ? rightGrid : null;
+  const currentRight = !compareError && renderRight?.layer === rightLayer ? renderRight : null;
+  const visibleCount = useMemo(() => grid?.values.reduce<number>((count, value) => count + Number(visibleInRange(value, loadedLayer, range)), 0), [grid, loadedLayer, range]);
+  function activateWorkspace(next: "explore" | "compare") {
+    navigate("explore");
+    setOptionsOpen(false);
+    setWorkspace(next);
+    if (next === "compare") {
+      setLowestActive(false);
+      if (layer === rightLayer) setRightLayer(layer === "deposition" ? "source" : "deposition");
+    }
+  }
+  function pickLayer(next: Layer | "lowest") {
+    cancelTour(false);
+    if (next === "lowest") setLowestActive(true);
+    else { setLowestActive(false); setLayer(next); }
+  }
   return (
     <div
       className="app-shell"
-      data-ui-build="inspect-v3"
+      data-ui-build="product-v5-p12"
       data-map-ready-ms={readyMs ?? undefined}
     >
       <a
@@ -1093,7 +1160,7 @@ export default function App() {
       <header className="app-header">
         <button
           className="brand"
-          onClick={() => navigate("explore")}
+          onClick={() => activateWorkspace("explore")}
           aria-label="GeoMine Explorer home"
         >
           <BrandMark />
@@ -1106,11 +1173,14 @@ export default function App() {
         </div>
         <nav className="main-nav" aria-label="Main navigation">
           <button
-            aria-current={page === "explore" ? "page" : undefined}
-            onClick={() => navigate("explore")}
+            aria-current={page === "explore" && !comparing ? "page" : undefined}
+            onClick={() => activateWorkspace("explore")}
           >
             <Icon name="map" size={16} />
             Explore
+          </button>
+          <button aria-current={page === "explore" && comparing ? "page" : undefined} onClick={() => activateWorkspace("compare")} disabled={loading || !!loadError}>
+            <Icon name="grid" size={16}/> Compare
           </button>
           <button
             aria-current={page === "model" ? "page" : undefined}
@@ -1184,46 +1254,8 @@ export default function App() {
             >
               <div className="map-column">
                 <div className="layer-toolbar">
-                  <div
-                    className="layer-tabs"
-                    role="group"
-                    aria-label="Map layer"
-                  >
-                    {LAYER_ITEMS.map((item) => (
-                      <button
-                        key={item.id}
-                        aria-pressed={layer === item.id}
-                        onClick={() => {
-                          cancelTour(false);
-                          setLayer(item.id);
-                        }}
-                        title={item.description}
-                        disabled={loading}
-                      >
-                        <Icon name={item.icon} size={16} />
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                  <label className="mobile-layer-select">
-                    <span className="sr-only">Map layer</span>
-                    <select
-                      aria-label="Map layer"
-                      value={layer}
-                      onChange={(event) => {
-                        cancelTour(false);
-                        setLayer(event.target.value as Layer);
-                      }}
-                      disabled={loading}
-                    >
-                      {LAYER_ITEMS.map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {item.label}
-                        </option>
-                      ))}
-                    </select>
-                    <Icon name="chevron" size={14} />
-                  </label>
+                  {comparing ? <div className="linked-map-title"><Icon name="grid" size={17}/><strong>Linked maps</strong><span>Same location and scale</span></div> :
+                    <LayerPicker label="Map layer" value={categorical ? "lowest" : layer} allowLowest onChange={pickLayer} disabled={loading}/>}
                   <div className="map-toolbar-actions">
                     <button
                       className="toolbar-search"
@@ -1235,6 +1267,9 @@ export default function App() {
                       <span>Find a location</span>
                     </button>
                     <MapOptions
+                      range={range}
+                      onRange={setRange}
+                      categorical={categorical}
                       open={optionsOpen}
                       onOpenChange={(open) => {
                         if (open) {
@@ -1261,11 +1296,18 @@ export default function App() {
                     />
                   </div>
                 </div>
-                <div className="map-stage" aria-label="Interactive map">
+                <div className={`map-stage analysis-map-stage${comparing ? " is-comparing" : ""}`} aria-label={comparing ? "Linked comparison maps" : "Interactive map"}>
+                  <div className="analysis-map-pane">
+                    {comparing && <div className="compare-pane-header"><span className="pane-tag">A</span><LayerPicker label="Left layer" value={layer} onChange={pickLayer} disabled={loading}/></div>}
+                    <div className="analysis-map-canvas">
                   {grid && (
                     <MapView
                       grid={grid}
                       layer={loadedLayer}
+                      mapLabel={comparing ? "Left comparison map" : "Interactive geological prospectivity map"}
+                      onViewAvailable={setPrimaryView}
+                      range={categorical ? FULL_RANGE : range}
+                      lowestCategories={categorical ? currentLowest?.categories ?? EMPTY_CATEGORIES : undefined}
                       deposits={deposits}
                       positiveCells={positiveCells}
                       selectedId={selection?.cell_id}
@@ -1307,20 +1349,38 @@ export default function App() {
                       <span>All modelled cells · stored E2 results</span>
                     </div>
                   )}
-                  {layerLoading && (
+                  {layerLoading && !categorical && (
                     <div className="layer-loading" role="status">
                       <span className="spinner" />
                       Loading{" "}
                       {LAYER_ITEMS.find((item) => item.id === layer)?.label}…
                     </div>
                   )}
-                  {layerError && (
+                  {layerError && !categorical && (
                     <div className="map-message" role="alert">
                       Layer unavailable: {layerError}
                     </div>
                   )}
+                  {categorical && !currentLowest && <div className="analysis-layer-status" role={lowestError ? "alert" : "status"}>
+                    {lowestError ? <><strong>Lowest component unavailable</strong><p>{lowestError}</p><button className="button secondary" onClick={() => setAnalysisRetry(value => value + 1)}>Retry layer</button></> : <><span className="spinner"/><strong>Reading four component grids…</strong></>}
+                  </div>}
+                  {!categorical && !loading && !comparing && <RangeSummary range={range} onReset={() => setRange(FULL_RANGE)}/>}
+                    </div>
+                    {comparing && <ScalarLegend layer={loadedLayer} palette={preferences.palette} grid={grid} range={range} selection={selection}/>}
+                  </div>
+                  {comparing && <div className="analysis-map-pane compare-right">
+                    <div className="compare-pane-header"><span className="pane-tag">B</span><LayerPicker label="Right layer" value={rightLayer} onChange={next => { if (next !== "lowest") setRightLayer(next); }} disabled={loading}/></div>
+                    <div className="analysis-map-canvas">
+                      {renderRight && primaryView && <MapView key={`right-${analysisRetry}`} grid={renderRight} layer={renderRight.layer} sharedView={primaryView} mapLabel="Right comparison map" range={range} deposits={deposits} positiveCells={positiveCells} selectedId={selection?.cell_id} highlightTargets={highlightedTargets} showDeposits={showDeposits} showPositiveCells={showPositives} onSelect={onSelect} onDepositSelect={point => { void select(point.latitude, point.longitude, point.cellId, point.name, false, true, "deposit"); }} onUserInteraction={onUserMapInteraction} palette={preferences.palette} background={preferences.background} onError={setCompareRenderError}/>}
+                      {(!currentRight || !primaryView) && <div className="analysis-layer-status" role={compareError ? "alert" : "status"}>{compareError ? <><strong>Comparison layer unavailable</strong><p>{compareError}</p><button className="button secondary" onClick={() => setAnalysisRetry(value => value + 1)}>Retry layer</button></> : <><span className="spinner"/><strong>Reading {layerLabel(rightLayer)}…</strong></>}</div>}
+                      {currentRight && compareRenderError && <div className="analysis-layer-status" role="alert"><strong>Comparison map unavailable</strong><p>{compareRenderError}</p><button className="button secondary" onClick={() => setAnalysisRetry(value => value + 1)}>Retry map</button></div>}
+                    </div>
+                    <ScalarLegend layer={rightLayer} palette={preferences.palette} grid={currentRight} range={range} selection={currentRight ? selection : null}/>
+                  </div>}
+                  {comparing && <div className="compare-footer"><span>Pan or zoom either map. Select a cell to inspect the same location on both.{loadedLayer === rightLayer ? " Both maps show the same layer; choose another to compare." : loadedLayer === "score" || rightLayer === "score" ? " E2 and components have different units." : " Both component scales are 0–1."}</span><RangeSummary range={range} onReset={() => setRange(FULL_RANGE)}/></div>}
                 </div>
-                {!loading && (
+                {!loading && categorical && currentLowest && <div className="map-legend-wrap lowest-legend-wrap"><LowestLegend result={currentLowest} selection={selection}/></div>}
+                {!loading && !comparing && !categorical && (
                   <div className="map-legend-wrap">
                     <div
                       className={`map-legend${tour ? " is-touring" : ""}`}
@@ -1388,12 +1448,13 @@ export default function App() {
                           Missing
                         </span>
                       </div>
+                      {isRangeActive(range) && <p className="legend-tour-value">{visibleCount?.toLocaleString()} of {grid?.cells.length.toLocaleString()} cells shown · whole grid</p>}
                       <button
                         className="legend-tour-trigger"
                         ref={tourTrigger}
                         type="button"
                         onClick={launchTour}
-                        disabled={layerLoading || selectionLoading || !!tour}
+                        disabled={layerLoading || selectionLoading || !!tour || isRangeActive(range)}
                         aria-expanded={!!tour}
                       >
                         How to read this scale <Icon name="chevron" size={12} />
@@ -1491,7 +1552,8 @@ export default function App() {
                     onLocate={openSearch}
                     onAsk={explainSelectedCell}
                     onCandidates={() => activatePanel("targets")}
-                    activeLayer={loadedLayer}
+                    activeLayer={categorical ? "score" : loadedLayer}
+                    mapContextLabel={categorical ? "Lowest component" : comparing ? `${layerLabel(loadedLayer)} / ${layerLabel(rightLayer)} (linked)` : undefined}
                     dataMode={mode}
                     onDetailOpen={() => cancelTour(false)}
                     detailResetKey={detailResetKey}

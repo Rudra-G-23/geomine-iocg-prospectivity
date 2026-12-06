@@ -369,3 +369,31 @@ GHCR publication were not executed from this checkout.
 2026-12-06 follow-up: the requested package version is `0.0.1`; synchronized the editable
 package entry in `uv.lock` with the existing `pyproject.toml` value. `uv lock --check`,
 package metadata inspection, and `git diff --check` passed.
+
+### 2026-12-06 — P1/P2 — Map intelligence synchronization
+
+Synchronized `docs/archive/map-intelligence/GeoMine-P12-Map-Intelligence.zip`
+(sha256 `c09209534682c5ef84d0bbe704f84479a6fb54b954ba5057e911ed476e742348`) per
+`docs/archive/map-intelligence/GeoMine-P12-sync-prompt.md`. Branch `feat/map-intelligence` from `enh/ghcr`
+`57ed626` (already a worktree; nothing reset/overwritten; local source-archive backup at
+`/tmp/opencode/p12-backup-20261206T063041Z`). Extracted ZIP outside repo; compared every
+`CHANGE_MANIFEST.json` base/release sha256. Applied only relevant code/test/doc changes:
+P1 linked Compare (shared actual OpenLayers `View`, same cell, synced pan/zoom, independent layers/legends,
+visible failure+retry), P2 Lowest-component categorical grid (`frontend/src/analysis/mapEvidence.ts`,
+`MapAnalysisControls.tsx`, `map-analysis.css`, new `mapEvidence.test.ts`), inclusive visible-only normalized
+0–1 range + reset, fixes (stale `Demo`, stale aborted reads, applied vs draft candidate km, exact ties, Inspect cue),
+`data-ui-build=product-v5-p12`; added `frontend/e2e/verify_map_workflows.py` (reconciled to this branch + harness;
+`bypass_csp`, OL zoom, atomic snapshot, grounding text); docs `docs/product-next/**`, `.agents/prompts/context/geomine-p12-sync.md`.
+**No P3/P4/P34; no model/serving/E2 numeric change; no raw data/DVC-pointer/snapshot/model change; no LLM/network.**
+Reconciled `frontend/src/App.tsx` (P12 delta only; preserved local; lacks product-refinement additions — not merged),
+`README.md` (preserve local; add P12 section), `WORK_LOG.md` (preserve; append), `GOAL.md`. No removals applied.
+Local canonical data symlinked (ignored); reused `phase-b3-v1` `20261205T091553703264Z`; no re-pipeline.
+
+VERIFIED_LOCAL (fresh): `python3 geomine.py doctor` 0; `uv sync --frozen` 0; `uv lock --check` 0;
+`uv run ruff check .` 0; `uv run ruff format --check .` 0 (78); `uv run pytest -q` **117 + 7 subtests** 0;
+`uv run dvc status` up-to-date 0; `uv sync --frozen --extra data-versioning` 0;
+frontend `npm ci` 0, `npm run typecheck` 0, `npm test` **12/179** 0, `npm run build` 0, `npm run test:integration` **12/179** 0 (Node v24.18.0);
+`docker compose build app` 0; `docker compose up -d app` healthy; `/api/health`+`/api/meta`+`/` 200; model `phase-b3-v1` 30,380 `versioned_bundle`;
+real-map `frontend/e2e/verify_map_workflows.py --stage p12` PASS 0 (Playwright 1.65.3 + cached Chromium; no page errors);
+`git diff --check` clean. Full report + screenshots: `docs/product-next/local-verification/20261206T070252Z/P12_SYNC_REPORT.md`.
+Blocked/noted: product-refinement base not merged; no P34; no real before pair; no live-LLM claim; no push/merge. No remote actions.

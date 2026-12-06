@@ -155,3 +155,7 @@ Priority next work: demonstrate accepted live-provider tool calls, resolve the t
 ## Attribution
 
 Contains data from Geoscience Australia, licensed under CC BY 4.0. Local regional basemap: Natural Earth, public domain. [Data and software notices](docs/phases/p3/p3-map/sources-and-licenses.md). [AI assistance record](AI_USAGE.md). [License](LICENSE).
+
+### Current product increment: P1/P2 — Map intelligence
+
+Read [release report and QA screenshots](docs/product-next/p12/RELEASE.md) for features, scientific boundaries, verification and local acceptance.

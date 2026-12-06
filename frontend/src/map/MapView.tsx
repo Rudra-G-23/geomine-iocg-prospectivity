@@ -33,6 +33,8 @@ import type {
   Target,
 } from "../data/types";
 import { fetchJson } from "../data/http";
+import { LOWEST_COLORS, visibleInRange } from "../analysis/mapEvidence";
+import type { LowestCategory, ValueRange } from "../analysis/mapEvidence";
 import {
   DEFAULT_BACKGROUND,
   DEFAULT_PALETTE,
@@ -73,6 +75,13 @@ export interface DepositSelection {
 export interface MapViewProps {
   grid: GridDataset | null;
   layer: Layer;
+  /** A second map shares the primary map's actual OpenLayers View. */
+  sharedView?: View;
+  onViewAvailable?: (view: View) => void;
+  mapLabel?: string;
+  range?: ValueRange;
+  /** Undefined means scalar; an empty array means categorical data is pending. */
+  lowestCategories?: readonly LowestCategory[];
   palette?: PaletteId;
   background?: BackgroundId;
   deposits: PointCollection | null;
@@ -229,7 +238,10 @@ export function MapView(props: MapViewProps) {
           const index = Number(feature.getId());
           const value = current.current.grid?.values[index] ?? null;
           const palette = current.current.palette ?? DEFAULT_PALETTE;
-          const bucket = scaleBucket(value, current.current.layer);
+          const categories = current.current.lowestCategories;
+          const category = categories?.[index];
+          if (categories ? !category : !visibleInRange(value, current.current.layer, current.current.range)) return undefined;
+          const bucket = category ?? scaleBucket(value, current.current.layer);
           const shape = feature.getGeometry();
           let projectedWidth = shape
             ? projectedCellWidths.get(shape)
@@ -242,10 +254,10 @@ export function MapView(props: MapViewProps) {
           // not a fixed zoom or an assumed screen width for a 5 km grid square.
           const outlined =
             (projectedWidth ?? 0) / resolution >= CELL_OUTLINE_MIN_PX;
-          const key = `${palette}:${bucket}:${outlined}`;
+          const key = `${palette}:${category ? "lowest" : "scalar"}:${bucket}:${outlined}`;
           let style = styles.get(key);
           if (!style) {
-            const color = scaleColor(palette, value, current.current.layer);
+            const color = category ? LOWEST_COLORS[category] : scaleColor(palette, value, current.current.layer);
             style = new Style({
               fill: new Fill({ color }),
               stroke: outlined
@@ -489,7 +501,7 @@ export function MapView(props: MapViewProps) {
           towns,
           targets,
         ],
-        view: new View({
+        view: current.current.sharedView ?? new View({
           center: fromLonLat([136.2, -18.3]),
           zoom: 5.25,
           minZoom: 3.4,
@@ -519,6 +531,7 @@ export function MapView(props: MapViewProps) {
         pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       });
       mapRef.current = map;
+      current.current.onViewAvailable?.(map.getView());
       setMapInstanceId(getUid(map));
       layersRef.current = {
         land,
@@ -835,7 +848,7 @@ export function MapView(props: MapViewProps) {
       setLayerRenderMs(Math.round(performance.now() - scalarStart)),
     );
     layers.cells.changed();
-    if (!fitted.current) {
+    if (!fitted.current && !props.sharedView) {
       map
         .getView()
         .fit(transformExtent(props.grid.bounds, "EPSG:4326", "EPSG:3857"), {
@@ -844,14 +857,14 @@ export function MapView(props: MapViewProps) {
         });
       fitted.current = true;
     }
-  }, [props.grid, props.layer, ready]);
+  }, [props.grid, props.layer, props.sharedView, ready]);
 
   useEffect(() => {
     const layers = layersRef.current;
     if (!layers || !ready) return;
     // Appearance never clears/rebuilds a source or changes the view.
     layers.cells.changed();
-  }, [props.palette, ready]);
+  }, [props.palette, props.range, props.lowestCategories, ready]);
 
   useEffect(() => {
     const layers = layersRef.current;
@@ -921,6 +934,7 @@ export function MapView(props: MapViewProps) {
     const index = props.grid.cells.findIndex(
       (cell) => cell.id === props.selectedId,
     );
+    if (index < 0 || (props.lowestCategories ? !props.lowestCategories[index] : !visibleInRange(props.grid.values[index], props.layer, props.range))) return;
     const selected = layers.cells.getSource()!.getFeatureById(index);
     if (selected instanceof Feature && selected.getGeometry()) {
       const cell = props.grid.cells[index];
@@ -931,7 +945,7 @@ export function MapView(props: MapViewProps) {
         }),
       );
     }
-  }, [props.selectedId, props.grid, ready]);
+  }, [props.selectedId, props.grid, props.range, props.layer, props.lowestCategories, ready]);
 
   useEffect(() => {
     const layer = layersRef.current?.targets;
@@ -1078,6 +1092,9 @@ export function MapView(props: MapViewProps) {
       data-cell-count={props.grid?.cells.length ?? 0}
       data-map-error={failureDetail ?? undefined}
       data-renderer="OpenLayers Canvas 2D"
+      data-display-layer={props.lowestCategories ? "lowest" : props.layer}
+      data-range={props.range?.join(",") ?? "0,1"}
+      data-map-label={props.mapLabel ?? "Primary map"}
       data-rendered-feature-count={featureCount}
       data-view-center={viewState.center}
       data-view-zoom={viewState.zoom}
@@ -1101,7 +1118,7 @@ export function MapView(props: MapViewProps) {
         }}
         onPointerCancel={() => setTooltip(null)}
         onBlur={() => setTooltip(null)}
-        aria-label="Interactive geological prospectivity map. Use location search or candidates for keyboard selection. The map is north-up."
+        aria-label={`${props.mapLabel ?? "Interactive geological prospectivity map"}. Use location search or candidates for keyboard selection. The map is north-up.`}
       />
       {ready && !failure && (
         <>
