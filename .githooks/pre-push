@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+echo "Running Python tests..."
+uv run --frozen pytest -q
+
+echo "Running frontend typecheck..."
+npm --prefix frontend run typecheck
+
+echo "Running frontend tests..."
+npm --prefix frontend test

@@ -137,6 +137,16 @@ uv run ruff format --check .
 uv run ruff check .
 ```
 
+Enable the repository's local Git hooks once per checkout:
+
+```bash
+./scripts/install-git-hooks.sh
+```
+
+The pre-commit hook checks Python formatting and linting with Ruff and runs the frontend
+lint command. The pre-push hook runs the Python tests, frontend typecheck, and all frontend
+tests. A failed check stops the commit or push.
+
 If uv was installed only by the launcher, use `.venv/bin/python -m pytest -q` and `.venv/bin/python -m ruff` for the corresponding checks (Windows: `.venv/Scripts/python.exe`).
 
 For frontend development, use the Node version in `frontend/.nvmrc`, then run `npm ci`, `npm run typecheck`, `npm test`, and `npm run build` from `frontend/`. [Frontend guide](frontend/README.md). [Current verification record](docs/engineering/VERIFICATION.md).
