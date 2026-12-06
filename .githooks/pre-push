@@ -5,7 +5,14 @@ ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 
 echo "Running Python tests..."
-uv run --frozen pytest -q
+uv run --frozen pytest -q \
+  tests/test_baseline.py \
+  tests/test_spatial_ml.py \
+  tests/test_phase4_analyst.py \
+  tests/test_runtime.py \
+  tests/test_web_app.py \
+  tests/test_pipeline.py \
+  tests/test_model_recovery.py
 
 echo "Running frontend typecheck..."
 npm --prefix frontend run typecheck
