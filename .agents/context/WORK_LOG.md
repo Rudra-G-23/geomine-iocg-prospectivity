@@ -369,3 +369,63 @@ GHCR publication were not executed from this checkout.
 2026-12-06 follow-up: the requested package version is `0.0.1`; synchronized the editable
 package entry in `uv.lock` with the existing `pyproject.toml` value. `uv lock --check`,
 package metadata inspection, and `git diff --check` passed.
+
+### 2026-12-05 — P1/P2 — Map intelligence
+
+Implemented presentation/workflow changes only. E2 and serving schema preserved. Fresh: 35
+Python regression tests, 4 pure frontend assertions (Node adapter), 55 TS/TSX syntax
+transpiles, 12 browser fixture assertions. Full real-data, locked frontend and real
+OpenLayers acceptance blocked; local verification required. Evidence and limitations:
+`docs/product-next/p12/RELEASE.md`.
+
+### 2026-12-05 — P3/P4 — Explain and candidate review
+
+Implemented presentation/workflow changes only. E2 and serving schema preserved. Fresh: 35
+Python regression tests, 8 pure frontend assertions (Node adapter), 60 TS/TSX syntax
+transpiles, 22 browser fixture assertions. Full real-data, locked frontend and real
+OpenLayers acceptance blocked; local verification required. Evidence and limitations:
+`docs/product-next/p34/RELEASE.md`.
+
+### 2026-12-06 — P12+P34 sync on `feat/map-explain-candidate-review`
+
+Manually reconciled accepted P1/P2, product-refinement, P12 and P34 onto base `57ed626`; did not
+apply P34 over original Phase 4, overwrite current Docker/GHCR/organization changes, delete removed
+paths, expose secrets, or touch raw/processed/model/snapshot/DVC artifacts. Verified supplied
+archive SHA-256s `c09209534682c5ef84d0bbe704f84479a6fb54b954ba5057e911ed476e742348`
+(P12) and `85a661e6c0f76feeda9bb3aae914add5b799ca2a592ec0a043962dfb2c0820f4`
+(P34); P34 manifest base hash matches actual P12. Current `.agents/prompt/` + historical
+`.agents/prompts/` retained; current GOAL/WORK_LOG/README history retained.
+
+Reused unchanged `phase-b3-v1` / `20261205T091553703264Z`, bundle `4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477`.
+Integration fixes: OpenLayers zoom accessible names; QA-only Playwright CSP bypass + settled
+linked-camera comparison; actual-app guide invalidation restores captured range + safe restart;
+laptop check. Added `frontend/e2e/verify_p34_interactions.py`; CSP remains unchanged. No
+scientific output changed.
+
+VERIFIED_LOCAL (Python 3.13.14 / uv 0.13.6; Node v24.18.0 / npm 11.16.0; actual output in report):
+
+- `python3 geomine.py doctor`: passed; raw/workbook/build/model/Compose checks.
+- `uv sync --frozen`: passed; `uv run ruff format --check .`: 79 passed; `uv run ruff check .`: passed.
+- `uv run pytest -q`: **119 passed + 7 subtests**, 1 Starlette deprecation warning.
+- `npm ci --no-audit --no-fund`; `npm run typecheck`; `npm test`; `npm run build`; `npm run test:integration`:
+  passed; **14 files / 186 tests** twice; 339 modules; real snapshot; no lock edit.
+- `python3 geomine.py serve --port 8010` (separate unrelated 8000 container untouched); `/api/health`
+  and `/api/meta`: validated `phase-b3-v1`, **30,380 cells**, `phase-2-v1`, `versioned_bundle`.
+- Separate QA env `/tmp/opencode/geomine-p34-qa`, Playwright 1.65.3 + cached Chromium; no production
+  dependency lock. Final `verify_map_workflows.py --stage p12`: PASS; final `--stage p34`: PASS;
+  final `verify_p34_interactions.py`: all seven PASS. Actual desktop 1440x900, laptop 1024x768,
+  mobile 390x844; no overflow/page errors/external requests; no `/api/ask`.
+- P34 auto-play + reduced-motion + selection invalidation + restoration; P12/P34 range/ties/missing;
+  pin cap four/removal; one synthetic aborted canonical-detail request + Retry details; serial
+  `/api/explain`; no model data modified. No formal perf/WCAG audit.
+
+BLOCKED (not passed): `dvc` CLI absent / `uv run dvc status` cannot spawn; no DVC pointers changed.
+Docker daemon present, but final `GEOMINE_IMAGE=geomine-iocg-prospectivity:p34-review docker compose
+build app` failed on SciPy download timeout (attempt 1) and Docker Hub `docker/dockerfile` TLS timeout
+(attempt 2); no final image, no Compose up/ps, no containerized browser check, no registry/publish.
+No live-provider LLM acceptance or production scientific validation. `python` command not found;
+`python3` used. Native Node 24.18.0 vs `.nvmrc` 24.22.3 recorded. `python geomine.py` literal not run;
+`python3` launcher passed. No push/remote changes. `git diff --check` passed.
+
+Full evidence incl. changed-file decisions, invariants, screenshots, blockers and next action:
+`docs/product-next/local-verification/20261206-p34/README.md`.

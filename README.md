@@ -7,10 +7,10 @@
 ## Start with your coding agent
 
 ```text
-Follow this prompt for installation and setup: .agents/prompts/setup/00-complete-setup.md
+Follow this prompt for installation and setup: .agents/prompt/setup/00-complete-setup.md
 ```
 
-The prompt guides cloning, Docker installation checks, data acquisition, optional Ollama or API setup, pipeline execution, and opening the verified app URL. Have an existing local checkout? Use [the safe synchronization prompt](.agents/prompts/sync/01-sync-local-repository.md).
+The prompt guides cloning, Docker installation checks, data acquisition, optional Ollama or API setup, pipeline execution, and opening the verified app URL. Have an existing local checkout? Use [the safe synchronization prompt](.agents/prompt/sync/01-sync-local-repository.md).
 
 ## Run it yourself
 
@@ -155,3 +155,15 @@ Priority next work: demonstrate accepted live-provider tool calls, resolve the t
 ## Attribution
 
 Contains data from Geoscience Australia, licensed under CC BY 4.0. Local regional basemap: Natural Earth, public domain. [Data and software notices](docs/phases/p3/p3-map/sources-and-licenses.md). [AI assistance record](AI_USAGE.md). [License](LICENSE).
+
+### Product refinement and local quality checks
+
+See [product refinement and verification](docs/product-refinement/PRODUCT_REFINEMENT.md) for the Analyst workspace, provider setup, Docker audit and limitations. Enable the repository Ruff pre-commit hook with `sh scripts/install-git-hooks.sh` after reviewing any existing hooks. Use `sh scripts/audit-image.sh <image>` to measure Docker layers. For Ollama setup, read `.agents/prompts/context/ollama-local-setup.md`.
+
+### Current product increment: P1/P2 — Map intelligence
+
+Read [release report and QA screenshots](docs/product-next/p12/RELEASE.md) for features, scientific boundaries, verification and local acceptance.
+
+### Current product increment: P3/P4 — Explain and candidate review
+
+Read [release report and QA screenshots](docs/product-next/p34/RELEASE.md) for features, scientific boundaries, verification and local acceptance. Local verification evidence is recorded under `docs/product-next/local-verification/`.

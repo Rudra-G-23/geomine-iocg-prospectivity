@@ -1,9 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Icon } from "./Icon";
+import { RangeControls } from "../analysis/MapAnalysisControls";
+import type { ValueRange } from "../analysis/mapEvidence";
 import { PALETTES, scaleGradient, SCALE_OPACITY } from "../map/scales";
 import type { PaletteId, BackgroundId } from "../map/scales";
 interface Props {
   open: boolean;
+  range: ValueRange;
+  onRange: (range: ValueRange) => void;
+  categorical?: boolean;
+  rangeLocked?: boolean;
   onOpenChange: (open: boolean) => void;
   palette: PaletteId;
   background: BackgroundId;
@@ -88,7 +94,8 @@ export function MapOptions(props: Props) {
               locations.
             </p>
           </fieldset>
-          <fieldset>
+          <RangeControls range={props.range} onChange={props.onRange} disabled={props.categorical || props.rangeLocked} disabledReason={props.rangeLocked ? "The guide shows the full range; your previous filter is restored when you leave." : undefined}/>
+          <fieldset disabled={props.categorical}>
             <legend>Colour scale</legend>
             <div className="palette-choices">
               {PALETTES.map((palette) => (

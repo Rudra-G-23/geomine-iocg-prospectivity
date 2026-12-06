@@ -1,0 +1,30 @@
+  screenshot 01-explore
+  screenshot 02-inspect
+  screenshot 03-analyst
+  screenshot 04-candidates
+  screenshot 05-search
+  screenshot 06-settings-providers
+  screenshot 07-settings-data
+  screenshot 08-settings-about
+  screenshot 09-help
+  screenshot 10-model
+  screenshot 11-compare
+  PASS same shared view object in App
+  PASS simulated synchronized zoom
+  PASS same selected cell on both panes
+  PASS shared range
+  screenshot 12-range-settings
+  screenshot 13-filtered-comparison
+  screenshot 14-comparison-error
+  PASS comparison retry
+  screenshot 15-lowest-component
+  PASS six-category legend
+  PASS categorical range disabled
+  PASS range retained across categorical mode
+  PASS lowest-component retry
+  screenshot 25-mobile-explore
+  PASS mobile horizontal overflow
+  screenshot 26-mobile-compare
+  PASS mobile compare overflow
+  page errors: []
+  PASS zero page errors

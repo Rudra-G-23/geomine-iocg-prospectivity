@@ -21,7 +21,7 @@ export interface LiveAskResponse {
 export interface AnalystStatus {
   groq_configured: boolean; groq_model: string; ollama_reachable: boolean;
   ollama_model_installed: boolean; ollama_model: string; configured_provider: AnalystProvider;
-  setup_commands: string[]; live_backend: boolean;
+  setup_commands: string[]; live_backend: boolean; ollama_models?: string[];
 }
 
 export const LOCAL_ANALYST_SETUP = {
@@ -54,10 +54,16 @@ export function createLiveAnalystClient(apiBase = '/api') {
   }
   return {
     status(signal?: AbortSignal) { return call<AnalystStatus>('/analyst/status', undefined, signal, 5_000); },
-    async ask(request: LiveAskRequest, signal?: AbortSignal) {
+    async ask(request: LiveAskRequest, signal?: AbortSignal, credentials: Record<string, string> = {}) {
       // Freeze the source selection at submission time, not on response arrival.
       const payload = JSON.stringify(request);
-      const res = await call<LiveAskResponse>('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }, signal);
+      if (Object.keys(credentials).length) {
+        const destination = new URL(base, window.location.href);
+        const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(destination.hostname);
+        if (!loopback && (destination.origin !== window.location.origin || destination.protocol !== 'https:'))
+          throw new AnalystUnavailable('Session credentials may only be sent to the same-origin HTTPS or loopback API.');
+      }
+      const res = await call<LiveAskResponse>('/ask', { method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json', ...credentials }, body: payload }, signal);
       if (typeof res.answer !== 'string' || !Array.isArray(res.tool_calls) || !res.grounding || !Array.isArray(res.focus_cells)) {
         throw new AnalystUnavailable('Analyst response contract mismatch. Retry after checking the application service.');
       }

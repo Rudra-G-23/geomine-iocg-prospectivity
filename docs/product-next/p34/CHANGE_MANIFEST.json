@@ -1,0 +1,381 @@
+{
+  "base_archive": "GeoMine-P12-Map-Intelligence.zip",
+  "base_archive_sha256": "c09209534682c5ef84d0bbe704f84479a6fb54b954ba5057e911ed476e742348",
+  "release_archive": "GeoMine-P34-Explain-Candidate-Review.zip",
+  "branch_suggestion": "feat/product-p34-explain-candidates",
+  "note": "Manifest excludes itself. Removed files are review items, not automatic deletes. Preserve local modifications and data.",
+  "changes": [
+    {
+      "path": ".agents/context/GOAL.md",
+      "status": "modified",
+      "base_sha256": "c87a015ba8391caa91eef5772b49a492bafecfce2d074caed6106a27c352a1d5",
+      "release_sha256": "c87768b79886998b3c5eb85f08ee16ef945f127e146376d2916c508aa228a95e"
+    },
+    {
+      "path": ".agents/context/WORK_LOG.md",
+      "status": "modified",
+      "base_sha256": "4072ca61fdb22341053ad74d4299c56c7e2b1231b831f7b9d2b17f1bbe28b5a4",
+      "release_sha256": "55e22e5c77fc17abd667738b6c4d17afa15465e2a2fb9d283478f30547e603cc"
+    },
+    {
+      "path": ".agents/prompts/context/geomine-p34-sync.md",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "d3e892c7238f102cb8953ee698b1fc5a33d7c24a6070b2d9a6700eb2d9c0f37a"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "base_sha256": "913d35de2b62f527300d31c296fd745918a36874e6e7bfdd7c2a6ed7b3cf157d",
+      "release_sha256": "06dcec1ff9b8d10832075e08a446d32f9962a8a215cf53642288b3c88bacdd81"
+    },
+    {
+      "path": "docs/product-next/README.md",
+      "status": "modified",
+      "base_sha256": "a8f512664b9d9a281a5f1c959dd6e1976ea51f661f32db0cc6b545846b098000",
+      "release_sha256": "beb294f0f1c6cf3c823bbe2745f5e14e4a046e58e2a795a60743da7a9569d839"
+    },
+    {
+      "path": "docs/product-next/p34/RELEASE.md",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "60205c4fa4f96a005defd07c80ca2e02aa99ebd9a213db5ce8d73771bea8363c"
+    },
+    {
+      "path": "docs/product-next/p34/gallery.html",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "0f84eedcce4242cad74de81a7cf520358473e8ff6185e6eaa9a8699dd2aad2c6"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/01-explore.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "c16841ca2dc1266d62070daee322e8b26146c75ebf2b8ace4de6570c8d65da0e"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/02-inspect.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "d557fb28880d6d091916f9ac0bdef5f646fae1e7e44ef5cae95b68d1738307bf"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/03-analyst.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "fccd087a069b720962e8678675a1762fb56040482dbf170239aec03f9a46d07a"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/04-candidates.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "69a3e87392f9abce31fe63285e566f1fe16362ce54d33d19533e5890fa0f7d9e"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/05-search.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "8773ceb5a3b33b0a516acde9ee3d5cf2683c00dff49c30f5e88d638d84e7d080"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/06-settings-providers.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "ca25ca2291446a03ceb3c55198c3e07ae8f76e1c673ea11d3855791fdcb106bf"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/07-settings-data.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "aef1097bc69b66c2f4d4f5c075dd9f3ad4c955d7ee63692a715dae1cd9dd31cf"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/08-settings-about.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "f992f74b99cb659e803fe42028e4cc6fd128d8f56db9e7396b4a9a6db1f086ea"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/09-help.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "de07c124b7053c9a6bea90f0fd48ef26dbe8b9645a72ba72fba98bbc0317c108"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/10-model.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "8914a7d57f592848fbfeb94ad2cb6e40f76104c8aaf34c2546c898024edf5542"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/11-compare.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "068ce1ac8ec140c4a6c42b1c52af9d15d99d2001f5bf8fd368a5ca8b096f9f78"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/12-range-settings.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "441f4c44fff4cb25fae8e97d5e47637e03189365614f1dd239199509865f258a"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/13-filtered-comparison.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "fd5297deb873cfea52af41e57ab4cabc1dc48f844df83edf6b6a2edf5531954f"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/14-comparison-error.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "5133290f54f5cc809ec199801a15360bef70fbba2aa4453e0114469c5c8cbe39"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/15-lowest-component.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "9fa4a15e59d91f69ccacd7553ae01969d488ae9c72872a15fbf0ea007f1f46f5"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/16-guide-start.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "bcb6df170e8593f521553d391531d2cf084febe41b2553e606a394a3bae67708"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/17-guide-source.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "5570dfb931fa2c07844e7f4496ba7e7a4bcdd17a0ff2040be3daa9af4c0569a5"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/18-guide-energy.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "5fa6c07f0dbc2a098068d9c2b5de7380da8f58ef6b21b996a2ee0ce451a69c58"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/19-guide-pathway.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "2ac64ea25c7fb574515b1b0b206724aebc95869d88d0894a3e975a7db474fb02"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/20-guide-deposition.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "62814df39c8a853cd844b417f5610416702be6c916324e9ee0218f64c1924b19"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/21-guide-score.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "6458a7e584e08945781be1a8ff2d11320fae9e49c1acd416fd9c87e5dc98bcb2"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/22-pinned-candidates.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "edc88a6fa6877e9a748c0550d95c1576db5a68312dc4047a5b1978ae52ea8d23"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/23-candidate-comparison.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "6fe5fdfafbb7afc2ec643455f695b93fd6f3a8a8f8cd0bd98bd11f9b13d59107"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/24-candidate-proxies.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "2bdbaa94e895caa47691e7d59198107f90524874feadbd5dd96ef407daaa02f0"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/25-mobile-explore.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "15ab112d9b4399ef6447d3c004d77531e36feda0bdd9568929e5ef5adaf44a65"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/26-mobile-compare.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "5440e117123053df742583e5cd25dbfffc10232ef8a085fb190d8dac1b313699"
+    },
+    {
+      "path": "docs/product-next/p34/qa/after/27-mobile-guide.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "5b4e2a4b2909423d67dd022c771e8cc18d80ce65d55a414b8ebf96090068e53c"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/01-explore.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "9b8c5959335485ed7ce7f39b9ceb4751e05d0f2522f910909cf83af1897681b6"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/02-inspect.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "e78fbb78601f216bf95a41688659534f0565b0519f35931442437f4c521d50b4"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/03-analyst.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "96fe643f9e40a84bb988fa1bf7c980be1fbaf94d0f7400495efc771c1265a2fa"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/04-candidates.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "0cc758f622c04ed662ecbd0290ce0f096217cdf9c7cc2997b657fbbe4909179f"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/05-search.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "907690f84d625b513c5ad05e220dbc1c862dce4c6e9c4861598ec38aabc8ba73"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/06-settings-providers.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "766af3a2c4ba647ad3430405adb24927aea22027f4bfab94bc0d6094449676a6"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/07-settings-data.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "daf77bad3487bf228422cbd5bb23020aef901603d6ef410c972b030462e1e6ff"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/08-settings-about.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "e50c960e021326f75d588435108d6fb83822a4da40d07c2dd63dafd0587905cb"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/09-help.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "5567983eb25f705eae10253374c3a6b2d6cea0f5dce587750eefc007dcbd41c7"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/10-model.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "b23678d135ac4fe64c638f37e76af94e2932cd057b332f0151055aa2e04dc131"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/11-compare.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "9acc58ec70215a0d99b8c6b36f5a26c5a33b935ab47c4e28b9affb7a1423d43c"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/12-range-settings.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "0c99aea702506b7032e099c8e44b14d409160453ad94cf8acb3aa669137de0c0"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/13-filtered-comparison.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "b550d8dbc6e81bffac84959d6c8ab14f5544d94f96d6637604278acdf6f7ebba"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/14-comparison-error.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "e1214758b6007e366c93244307818a8236e9998c90bbf9c7c8e7e6ee9541ef31"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/15-lowest-component.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "f74899642e0f91e21c9b2b3f8925e3ae7e39884e596c0eb1c475664172f097bd"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/25-mobile-explore.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "ff4573f495c175917919d272d6da89202da84b4aafbfa16f1df755f8b53f81c3"
+    },
+    {
+      "path": "docs/product-next/p34/qa/before/26-mobile-compare.png",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "916f8ccba2b59264025227fd735e5bb4a161c6d8c9c6bc0e6d14a93bc13edc27"
+    },
+    {
+      "path": "docs/product-next/p34/qa/browser-results.txt",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "203a68de453dddc377ad1c179bcddf436a03d7c3c2a4cd19857d44f1437b6d37"
+    },
+    {
+      "path": "frontend/e2e/README.md",
+      "status": "modified",
+      "base_sha256": "0f59d7d48262eccb09b41b5366064f851c49ec009a922f322ef40ff16acf8f80",
+      "release_sha256": "ab59214c3e8a745d6c1ebef4bec78b0a254644812a99680657def4116214a8a8"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "status": "modified",
+      "base_sha256": "ba90c34ba787bdc096e154e761549532cddb116e35140cb1482d2a2146ebdde7",
+      "release_sha256": "82243f7471494ed4530c6cc59a5ae220c09507680fd8e2b5e5b46594e7a7bd5e"
+    },
+    {
+      "path": "frontend/src/analysis/CandidateComparison.tsx",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "50d2596dfb884d5035e5f2668c813a91ac4aa4d95469b7c5d9d52ea7d3556c42"
+    },
+    {
+      "path": "frontend/src/analysis/MapAnalysisControls.tsx",
+      "status": "modified",
+      "base_sha256": "8074a3fe5bf86a5b4f8c8b94d8a3b1d3811696545c9a24922492c1cd915ee27d",
+      "release_sha256": "b5ee0201a4cd18f3a1f46e9afd6deadc45f75cda0e55b8f9baa57ef0050b50e0"
+    },
+    {
+      "path": "frontend/src/analysis/MineralGuide.tsx",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "62a1476579679e7dd4b29601cad82630b6de0a2e4bbf3ef1a421e72e2305da06"
+    },
+    {
+      "path": "frontend/src/analysis/candidateEvidence.ts",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "9e4269591b593a26c6e5b4ce2541fcb62ade886db866cde4c20793dd6e6a46a5"
+    },
+    {
+      "path": "frontend/src/analysis/guideState.ts",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "37f6e0fe07f26855640064c91d95d0ab8218c3174a96ef54d386849a7841beda"
+    },
+    {
+      "path": "frontend/src/analysis/reviewEvidence.test.ts",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "6128555291e825d03dc4abff86546f9274c5217ba91038b792137df4ab20f356"
+    },
+    {
+      "path": "frontend/src/components/MapOptions.tsx",
+      "status": "modified",
+      "base_sha256": "f007397dcc177b562986dd64cb7c5a454f0eb27cdcea9dc1a0bf58930fb6cc52",
+      "release_sha256": "b70ed544a081f67ba08564d9c85aa5d53bfa7db2a4a48ec2adb041257b90d3b0"
+    },
+    {
+      "path": "frontend/src/styles/review-analysis.css",
+      "status": "added",
+      "base_sha256": null,
+      "release_sha256": "df60271a1e4e4eaf0159c90246f4dc669f3084d4efa9c706cf6308a12c0c7bb8"
+    }
+  ]
+}

@@ -137,3 +137,20 @@ When editing this section: include date, evidence paths, concise change and stat
   explicit. Docker runtime, browser rendering and live-provider acceptance remain pending
   local verification. Current authority: `docs/engineering/VERIFICATION.md`; setup and sync
   prompts are under `.agents/prompt/`. Original source bytes remain recoverable.
+
+- 2026-12-05: P1/P2 — Map intelligence extends the existing E2 product without changing the
+  scientific contract. Implementation and fixture checks complete; production/locked-build
+  verification blocked pending local checks. See `docs/product-next/p12/RELEASE.md`.
+
+- 2026-12-05: P3/P4 — Explain and candidate review extends the existing E2 product without
+  changing the scientific contract. Implementation and fixture checks complete;
+  production/locked-build verification blocked pending local checks. See
+  `docs/product-next/p34/RELEASE.md`.
+
+- 2026-12-06 P12/P34 local verification: preserved the unchanged `phase-b3-v1` /
+  `20261205T091553703264Z` serving bundle; Python, Ruff, locked frontend, snapshot integration,
+  real OpenLayers P12/P34, guide/pin/retry interactions, and production build checks passed.
+  Real guide invalidation now restores prior filter; zoom has accessible names. DVC CLI and
+  containerized Docker acceptance remain explicitly blocked, not passed; no production scientific
+  or live-provider validation is claimed. Evidence:
+  `docs/product-next/local-verification/20261206-p34/README.md`.
