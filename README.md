@@ -39,57 +39,10 @@ docker compose down
 
 On systems where Python is named `python3`, substitute `python3`. Existing raw files are reused; for manual-only input, omit `--download`. See [operations](docs/engineering/OPERATIONS.md) for provider choices, readiness, and troubleshooting.
 
-<details>
-    <summary> All about Docker </summary>
-
-
-Then restart the app from the repository root:
-
-```bash
-docker compose up -d --force-recreate app
-```
-
-A rebuild is not needed for an API-key change. If you also changed application code, use:
-
-```bash
-docker compose up --build -d
-```
-
-Check that it started:
-
-```bash
-docker compose ps
-docker compose logs --tail=100 app
-```
-
-Then reload http://localhost:8000 and check:
-
-http://localhost:8000/api/analyst/status
-
-The command expanded to:
-
-```bash
-docker stop
-```
-
-Remove its containers, local image, and Compose volumes with:
-
-```bash
-docker compose down --volumes --rmi local
-```
-
-To remove all unused Docker resources across WSL:
-
-```bash
-docker system prune -a --volumes
-```
-
-</details>
-
 ## Explore the work
 
 - [Build story, decisions, and evidence](docs/product/PROJECT_STORY.md) — the narrative for the planned GitHub Pages showcase.
-- [Validation report](REPORT.md) · [repository guide](docs/README.md) · [complete documentation audit](docs/engineering/DOCUMENTATION_AUDIT.md).
+- [Validation report](docs/product/REPORT.md) · [repository guide](docs/README.md) · [complete documentation audit](docs/engineering/DOCUMENTATION_AUDIT.md).
 - **Demo video:** recording/link still to be added. [Five-minute recording outline](docs/product/DEMO_VIDEO.md).
 - **GitHub Pages:** planned, not published by this delivery. [Publishing plan and intended URL](docs/product/SHOWCASE.md).
 
@@ -115,8 +68,7 @@ flowchart TD
 | `data/raw/`, `data/processed/`, `data/runs/` | Immutable inputs, working outputs, and build records. |
 | `models/` | Validated serving bundles and active build selection. |
 | `docs/`, `notebooks/`, `eval/` | Current guides, preserved research, learning, and analyst evaluations. |
-| `.agents/prompt/` | Current setup and safe synchronization prompts. |
-| `.agents/prompts/` | Historical phase specifications, retained for provenance. |
+| `.agents/prompts/` | Current setup, synchronization, provider context, and historical phase specifications. |
 
 Read [architecture and data flow](docs/engineering/ARCHITECTURE.md) before extending the code and [model versioning](docs/engineering/MODEL_VERSIONS.md) before publishing another ranking.
 
@@ -155,3 +107,7 @@ Priority next work: demonstrate accepted live-provider tool calls, resolve the t
 ## Attribution
 
 Contains data from Geoscience Australia, licensed under CC BY 4.0. Local regional basemap: Natural Earth, public domain. [Data and software notices](docs/phases/p3/p3-map/sources-and-licenses.md). [AI assistance record](AI_USAGE.md). [License](LICENSE).
+
+### Product refinement and local quality checks
+
+See [product refinement and verification](docs/product-refinement/PRODUCT_REFINEMENT.md) for the Analyst workspace, provider setup, Docker audit and limitations. Enable the repository Ruff pre-commit hook with `sh scripts/install-git-hooks.sh` after reviewing any existing hooks. Use `sh scripts/audit-image.sh <image>` to measure Docker layers. For Ollama setup, read [the local setup runbook](.agents/prompts/context/ollama-local-setup.md).

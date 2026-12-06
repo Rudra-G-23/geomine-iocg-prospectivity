@@ -4,7 +4,7 @@ import asyncio
 
 import httpx
 import pytest
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import ValidationError
 
 from geomine_iocg_prospectivity.analyst.coverage import describe_coverage
@@ -17,7 +17,7 @@ from geomine_iocg_prospectivity.analyst.grounding import (
 from geomine_iocg_prospectivity.analyst.orchestrator import answer_question
 from geomine_iocg_prospectivity.analyst.planning import QUESTIONS, target_args
 from geomine_iocg_prospectivity.analyst.providers import ProviderError, Settings
-from geomine_iocg_prospectivity.analyst.routes import router
+from geomine_iocg_prospectivity.analyst.routes import request_settings, router
 from geomine_iocg_prospectivity.analyst.schemas import AskRequest, CellContext, Fact, ToolCall
 
 CTX = CellContext(lat=-20.7, lon=140.5, cell_id="r-451_c175", model_version="fixture-v1")
@@ -461,3 +461,33 @@ def test_provider_native_protocol_and_json_selection(monkeypatch, name):
         assert captured[0][0].url.host == "127.0.0.1"
         assert captured[0][1]["think"] is False
         assert captured[1][1]["format"] == "json"
+
+
+def test_session_credentials_are_request_scoped(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "server-fixture")
+    monkeypatch.setenv("OLLAMA_MODEL", "server-model")
+    request = Request(
+        {
+            "type": "http",
+            "headers": [
+                (b"x-geomine-groq-key", b"session-fixture"),
+                (b"x-geomine-ollama-model", b"session-model"),
+            ],
+        }
+    )
+    groq = request_settings(request, AskRequest(question="Explain", provider="groq"))
+    assert groq.groq_key == "session-fixture" and groq.ollama_model == "server-model"
+    local = request_settings(request, AskRequest(question="Explain", provider="ollama"))
+    assert local.groq_key == "server-fixture" and local.ollama_model == "session-model"
+    plain = request_settings(request, AskRequest(question="Explain", provider="deterministic"))
+    assert plain.groq_key == "server-fixture" and plain.ollama_model == "server-model"
+    assert Settings.from_env().groq_key == "server-fixture"
+    assert Settings.from_env().ollama_model == "server-model"
+
+
+def test_session_key_format_rejected_without_echo():
+    request = Request({"type": "http", "headers": [(b"x-geomine-groq-key", b"bad key")]})
+    with pytest.raises(HTTPException) as error:
+        request_settings(request, AskRequest(question="Explain", provider="groq"))
+    assert error.value.status_code == 400
+    assert "bad key" not in error.value.detail

@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import type { DataMode } from '../data/types';
+import type { AnalystStatus, AnalystProvider } from '../analyst/liveClient';
+import { canChat, installedModels } from '../analyst/session';
+import type { AnalystSession } from '../analyst/session';
+import { AccessibleDialog } from './AccessibleDialog';
+import { Icon } from './Icon';
+
+export type SettingsSection = 'analyst' | 'data' | 'about';
+const REPO = 'https://github.com/Rudra-G-23/geomine-iocg-prospectivity';
+const SETUP_PROMPT = 'Read .agents/prompts/context/ollama-local-setup.md and follow it. Check my OS, RAM, available disk, CPU/GPU, Docker/WSL environment and existing Ollama installation/models. Recommend a small compatible model, reuse existing models, ask before installing or downloading, and verify the GeoMine API can reach it. Never expose API keys.';
+export function ProductSettings({ open, section, onSection, onClose, mode, status, refreshing, onRefresh, session, onSession, onModel, onGuide, onSource }: {
+  open: boolean; section: SettingsSection; onSection: (section: SettingsSection) => void; onClose: () => void;
+  mode: DataMode; status: AnalystStatus | null; refreshing: boolean; onRefresh: () => void;
+  session: AnalystSession; onSession: (session: AnalystSession) => void;
+  onModel: () => void; onGuide: () => void; onSource: () => void;
+}) {
+  const [copyStatus, setCopyStatus] = useState('');
+  const models = installedModels(status);
+  const patch = (values: Partial<AnalystSession>) => onSession({ ...session, ...values });
+  async function copy(value: string) {
+    try { await navigator.clipboard.writeText(value); setCopyStatus('Copied.'); }
+    catch { setCopyStatus('Clipboard unavailable. Select and copy the text manually.'); }
+  }
+  return <AccessibleDialog open={open} onClose={onClose} labelledBy="product-settings-title" className="product-settings">
+    <header className="product-settings-heading"><div><span className="section-kicker">Workspace</span><h2 id="product-settings-title">Settings</h2></div><button className="icon-button" aria-label="Close settings" onClick={onClose}><Icon name="close" /></button></header>
+    <div className="product-settings-layout">
+      <nav aria-label="Settings categories" className="product-settings-nav">
+        {([['analyst','chat','AI & providers'], ['data','data','Model & data'], ['about','info','About & help']] as const).map(([id, icon, label]) => <button key={id} type="button" aria-current={section === id ? 'page' : undefined} onClick={() => {onSection(id); setCopyStatus('');}}><Icon name={icon} size={17}/>{label}</button>)}
+      </nav>
+      <div className="product-settings-body">
+      {section === 'analyst' && <>
+        <h3>Answer provider</h3><p>Cell explanations use stored model evidence. Connect a language model for conversational questions about the project.</p>
+        <div className="settings-status-line"><span className={`connection-dot ${canChat(session,status,mode) ? 'is-ready' : ''}`}/><strong>{canChat(session,status,mode) ? 'Conversational mode enabled' : 'Evidence-only mode'}</strong><button className="button secondary" disabled={refreshing || mode !== 'api'} onClick={onRefresh}>{refreshing ? 'Checking…' : 'Refresh status'}</button></div>
+        {mode !== 'api' ? <p className="settings-notice">This snapshot is offline. Start the local API to use a language model.</p> : !status && <p className="settings-notice">Analyst API status unavailable. Check the local server, then refresh.</p>}
+        <label className="settings-field">Provider<select value={session.provider} onChange={e => patch({provider: e.target.value as AnalystProvider})}><option value="deterministic">Evidence only (no LLM)</option><option value="auto">Automatic (Groq, then Ollama)</option><option value="groq">Groq · hosted</option><option value="ollama">Ollama · local</option></select></label>
+        <section className="settings-section"><div className="settings-section-title"><h4>Groq</h4><span>{status?.groq_configured ? 'Server key configured' : session.groqKey ? 'Session key entered' : 'Not configured'}</span></div>
+          <label className="settings-field">API key (optional session override)<input type="password" autoComplete="off" spellCheck={false} value={session.groqKey} onChange={e => patch({groqKey: e.target.value})} placeholder="Enter your Groq API key" maxLength={256}/></label>
+          <div className="settings-inline"><button className="button secondary" disabled={!session.groqKey} onClick={() => patch({groqKey: ''})}>Clear key</button><button className="button secondary" disabled={mode !== 'api' || !(session.groqKey.trim() || status?.groq_configured)} onClick={() => patch({provider: 'groq'})}>Use Groq</button><a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Get a key <Icon name="external" size={13}/></a></div>
+          <details className="settings-privacy"><summary><Icon name="lock" size={14}/> Key privacy</summary><p>The session key stays in page memory until cleared or reloaded; GeoMine does not write it to local storage, files or URLs. It is sent to your API and to Groq only when hosted inference is requested. Groq also receives the relevant question and bounded evidence. Prefer localhost or HTTPS; browser/server debugging and provider policies are outside this guarantee.</p></details>
+        </section>
+        <section className="settings-section"><div className="settings-section-title"><h4>Local Ollama</h4><span>{status?.ollama_reachable ? `${models.length} model${models.length === 1 ? '' : 's'} detected` : 'Server not reachable'}</span></div>
+          <p>Detection queries the configured Ollama server, not your laptop filesystem. No model is downloaded or started without your action.</p>
+          <label className="settings-field">Installed model<select value={session.ollamaModel || status?.ollama_model || ''} onChange={e => patch({ollamaModel: e.target.value})} disabled={!models.length}><option value="">Choose a model</option>{!models.includes(session.ollamaModel || status?.ollama_model || '') && (session.ollamaModel || status?.ollama_model) && <option value={session.ollamaModel || status?.ollama_model} disabled>{session.ollamaModel || status?.ollama_model} (not installed)</option>}{models.map(model => <option key={model} value={model}>{model}</option>)}</select></label>
+          <button className="button secondary" disabled={!status?.ollama_reachable || !models.length} onClick={() => patch({provider: 'ollama', ollamaModel: models.includes(session.ollamaModel || status?.ollama_model || '') ? (session.ollamaModel || status!.ollama_model) : models[0]})}>Use installed model</button>
+          <details className="settings-setup" open={!status?.ollama_model_installed && !models.length}><summary>Set up on your computer</summary><p>For an existing Ollama installation, run the first command in a terminal if the server is not running, and the second in another terminal. Skip pulling if the model is already installed.</p><pre>ollama serve{'\n'}ollama pull qwen3:1.7b</pre><button className="button secondary" onClick={() => void copy('ollama pull qwen3:1.7b')}>Copy pull command</button><p>For a Docker-managed server, follow the repository setup prompt to choose the Compose profile and confirm connectivity. The 1.7B model is a starting point, not a hardware guarantee.</p><a href="https://ollama.com/download" target="_blank" rel="noreferrer">Official Ollama installer <Icon name="external" size={13}/></a><textarea className="settings-prompt" readOnly value={SETUP_PROMPT} aria-label="Local setup agent prompt" rows={4}/><button className="button secondary" onClick={() => void copy(SETUP_PROMPT)}>Copy setup prompt</button></details>
+        </section>
+      </>}
+      {section === 'data' && <><h3>Model and data</h3><p>Inspect the active scientific source, recorded validation and project limitations without interrupting the map workspace.</p><div className="settings-section"><h4>Connection</h4><p>{mode === 'api' ? 'Local API · no silent snapshot fallback' : 'Frozen snapshot · no live API'}</p><button className="button secondary" onClick={onSource}>Data connection details</button></div><div className="settings-section"><h4>Model evidence</h4><p>Model selection, evaluation, metrics, data lineage and caveats.</p><button className="button secondary" onClick={onModel}>Open model and data</button></div></>}
+      {section === 'about' && <><h3>GeoMine Explorer</h3><p>Explainable IOCG prospectivity exploration. A relative geological evidence ranking, not a probability of discovery.</p><div className="settings-section"><h4>Project repository</h4><a href={REPO} target="_blank" rel="noreferrer">Rudra-G-23/geomine-iocg-prospectivity <Icon name="external" size={14}/></a><p>If you found GeoMine helpful, consider starring the repository.</p></div><div className="settings-section"><h4>Learn the workspace</h4><button className="button secondary" onClick={onGuide}>Open help & guide</button></div></>}
+      <p role="status" className="settings-copy-status">{copyStatus}</p>
+      </div>
+    </div>
+  </AccessibleDialog>;
+}

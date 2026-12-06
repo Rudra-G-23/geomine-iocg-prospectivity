@@ -1,0 +1,12 @@
+#!/bin/sh
+# Validate staged Python/notebook changes with the locked Ruff version.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+# Do not check unstaged content in place of a staged commit. Require matching staged
+# Python/notebook files, then run the locked repository quality checks.
+if ! git diff --quiet -- '*.py' '*.ipynb'; then
+    printf '%s\n' 'Unstaged Python/notebook changes exist. Stage or stash them before committing.' >&2
+    exit 1
+fi
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .

@@ -369,3 +369,35 @@ GHCR publication were not executed from this checkout.
 2026-12-06 follow-up: the requested package version is `0.0.1`; synchronized the editable
 package entry in `uv.lock` with the existing `pyproject.toml` value. `uv lock --check`,
 package metadata inspection, and `git diff --check` passed.
+
+2026-12-06 product-refinement integration: branch `enh/ai-analyst-chat-interface`
+was created from `enh/ghcr`; the donor ZIP and sync prompt are preserved under
+`docs/archive/enh-analyst-chat-interface/`. The donor was extracted to a sibling temporary
+directory and merged file by file rather than copied wholesale. Newer local work was kept:
+GHCR release-tag automation, `docs/engineering/RELEASING.md`, canonical `.agents/prompts/`
+paths, the README dashboard image, and the local product report path. Added the settings and
+evidence conversation UI, session-only provider state, request-scoped credential forwarding,
+candidate-spacing explanation, Docker cache/ownership refinements, local quality scripts and
+product-refinement records. No raw data, generated bundle, model registry, notebook,
+snapshot, `.env` or donor duplicate path was committed.
+
+VERIFIED_LOCAL: `uv sync --frozen`; Ruff format/check; dataset-independent Python subset 65
+passed; full data-dependent suite 119 passed plus 7 subtests (using temporary copies of the
+existing validated artifacts and raw inputs); frontend typecheck; 178 frontend tests; `npm run test:integration`
+178 passed; production build 331 modules; `docker compose config --quiet`; app image
+`sha256:900eadb6f34d3458d72b2af3b8d4068bdcb71fe42d4cffe12e67545f63716356`
+(344,763,457 bytes). The image imported the installed package without `/app/src` or
+`PYTHONPATH` as non-root. A read-only mount of the existing bundle returned validated
+30,380 cells, model `phase-b3-v1`, run `20261205T091553703264Z`, zero cell `r-451_c175`,
+positive cell `r-332_c101` at 85.0, 20 candidates, and a grounded deterministic answer.
+Browser checks covered desktop/mobile widths, zero and positive evidence, timestamp
+disclosure, locked composer, Settings/Info, no console errors and no horizontal overflow;
+snapshot mode made zero `/api/` requests. A test Groq key stayed in the password field and
+was absent from storage, cookies, URLs and the page after reload; an invalid key returned
+HTTP 400 without echo. Evidence:
+`docs/product-refinement/qa/local-integration/README.md`.
+
+BLOCKED: no live Groq/Ollama answer, no fresh pipeline build, no GitHub Actions run and no
+GHCR publication. The worktree had no generated artifacts, so full data-dependent checks
+used the existing main-checkout bundle through temporary read-only copies/mounts, which were
+removed afterwards. These checks do not certify production hosting or scientific validity.

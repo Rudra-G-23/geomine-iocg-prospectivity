@@ -2,6 +2,14 @@ name: Reproduce data and application
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main, "feat/**", "enh/**"]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: geomine-real-data-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -35,6 +43,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: frontend
       - run: npm run typecheck
+        working-directory: frontend
+      - run: npm test
         working-directory: frontend
       - run: npm run test:integration
         working-directory: frontend
