@@ -356,3 +356,16 @@ the exporter, snapshot pipeline and snapshot tests; the exporter `--help` comman
 and `git diff --check` passed. The root export requirements file is absent. The first
 validation attempt hit the sandbox's read-only default uv cache and was rerun successfully
 with the temporary project-specific cache.
+
+2026-12-06 development version and GHCR workflow readiness: changed the package version
+from `0.1.0` to `0.1.0.dev0` in `pyproject.toml` and `uv.lock`. Added `attestations: write`
+and `id-token: write` to the manual GHCR container job because it enables BuildKit
+provenance and SBOM attestations. No image was published.
+
+VERIFIED_LOCAL: `UV_CACHE_DIR=/tmp/geomine-uv-cache uv lock --check` passed; installed
+package metadata reports `0.1.0.dev0`; and `git diff --check` passed. GitHub Actions and
+GHCR publication were not executed from this checkout.
+
+2026-12-06 follow-up: the requested package version is `0.0.1`; synchronized the editable
+package entry in `uv.lock` with the existing `pyproject.toml` value. `uv lock --check`,
+package metadata inspection, and `git diff --check` passed.
