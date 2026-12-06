@@ -1,0 +1,52 @@
+name: Deploy GeoMine reviewer showcase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'showcase/site/**'
+      - 'showcase/tools/check_static.py'
+      - '.github/workflows/pages-showcase.yml'
+  pull_request:
+    paths:
+      - 'showcase/site/**'
+      - 'showcase/tools/check_static.py'
+      - '.github/workflows/pages-showcase.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check static site
+        run: python3 showcase/tools/check_static.py
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: geomine-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload only the public static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: showcase/site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

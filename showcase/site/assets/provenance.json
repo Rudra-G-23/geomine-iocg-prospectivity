@@ -1,0 +1,190 @@
+{
+  "source_snapshot": "uploaded geomine-ghcr-for-website.zip",
+  "recorded_run": {
+    "status": "ok",
+    "dataset_status": "validated",
+    "cells": 30380,
+    "selected_model_version": "phase-b3-v1",
+    "api_version": "phase-2-v1",
+    "run_id": "20261205T091553703264Z",
+    "bundle_sha256": "4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477",
+    "artifact_source": "versioned_bundle"
+  },
+  "analyst_record": "eval/phase4_results/20261205T063535933002Z-deterministic",
+  "sources": {
+    "docs/engineering/local-sync/20261205T091428Z/browser-map.png": {
+      "sha256": "b4f5c47ab3b04a27d68265b254feba3e276943b565936621ede5c3fc20cb1b26",
+      "bytes": 273308
+    },
+    "docs/engineering/local-sync/20261205T091428Z/browser-target-selected.png": {
+      "sha256": "abab47a7a85754104414722db6b364eeef0ee53aba7bcee58f12f42193022f83",
+      "bytes": 243553
+    },
+    "docs/engineering/local-sync/20261205T091428Z/browser-cell-evidence.png": {
+      "sha256": "f406776304d64f1d1926f0e0ba2904185b9ecedaf9fcd12c31d3c3247c4e07c6",
+      "bytes": 241965
+    },
+    "docs/engineering/local-sync/20261205T091428Z/browser-cloncurry.png": {
+      "sha256": "23605402f2fcd56b5c1eac8e6de9e5a173141e1270fb0c29d38d30498a11e2c0",
+      "bytes": 264551
+    },
+    "docs/engineering/local-sync/20261205T091428Z/browser-analyst.png": {
+      "sha256": "d26dea9df036c4bc047ca6dd964dd54b36bedb7c96b8000715c70586387aebcd",
+      "bytes": 248298
+    },
+    "docs/phases/p1/phase-b3/figures/selected_baseline_map.png": {
+      "sha256": "cf33c84d3272dd369279f3d64b9aa8063f32595c06fe44d7606ad40f31c91116",
+      "bytes": 182498
+    },
+    "docs/phases/p1/phase-b3/figures/success_curves.png": {
+      "sha256": "8bf75b58d333e15ed8924c4650cf5e7d750508f9714e659be1f6114fd9f9abf1",
+      "bytes": 119820
+    },
+    "docs/phases/p1/phase-b2/figures/footprint_deposit_subtypes.png": {
+      "sha256": "9525ca829c8f4111db94c5aec5c4d6dfbc1e8d94f234dab6484c7e25aba9b65e",
+      "bytes": 76878
+    },
+    "README.md": {
+      "sha256": "7702b97f980ea052d62d1ecd6bfcb6219c8921e59ee205104f06b15d9a75c0c4",
+      "bytes": 7859
+    },
+    "docs/product/PROJECT_STORY.md": {
+      "sha256": "50ad47b573c33a04340aec6024902b9890e3427c5a8d325145dd50324da06ec0",
+      "bytes": 4669
+    },
+    "docs/product/REPORT.md": {
+      "sha256": "fed87eb5a1af39478c526d161b697bbb91d0ede8df575ba359ed3533622261d3",
+      "bytes": 7754
+    },
+    "docs/engineering/VERIFICATION.md": {
+      "sha256": "37717e2caf8bf9b323ff488905f89129edc5dee7af6d125337054fa7495d53f2",
+      "bytes": 12608
+    },
+    "docs/engineering/local-sync/20261205T091428Z/SYNC_REPORT.md": {
+      "sha256": "b12844d6657c097d15ffc790c1afa65613a7da5d169bc4473cfa62020bd1ba54",
+      "bytes": 14460
+    },
+    "docs/phases/p1/phase-b2/SCIENTIFIC_DECISIONS.md": {
+      "sha256": "af4c6847a133880ed6dfe761859ea46b0dc6d1195d381c46c7b23d3a4758d05f",
+      "bytes": 964
+    },
+    "docs/phases/p1/phase-b3/MODEL_IMPROVEMENT_REPORT.md": {
+      "sha256": "8c348e8b06762136fe45ccb778e988c0237f2bebc4a95fd0c39693dee01c85f9",
+      "bytes": 5175
+    },
+    "docs/phases/p1/phase-b3/MODEL_SELECTION.md": {
+      "sha256": "1806b21dde3eca4147e7280b0d8ce3e4aa5f9a61de983bb3f794b48f1b9e84b8",
+      "bytes": 1103
+    },
+    "docs/phases/p3/p3-analyst/PHASE4_TEST_REPORT.md": {
+      "sha256": "1f4804a11a95a075c9a78a23ee8e30348526ae9640e69b1cfd28095be518e90d",
+      "bytes": 3448
+    },
+    "deploy/README.md": {
+      "sha256": "6816e0daf70321b8d790dd3d8314535b61547cd6a9ab49b90bbcd6dd94bde6e6",
+      "bytes": 6424
+    },
+    "compose.registry.yaml": {
+      "sha256": "166cb5117e663809f4e3f25236fb699662748072e607b2a05cdf6eb727fd3260",
+      "bytes": 279
+    },
+    "docs/phases/p3/p3-map/sources-and-licenses.md": {
+      "sha256": "b5ebb87e54e60034d597e1bd32428a55976c08c4e445cb871fb9a2b6310aeebf",
+      "bytes": 7697
+    },
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/health.json": {
+      "sha256": "eb5cd1d7f4c08087f2d9234b3036f679415512cd8f5e2014d147632864a798ba",
+      "bytes": 312
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/meta.json": {
+      "sha256": "e77e1cc746ef677d0179dc71467b4c5ec523f35ce33d336a74ada1798f909a72",
+      "bytes": 6401
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/targets.json": {
+      "sha256": "e51213928969afa5156a1650227d144551df22af4721a887d6088e420ec82306",
+      "bytes": 3894
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/explain_cloncurry.json": {
+      "sha256": "7a3a89a2caceb420a17f2f7d02959feab1081b04ceb3f75cc36c2d4480e637e3",
+      "bytes": 3763
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/explain_tennant.json": {
+      "sha256": "f3d6b713bde4d3d5ccb3bf9d8e9268942fd8f389d7d7673bb4750ab138835cae",
+      "bytes": 3767
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/layers_score.json": {
+      "sha256": "6e938448ab4a8fd3430fefa8dd0be1216356f57177973f10c2630468d4cc21e4",
+      "bytes": 1417336
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/layers_source.json": {
+      "sha256": "000c8ac60905360b3837d920fbc945050cac671ee8f0fc5fa06d903d37086ce7",
+      "bytes": 1452416
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/layers_energy.json": {
+      "sha256": "a5ffd45905a83a7ed81fbbe6a4e064ccfe8e7d32d7331b1bac8e4762e9bb8ebb",
+      "bytes": 1508641
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/layers_pathway.json": {
+      "sha256": "36ab03557a9dd196f2a1d8c389c16e908871651bb205188302339c62007ab364",
+      "bytes": 1484043
+    },
+    "docs/engineering/local-sync/20261205T091428Z/http/layers_deposition.json": {
+      "sha256": "813b5fdf5f5b10eb9826936849c2c54ef1ee268b85268b63834f486fee7be0a8",
+      "bytes": 1425411
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q01.json": {
+      "sha256": "f14431b55e48414229183fc4db3a8c887fa820b65ecedba9a01ed0e7b016a32b",
+      "bytes": 6115
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q02.json": {
+      "sha256": "6f4786e3792a4174e188264e02d573241822dc135eb27d6c42777fa909f1a59d",
+      "bytes": 12687
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q03.json": {
+      "sha256": "0dd27187d306f0543b5b246214a9836fcf663fd2a7dbe5d40b0159f088398c12",
+      "bytes": 3680
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q04.json": {
+      "sha256": "1bcb8bfe5f02b46ce29808e8d317cba14f20119553b3d43281f55877f88bbdf5",
+      "bytes": 5725
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q05.json": {
+      "sha256": "c681b2c4447ca4da1ee7227e7b31863a57b6f048967ebad28eb0b1e0a383beb5",
+      "bytes": 4743
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q06.json": {
+      "sha256": "94211f85fa9a6eda7364691165439bc81f824bfc4c32e737a7ccfcbd6b078021",
+      "bytes": 1760
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q07.json": {
+      "sha256": "c68350dc3975ee02620109e889485bdb339106f48c7bb8939198fa96df74f476",
+      "bytes": 1603
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q08.json": {
+      "sha256": "e71addb4000ec6d4531e96162f8a7c74a5db5c5f77e8ac06d8db0670ca71e01b",
+      "bytes": 4867
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q09.json": {
+      "sha256": "43a89b4a7cb52ed232458f52fd9f035162cc3e06a78e1c1ca76075d36317f873",
+      "bytes": 5807
+    },
+    "eval/phase4_results/20261205T063535933002Z-deterministic/q10.json": {
+      "sha256": "f4b50cadb51d3196758de0a16a03579df782fb069f5d4ac0825c1283c6340b40",
+      "bytes": 1922
+    },
+    "docs/phases/p1/phase-b3/results/metrics.csv": {
+      "sha256": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+      "bytes": 954
+    }
+  },
+  "derivations": {
+    "layer PNGs": "One pixel per recorded EPSG:3577 cell, fixed palette, north-up. Transparent outside recorded footprint; no interpolation.",
+    "screenshots": "Resized if needed and encoded as WebP from exact recorded Chromium captures.",
+    "data.js": "Selected recorded HTTP records and historical deterministic transcripts; original numeric values retained.",
+    "metrics": "Exact historical CSV records; display rounding only."
+  }
+}
