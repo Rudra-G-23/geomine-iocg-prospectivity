@@ -1,0 +1,73 @@
+{
+  "bundle": "./assets/index-DKVCdDeN.js",
+  "steps": [
+    {
+      "action": "open",
+      "focus": {
+        "id": "location-query",
+        "insideModal": true,
+        "label": null,
+        "tag": "INPUT",
+        "text": ""
+      }
+    },
+    {
+      "action": "Tab from search",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": null,
+        "tag": "SUMMARY",
+        "text": "Enter coordinates "
+      }
+    },
+    {
+      "action": "Tab wraps last to first",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": "Close location search",
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "action": "Shift+Tab wraps first to last",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": null,
+        "tag": "SUMMARY",
+        "text": "Enter coordinates "
+      }
+    },
+    {
+      "action": "Expanded coordinates Tab wraps last to first",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": "Close location search",
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "action": "Expanded coordinates Shift+Tab wraps first to last",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": null,
+        "tag": "BUTTON",
+        "text": "Inspect coordinates"
+      }
+    }
+  ],
+  "afterEscape": {
+    "id": "",
+    "insideModal": false,
+    "label": "Find a location",
+    "tag": "BUTTON",
+    "text": "Find a location"
+  },
+  "openModalAfterEscape": 0
+}

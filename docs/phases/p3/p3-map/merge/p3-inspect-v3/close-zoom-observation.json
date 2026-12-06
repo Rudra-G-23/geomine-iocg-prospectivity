@@ -1,0 +1,120 @@
+{
+  "url": "http://127.0.0.1:4173/after/index.html?cell=r-335_c41",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "document": {
+    "clientWidth": 1440,
+    "scrollWidth": 1440
+  },
+  "map": {
+    "palette": "viridis",
+    "background": "light",
+    "scaleOpacity": "1",
+    "cellOutlineMinPx": "12",
+    "selectionStyle": "outline-only",
+    "selectionLocator": "false",
+    "selectionScreenPx": "33.746",
+    "mapInstanceId": "79",
+    "viewProjectedCenter": "14908313.141261905,-1772624.8155443976",
+    "viewResolution": "152.87405657035254",
+    "trueScale": "20 km",
+    "ready": "true",
+    "cellCount": "30380",
+    "renderer": "OpenLayers Canvas 2D",
+    "renderedFeatureCount": "30380",
+    "viewCenter": "133.923656,-15.722638",
+    "viewZoom": "10.0000",
+    "viewBounds": "133.330394,-16.250708,134.516917,-15.193194",
+    "targetFitRequest": "0",
+    "moving": "false",
+    "reducedMotion": "false",
+    "selectedId": "r-335_c41",
+    "layerRenderMs": "476"
+  },
+  "app": {
+    "uiBuild": "inspect-v3",
+    "mapReadyMs": "2446"
+  },
+  "resourceCount": 12,
+  "externalResources": [],
+  "failedResources": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4173/after/assets/index-BYrtJZwF.js",
+      "status": 200,
+      "duration": 24.199999999254942,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/assets/index-DxFTbhPZ.css",
+      "status": 200,
+      "duration": 20,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/snapshot/metadata.json",
+      "status": 200,
+      "duration": 10.5,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/basemap/towns.geojson",
+      "status": 200,
+      "duration": 9.899999998509884,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/snapshot/grid.json",
+      "status": 200,
+      "duration": 19.5,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/snapshot/deposits.geojson",
+      "status": 200,
+      "duration": 11.800000000745058,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/snapshot/targets.json",
+      "status": 200,
+      "duration": 12.300000000745058,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/snapshot/explanations/r-34_c4.json",
+      "status": 200,
+      "duration": 12.800000000745058,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/basemap/land.geojson",
+      "status": 200,
+      "duration": 13.800000000745058,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/basemap/coastline.geojson",
+      "status": 200,
+      "duration": 13.800000000745058,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/basemap/boundaries.geojson",
+      "status": 200,
+      "duration": 14.100000001490116,
+      "bytes": 300
+    },
+    {
+      "url": "http://127.0.0.1:4173/after/basemap/towns.geojson",
+      "status": 200,
+      "duration": 15.300000000745058,
+      "bytes": 300
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "cores": 9,
+  "deviceMemoryGB": 8
+}

@@ -1,0 +1,66 @@
+{
+  "status": "VERIFIED_LOCAL",
+  "snapshot_generated_at": "2026-12-04T10:40:30Z",
+  "source_revision": "ebf2b1b2e71d10de85ab1a34b2af1a8283129d58",
+  "input_hashes": {
+    "data/processed/phase-b3/phase_b3_cells.parquet": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
+    "data/processed/phase-1b/phase1b_deposit_audit.parquet": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52",
+    "docs/phases/p1/phase-b3/feature_config_v1.json": "0fd994b7f18ae30198c7547a4b120d6c329a48688fddd7ff998ccd62c9ffdc75",
+    "docs/phases/p1/phase-b3/results/manifest.json": "2ca454e92249c027e82dd5109b265e0b7be1f965a39e09635949c77c870f6868",
+    "docs/phases/p1/phase-b3/results/metrics.csv": "9822220335186e83e60ccb815e738146f759948c4fcebe32200d2181810ab449",
+    "docs/phases/p1/phase-b3/results/greenfield_targets.csv": "72af0c528206383effb6a70da5b29ea6445af92f5d185fb234920d4d04068fb4",
+    "data/processed/phase-1b/phase1b_manifest.json": "dc73f725e4f8881e7cd3c9bb138c0434821396420f989be06fd69582ca2aa1ba"
+  },
+  "python_tests": {
+    "command": "python -m pytest -q tests/test_snapshot.py",
+    "passed": 20,
+    "duration_seconds": 3.23,
+    "coverage": [
+      "all 30,380 exported grid values exactly match Parquet",
+      "all 30,380 exported explanations equal canonical explain_cell",
+      "checksums, counts and model version",
+      "actual deposit overlay and saved target compatibility",
+      "Cloncurry and Tennant Creek acceptance points",
+      "projected centers/corners and negative grid boundaries",
+      "corrupted Parquet/hash and altered scores/components/percentiles rejected",
+      "missing criterion remains distinct from valid zero"
+    ]
+  },
+  "canonical_sources": {
+    "count": 4,
+    "byte_identical_to_reviewed_source_archive": true,
+    "files": [
+      "__init__.py",
+      "explanation.py",
+      "phase1b_dataset.py",
+      "serving_contract.py"
+    ]
+  },
+  "clean_regeneration": {
+    "status": "PASS",
+    "method": "New independent package copy, no original source imports or paths; existing pinned Python environment reused. Explicit same timestamp.",
+    "matching_output_files": 344,
+    "all_manifest_fields_equal": true,
+    "wall_seconds": 4.576
+  },
+  "geometry": {
+    "transform_tolerance_m": 0.01,
+    "display_edge_tolerance_m": 1.0,
+    "max_mercator_chord_midpoint_error_in_analysis_m": 0.2386430567938684,
+    "tested_unique_edges": 61122
+  },
+  "export_measurement": {
+    "python": "3.12.16",
+    "whole_process_wall_seconds": 4.554,
+    "peak_rss_kib": 411348,
+    "environment": "Linux execution container",
+    "method": "time.perf_counter around one subprocess; resource.getrusage(RUSAGE_CHILDREN)",
+    "limitation": "Single run in this environment, not a guarantee for the owner laptop"
+  },
+  "limitations": [
+    "Full live API startup not validated: complete deposit-distance Parquet is absent.",
+    "Saved distances inherited from verified source CSV; not independently recomputed from all workbook deposits.",
+    "Original repository 43-test historical suite was not rerun by this exporter workstream.",
+    "Final frontend and browser checks are separate."
+  ]
+}

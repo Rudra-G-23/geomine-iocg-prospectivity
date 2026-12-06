@@ -1,0 +1,254 @@
+{
+  "request": {
+    "question": "Show the five best targets at least 10 km from any known deposit.",
+    "scenario": "targets",
+    "provider": "deterministic",
+    "request_id": "q02",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q02",
+    "status": "ok",
+    "answer": "Returned 5 of 5 requested positive-score targets, at least 10.0 km from known workbook deposits and spaced by at least 20.0 km.\n\n1) r-332_c101: latitude -15.51547, longitude 136.69796; score 84.97 out of 100; nearest known workbook deposit 118.71 km. Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by Solid Geology source proxy (source_s2). Deposition is 0.929, set by Magnetite/hematite inversion T1c4 (trap_t1c4). Energy is 0.561, set by AusREM crustal tomography (driver_d3).\n\n2) r-443_c170: latitude -20.36837, longitude 140.21484; score 82.93 out of 100; nearest known workbook deposit 14.08 km. Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.473, set by AusREM crustal tomography (driver_d3).\n\n3) r-434_c136: latitude -20.05288, longitude 138.55769; score 81.56 out of 100; nearest known workbook deposit 35.06 km. Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.966, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3).\n\n4) r-430_c136: latitude -19.87327, longitude 138.54785; score 81.42 out of 100; nearest known workbook deposit 46.17 km. Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.960, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3).\n\n5) r-450_c170: latitude -20.68208, longitude 140.23655; score 81.41 out of 100; nearest known workbook deposit 13.11 km. Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.439, set by AusREM crustal tomography (driver_d3).\n\nTargets are exploration priorities, not verified discoveries. Distances are measured from cell centres.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": "targets",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "targets",
+        "arguments": {
+          "n": 5,
+          "min_km_from_known": 10.0,
+          "spacing_km": 20.0
+        },
+        "result": {
+          "targets": [
+            {
+              "rank": 1,
+              "cell_id": "r-332_c101",
+              "latitude": -15.515469844614776,
+              "longitude": 136.69796481026577,
+              "score": 84.97128837263645,
+              "nearest_known_deposit_km": 118.70991425887999,
+              "geological_reason": "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by Solid Geology source proxy (source_s2). Deposition is 0.929, set by Magnetite/hematite inversion T1c4 (trap_t1c4). Energy is 0.561, set by AusREM crustal tomography (driver_d3).",
+              "model_version": "phase-b3-v1"
+            },
+            {
+              "rank": 2,
+              "cell_id": "r-443_c170",
+              "latitude": -20.368368284652565,
+              "longitude": 140.21483722905091,
+              "score": 82.93069121633896,
+              "nearest_known_deposit_km": 14.078478677264695,
+              "geological_reason": "Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.473, set by AusREM crustal tomography (driver_d3).",
+              "model_version": "phase-b3-v1"
+            },
+            {
+              "rank": 3,
+              "cell_id": "r-434_c136",
+              "latitude": -20.052878644216644,
+              "longitude": 138.55769315311252,
+              "score": 81.55507247592371,
+              "nearest_known_deposit_km": 35.06044162478484,
+              "geological_reason": "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.966, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3).",
+              "model_version": "phase-b3-v1"
+            },
+            {
+              "rank": 4,
+              "cell_id": "r-430_c136",
+              "latitude": -19.8732664076403,
+              "longitude": 138.54785268119616,
+              "score": 81.42063258282406,
+              "nearest_known_deposit_km": 46.174398157374966,
+              "geological_reason": "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.960, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3).",
+              "model_version": "phase-b3-v1"
+            },
+            {
+              "rank": 5,
+              "cell_id": "r-450_c170",
+              "latitude": -20.682082308457527,
+              "longitude": 140.23655110133402,
+              "score": 81.41138414730996,
+              "nearest_known_deposit_km": 13.106523635596684,
+              "geological_reason": "Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.439, set by AusREM crustal tomography (driver_d3).",
+              "model_version": "phase-b3-v1"
+            }
+          ],
+          "returned_count": 5,
+          "requested_count": 5,
+          "min_km_from_known": 10.0,
+          "spacing_km": 20.0,
+          "score_scale_max": 100,
+          "distance_definition": "cell centroid to nearest coordinate-valid deposit in supplied workbook"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "Returned 5 of 5 requested positive-score targets, at least 10.0 km from known workbook deposits and spaced by at least 20.0 km.",
+        "tool_id": "t1",
+        "fields": [
+          "returned_count",
+          "requested_count",
+          "min_km_from_known",
+          "spacing_km"
+        ],
+        "required": true
+      },
+      {
+        "id": "f2",
+        "text": "1) r-332_c101: latitude -15.51547, longitude 136.69796; score 84.97 out of 100; nearest known workbook deposit 118.71 km. Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by Solid Geology source proxy (source_s2). Deposition is 0.929, set by Magnetite/hematite inversion T1c4 (trap_t1c4). Energy is 0.561, set by AusREM crustal tomography (driver_d3).",
+        "tool_id": "t1",
+        "fields": [
+          "targets.0.rank",
+          "targets.0.cell_id",
+          "targets.0.latitude",
+          "targets.0.longitude",
+          "targets.0.score",
+          "score_scale_max",
+          "targets.0.nearest_known_deposit_km",
+          "targets.0.geological_reason"
+        ],
+        "required": true
+      },
+      {
+        "id": "f3",
+        "text": "2) r-443_c170: latitude -20.36837, longitude 140.21484; score 82.93 out of 100; nearest known workbook deposit 14.08 km. Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.473, set by AusREM crustal tomography (driver_d3).",
+        "tool_id": "t1",
+        "fields": [
+          "targets.1.rank",
+          "targets.1.cell_id",
+          "targets.1.latitude",
+          "targets.1.longitude",
+          "targets.1.score",
+          "score_scale_max",
+          "targets.1.nearest_known_deposit_km",
+          "targets.1.geological_reason"
+        ],
+        "required": true
+      },
+      {
+        "id": "f4",
+        "text": "3) r-434_c136: latitude -20.05288, longitude 138.55769; score 81.56 out of 100; nearest known workbook deposit 35.06 km. Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.966, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3).",
+        "tool_id": "t1",
+        "fields": [
+          "targets.2.rank",
+          "targets.2.cell_id",
+          "targets.2.latitude",
+          "targets.2.longitude",
+          "targets.2.score",
+          "score_scale_max",
+          "targets.2.nearest_known_deposit_km",
+          "targets.2.geological_reason"
+        ],
+        "required": true
+      },
+      {
+        "id": "f5",
+        "text": "4) r-430_c136: latitude -19.87327, longitude 138.54785; score 81.42 out of 100; nearest known workbook deposit 46.17 km. Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Deposition is 0.960, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Energy is 0.458, set by AusREM crustal tomography (driver_d3).",
+        "tool_id": "t1",
+        "fields": [
+          "targets.3.rank",
+          "targets.3.cell_id",
+          "targets.3.latitude",
+          "targets.3.longitude",
+          "targets.3.score",
+          "score_scale_max",
+          "targets.3.nearest_known_deposit_km",
+          "targets.3.geological_reason"
+        ],
+        "required": true
+      },
+      {
+        "id": "f6",
+        "text": "5) r-450_c170: latitude -20.68208, longitude 140.23655; score 81.41 out of 100; nearest known workbook deposit 13.11 km. Deposition is 1.000, set by Magnetite/hematite inversion T1b1 (trap_t1b1). Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4). Source is 1.000, set by AusLAMP mantle conductivity (source_s6). Energy is 0.439, set by AusREM crustal tomography (driver_d3).",
+        "tool_id": "t1",
+        "fields": [
+          "targets.4.rank",
+          "targets.4.cell_id",
+          "targets.4.latitude",
+          "targets.4.longitude",
+          "targets.4.score",
+          "score_scale_max",
+          "targets.4.nearest_known_deposit_km",
+          "targets.4.geological_reason"
+        ],
+        "required": true
+      },
+      {
+        "id": "f7",
+        "text": "Targets are exploration priorities, not verified discoveries. Distances are measured from cell centres.",
+        "tool_id": "t1",
+        "fields": [
+          "distance_definition"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 54,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [
+      {
+        "lat": -15.515469844614776,
+        "lon": 136.69796481026577,
+        "cell_id": "r-332_c101",
+        "model_version": "phase-b3-v1"
+      },
+      {
+        "lat": -20.368368284652565,
+        "lon": 140.21483722905091,
+        "cell_id": "r-443_c170",
+        "model_version": "phase-b3-v1"
+      },
+      {
+        "lat": -20.052878644216644,
+        "lon": 138.55769315311252,
+        "cell_id": "r-434_c136",
+        "model_version": "phase-b3-v1"
+      },
+      {
+        "lat": -19.8732664076403,
+        "lon": 138.54785268119616,
+        "cell_id": "r-430_c136",
+        "model_version": "phase-b3-v1"
+      },
+      {
+        "lat": -20.682082308457527,
+        "lon": 140.23655110133402,
+        "cell_id": "r-450_c170",
+        "model_version": "phase-b3-v1"
+      }
+    ],
+    "limitation": "Verified API answer without a language model. Configure GROQ_API_KEY, or start Ollama and install qwen3:1.7b; select the local provider. No paid service is required."
+  },
+  "evaluation": {
+    "question_id": 2,
+    "intent": "targets",
+    "verdict": "PASS",
+    "reason": "Required evidence and response checks satisfied",
+    "requested_provider": "deterministic",
+    "actual_provider": "deterministic",
+    "provider_status": "used",
+    "seconds": 0.232,
+    "grounding_passed": true
+  }
+}

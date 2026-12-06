@@ -1,0 +1,207 @@
+{
+  "capture": "Actual production application in native CSS-size iframe. Unscaled JPEG screenshots; QA header cropped. No generated imagery or image reconstruction.",
+  "images": [
+    {
+      "file": "after-analyst-answer.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 137092
+    },
+    {
+      "file": "after-analyst-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 43229
+    },
+    {
+      "file": "after-analyst.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 118073
+    },
+    {
+      "file": "after-api-unavailable.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 33061
+    },
+    {
+      "file": "after-candidates.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 123346
+    },
+    {
+      "file": "after-deposit-inspector.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 122683
+    },
+    {
+      "file": "after-desktop-first-use.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 89500
+    },
+    {
+      "file": "after-desktop.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 133264
+    },
+    {
+      "file": "after-help.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 79983
+    },
+    {
+      "file": "after-inspector-cloncurry.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 129885
+    },
+    {
+      "file": "after-laptop.jpg",
+      "width": 1024,
+      "height": 768,
+      "bytes": 98031
+    },
+    {
+      "file": "after-low-positive.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 143785
+    },
+    {
+      "file": "after-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 48195
+    },
+    {
+      "file": "after-model-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 51856
+    },
+    {
+      "file": "after-model.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 99343
+    },
+    {
+      "file": "after-options-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 44295
+    },
+    {
+      "file": "after-options.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 143949
+    },
+    {
+      "file": "after-search-desktop.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 125826
+    },
+    {
+      "file": "after-search-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 46126
+    },
+    {
+      "file": "after-selection-zoom.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 162694
+    },
+    {
+      "file": "after-starra-no-score.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 97547
+    },
+    {
+      "file": "before-analyst.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 131254
+    },
+    {
+      "file": "before-candidates.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 130053
+    },
+    {
+      "file": "before-desktop.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 139248
+    },
+    {
+      "file": "before-laptop.jpg",
+      "width": 1024,
+      "height": 768,
+      "bytes": 107902
+    },
+    {
+      "file": "before-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 53139
+    },
+    {
+      "file": "before-model.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 109645
+    },
+    {
+      "file": "before-options.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 144745
+    },
+    {
+      "file": "before-search-desktop.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 123097
+    },
+    {
+      "file": "before-search-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 45657
+    },
+    {
+      "file": "before-selection-zoom.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 156583
+    }
+  ],
+  "final_keyboard_bundle": "index-DKVCdDeN.js",
+  "recaptured_after_keyboard_fix": [
+    "after-desktop",
+    "after-search-desktop",
+    "after-options",
+    "after-candidates",
+    "after-analyst",
+    "after-analyst-answer",
+    "after-model",
+    "after-selection-zoom",
+    "after-laptop",
+    "after-mobile",
+    "after-search-mobile",
+    "after-desktop-first-use"
+  ],
+  "note": "Other supplementary V2 images were captured immediately before the focus-only correction. CSS, map, data, rendering and layout did not change."
+}

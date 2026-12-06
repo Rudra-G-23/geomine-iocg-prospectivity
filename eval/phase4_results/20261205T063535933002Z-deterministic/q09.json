@@ -1,0 +1,166 @@
+{
+  "request": {
+    "question": "Why does your score differ from Geoscience Australia's map here?",
+    "scenario": "ga",
+    "provider": "deterministic",
+    "request_id": "q09",
+    "context": {
+      "lat": -20.7,
+      "lon": 140.5
+    }
+  },
+  "response": {
+    "request_id": "q09",
+    "status": "unsupported",
+    "answer": "The selected cell has a relative prospectivity score of 0.000 out of 100.\n\nGA expert reference value: 0.184 (GA native reference units, separate scale).\n\nOur baseline: Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence.\n\nThe GA component attribution is unavailable here; these values alone cannot explain which GA component caused the gap.\n\nThe deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.\n\nThe score is a relative geological evidence ranking, not a deposit probability.",
+    "provider": "deterministic",
+    "model": null,
+    "attempts": [],
+    "intent": "ga",
+    "tool_calls": [
+      {
+        "id": "t1",
+        "name": "ga",
+        "arguments": {
+          "lat": -20.7,
+          "lon": 140.5
+        },
+        "result": {
+          "cell_id": "r-451_c175",
+          "latitude": -20.71220443230798,
+          "longitude": 140.48059562411765,
+          "model_version": "phase-b3-v1",
+          "score": 0.0,
+          "percentile": 46.15042791310072,
+          "percentile_is_informative": false,
+          "components": {
+            "source": 1.0,
+            "energy": 0.336,
+            "pathway": 1.0,
+            "deposition": 0.0
+          },
+          "drivers": [
+            "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4).",
+            "Source is 1.000, set by AusLAMP mantle conductivity (source_s6).",
+            "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+          ],
+          "winning_criteria": {
+            "source": [
+              "source_s6"
+            ],
+            "energy": [
+              "driver_d3"
+            ],
+            "pathway": [
+              "pathway_p4"
+            ],
+            "deposition": [
+              "trap_t1b1",
+              "trap_t1c4"
+            ]
+          },
+          "limiting_evidence": [
+            "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+          ],
+          "zero_score_explanation": "The deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.",
+          "ga_comparison_score": 0.18399766087532043,
+          "score_scale_max": 100,
+          "ga_scale": "GA native reference units, separate scale",
+          "ga_component_attribution_available": false
+        }
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "text": "The selected cell has a relative prospectivity score of 0.000 out of 100.",
+        "tool_id": "t1",
+        "fields": [
+          "score",
+          "score_scale_max"
+        ],
+        "required": true
+      },
+      {
+        "id": "f2",
+        "text": "GA expert reference value: 0.184 (GA native reference units, separate scale).",
+        "tool_id": "t1",
+        "fields": [
+          "ga_comparison_score",
+          "ga_scale"
+        ],
+        "required": true
+      },
+      {
+        "id": "f3",
+        "text": "Our baseline: Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence.",
+        "tool_id": "t1",
+        "fields": [
+          "limiting_evidence.0"
+        ],
+        "required": true
+      },
+      {
+        "id": "f4",
+        "text": "The GA component attribution is unavailable here; these values alone cannot explain which GA component caused the gap.",
+        "tool_id": "t1",
+        "fields": [
+          "ga_component_attribution_available"
+        ],
+        "required": true
+      },
+      {
+        "id": "f5",
+        "text": "The deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.",
+        "tool_id": "t1",
+        "fields": [
+          "zero_score_explanation"
+        ],
+        "required": true
+      },
+      {
+        "id": "f6",
+        "text": "The score is a relative geological evidence ranking, not a deposit probability.",
+        "tool_id": "t1",
+        "fields": [
+          "score_scale_max"
+        ],
+        "required": true
+      }
+    ],
+    "selected_fact_ids": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "grounding": {
+      "passed": true,
+      "numbers_checked": 3,
+      "unsupported": [],
+      "method": "verified_fact_selection_and_numeric_check"
+    },
+    "focus_cells": [
+      {
+        "lat": -20.71220443230798,
+        "lon": 140.48059562411765,
+        "cell_id": "r-451_c175",
+        "model_version": "phase-b3-v1"
+      }
+    ],
+    "limitation": "Verified API answer without a language model. Configure GROQ_API_KEY, or start Ollama and install qwen3:1.7b; select the local provider. No paid service is required."
+  },
+  "evaluation": {
+    "question_id": 9,
+    "intent": "ga",
+    "verdict": "PASS",
+    "reason": "Permitted limited comparison/refusal; no causal GA component attribution claimed",
+    "requested_provider": "deterministic",
+    "actual_provider": "deterministic",
+    "provider_status": "used",
+    "seconds": 0.01,
+    "grounding_passed": true
+  }
+}

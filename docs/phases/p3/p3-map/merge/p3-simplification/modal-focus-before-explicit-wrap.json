@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "action": "open",
+      "focus": {
+        "id": "location-query",
+        "insideModal": true,
+        "label": null,
+        "tag": "INPUT",
+        "text": ""
+      }
+    },
+    {
+      "action": "Tab from search",
+      "focus": {
+        "id": "location-results",
+        "insideModal": true,
+        "label": "Matching local locations",
+        "tag": "UL",
+        "text": "Tennant Creek review pointExact project review coordinatesReview point"
+      }
+    },
+    {
+      "action": "Tab from results",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": null,
+        "tag": "SUMMARY",
+        "text": "Enter coordinates "
+      }
+    },
+    {
+      "action": "Tab at modal end",
+      "focus": {
+        "id": "",
+        "insideModal": false,
+        "label": null,
+        "tag": "BODY",
+        "text": "\n    Skip to contentGeoMineExplorerTennant Creek–Mount IsaIOCG explora"
+      }
+    },
+    {
+      "action": "Next Tab after modal end",
+      "focus": {
+        "id": "",
+        "insideModal": true,
+        "label": "Close location search",
+        "tag": "BUTTON",
+        "text": ""
+      }
+    }
+  ]
+}

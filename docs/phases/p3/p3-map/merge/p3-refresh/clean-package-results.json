@@ -1,0 +1,126 @@
+{
+  "delivery_date": "2026-12-04",
+  "recorded_utc": "2026-12-04T12:03:25.984179+00:00",
+  "status": "PASS",
+  "input_archive": "geomine-ui-ux-refresh-candidate.zip",
+  "input_archive_sha256": "9ff663ce4da77bddaf1dac26d9a26b239df933ac26d7925fe721115c8b0fbc74",
+  "fresh_extraction": "refresh-qa/clean-candidate/geomine-ui-ux-refresh",
+  "environment": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "Python 3.12.16",
+    "dependency_note": "Fresh npm ci from unchanged lockfile. Existing pinned Python export environment reused; no fresh Python environment installation claimed."
+  },
+  "checks": [
+    {
+      "check": "locked_dependency_install",
+      "argv": [
+        "npm",
+        "ci"
+      ],
+      "working_directory": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 2.638,
+      "stdout": "\nadded 73 packages in 2s\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "check": "typecheck",
+      "argv": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "working_directory": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 0.827,
+      "stdout": "\n> geomine-explorer@3.0.0 typecheck\n> tsc -b\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "check": "frontend_tests",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "working_directory": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 3.476,
+      "stdout": "\n> geomine-explorer@3.0.0 test\n> vitest run --maxWorkers=1\n\n\n RUN  v5.1.2 /workspace/scratch/5e172eca1e64/refresh-qa/clean-candidate/geomine-ui-ux-refresh/frontend\n\n\n Test Files  2 passed (2)\n      Tests  36 passed (36)\n   Start at  12:03:21\n   Duration  2.94s (tests 89%, transform 7%, import 3%)\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "check": "production_build",
+      "argv": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "working_directory": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 1.572,
+      "stdout": "\n> geomine-explorer@3.0.0 build\n> tsc -b && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n\u2713 306 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.09 kB \u2502 gzip:   0.59 kB\ndist/assets/index-D4Ey7NVc.css   60.12 kB \u2502 gzip:  11.49 kB\ndist/assets/index-CTgtobAc.js   765.19 kB \u2502 gzip: 231.83 kB\n\n\u2713 built in 540ms\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "check": "python_snapshot_tests",
+      "argv": [
+        "/workspace/scratch/5e172eca1e64/.venv-export/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_snapshot.py"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "duration_seconds": 6.153,
+      "stdout": "....................                                                     [100%]\n20 passed in 5.61s\n",
+      "stderr": ""
+    },
+    {
+      "check": "ruff_format",
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "/workspace/scratch/5e172eca1e64/.venv-export/bin/python",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "duration_seconds": 0.077,
+      "stdout": "7 files already formatted\n",
+      "stderr": "WARN `--no-project` was provided, but no project was found\n"
+    },
+    {
+      "check": "ruff_lint",
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "/workspace/scratch/5e172eca1e64/.venv-export/bin/python",
+        "ruff",
+        "check",
+        "."
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "duration_seconds": 0.053,
+      "stdout": "All checks passed!\n",
+      "stderr": "WARN `--no-project` was provided, but no project was found\n"
+    }
+  ],
+  "rebuilt_dist_comparison": {
+    "file_count": 355,
+    "packaged_file_count": 355,
+    "changed_or_missing": [],
+    "all_bytes_identical": true,
+    "tree_sha256": "38988027f5162d07c6470e6d2f3bc6de4f307c9f1c5ffb51f688bb04ebeeed00"
+  },
+  "final_archive_note": "The final archive adds completed validation records; its runtime/source identity to this tested extraction is recorded separately in package-verification.json."
+}

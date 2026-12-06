@@ -1,0 +1,5074 @@
+{
+  "method": "Computed foreground and ancestor-composited background; direct visible DOM text; disabled controls excluded; no gradients/opacity exceptions encountered. Canvas labels and focus outlines reviewed visually, not certified by this calculation. 4.5:1 normal / 3:1 qualifying large text.",
+  "states": [
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Find a location"
+          ],
+          "fontSize": 20,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Search local places and the current project data."
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Find a place, deposit or cell"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "examples": [
+            "Tennant Creek review point",
+            "Cloncurry review point"
+          ],
+          "fontSize": 14,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 16,
+          "examples": [
+            "Exact project review coordinates",
+            "Review point"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Enter coordinates"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Latitude",
+            "Longitude"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            45,
+            80,
+            122
+          ],
+          "count": 1,
+          "examples": [
+            "Inspect coordinates"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "mobile-search",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 16,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Map layer"
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Map options"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "Overlays",
+            "Colour scale"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Known IOCG records",
+            "Positive-cell centres"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "28",
+            "25"
+          ],
+          "fontSize": 10.8333,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 16,
+          "examples": [
+            "Cell centres are a validation overlay, separate from record locations.",
+            "Appearance changes keep the same values and locations."
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Blues"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 12.929,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "Cividis",
+            "Viridis"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Map information",
+            "Copy"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "500 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Inspect"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek review point"
+          ],
+          "fontSize": 18,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.0"
+          ],
+          "fontSize": 32,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "/ 100"
+          ],
+          "fontSize": 14,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Zero-score tie"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "mobile-map-options",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 16,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 11,
+          "examples": [
+            "E2 · 0–100",
+            ">0"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Analyst"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Analyst"
+          ],
+          "fontSize": 16,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "· Prepared demo"
+          ],
+          "fontSize": 13,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prepared answers from saved project results. Live AI is not connected."
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Context"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "r-422_c45"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Clear",
+            "Examples ( 10 )"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "What would you like to understand?"
+          ],
+          "fontSize": 15,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "Explain Cloncurry",
+            "Show five candidates"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Ask a prepared question"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "What is the drill-hole count for a different region?"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            45,
+            80,
+            122
+          ],
+          "count": 1,
+          "examples": [
+            "Send"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "mobile-analyst-composer",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Tennant Creek–Mount Isa",
+            "Not assessed"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 23,
+          "examples": [
+            "IOCG exploration",
+            "Source"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "Map options",
+            "Overall prospectivity score"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "200 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Inspect"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek review point"
+          ],
+          "fontSize": 18,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Copy"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.0"
+          ],
+          "fontSize": 32,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "/ 100"
+          ],
+          "fontSize": 14,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Zero-score tie"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "Why this score",
+            "Component evidence"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Deposition has a zero response, which makes the E2 score zero.",
+            "Source"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "0–1 scale",
+            "8 / 8  criteria"
+          ],
+          "fontSize": 12,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "1.000",
+            "0.738"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "laptop-inspector",
+      "viewport": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Tennant Creek–Mount Isa",
+            "Ask about this cell"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 19,
+          "examples": [
+            "IOCG exploration",
+            "E2 · 0–100"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Find a location",
+            "Map options"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "200 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Inspect"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek review point"
+          ],
+          "fontSize": 18,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Copy"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.0"
+          ],
+          "fontSize": 32,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "/ 100"
+          ],
+          "fontSize": 14,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Zero-score tie"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Why this score",
+            "Component evidence"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "examples": [
+            "Deposition has a zero response, which makes the E2 score zero.",
+            "Source"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "0–1 scale",
+            "8 / 8  criteria"
+          ],
+          "fontSize": 12,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "1.000",
+            "0.738"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Not assessed"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "View input values",
+            "Evidence details"
+          ],
+          "fontSize": 14,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-inspector",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Tennant Creek–Mount Isa",
+            "Ask about this cell"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 21,
+          "examples": [
+            "IOCG exploration",
+            "Cell centres are a validation overlay, separate from record locations."
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 8,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Find a location",
+            "Cividis"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Map options"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 8,
+          "examples": [
+            "Overlays",
+            "Colour scale"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "28",
+            "25"
+          ],
+          "fontSize": 10.8333,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Blues"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 12.929,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Map information",
+            "Copy"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "200 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Inspect"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek review point"
+          ],
+          "fontSize": 18,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.0"
+          ],
+          "fontSize": 32,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "/ 100"
+          ],
+          "fontSize": 14,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Zero-score tie"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "examples": [
+            "Deposition has a zero response, which makes the E2 score zero.",
+            "Source"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "0–1 scale",
+            "8 / 8  criteria"
+          ],
+          "fontSize": 12,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "1.000",
+            "0.738"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Not assessed"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "View input values",
+            "Evidence details"
+          ],
+          "fontSize": 14,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-map-options",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Find a location"
+          ],
+          "fontSize": 22,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Search local places and the current project data."
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Find a place, deposit or cell"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "examples": [
+            "Tennant Creek review point",
+            "Cloncurry review point"
+          ],
+          "fontSize": 14,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 16,
+          "examples": [
+            "Exact project review coordinates",
+            "Review point"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Enter coordinates"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Latitude",
+            "Longitude"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            45,
+            80,
+            122
+          ],
+          "count": 1,
+          "examples": [
+            "Inspect coordinates"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-search",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 8,
+          "examples": [
+            "Tennant Creek–Mount Isa",
+            "r-332_c101"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 32,
+          "examples": [
+            "IOCG exploration",
+            "E2 · 0–100"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Find a location",
+            "Map options"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "200 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Candidates"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 8,
+          "examples": [
+            "Demo",
+            "km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Candidates"
+          ],
+          "fontSize": 18,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "Distances use   1,069   coordinate-valid workbook deposits across commodities. They are separate fro",
+            "Dynamic filtering is not enabled in this preview. These are the verified saved candidates, with thei"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Export CSV",
+            "Show  20  on map"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 7,
+          "examples": [
+            "85.0",
+            "82.9"
+          ],
+          "fontSize": 16,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 7,
+          "examples": [
+            "118.7",
+            "23.6"
+          ],
+          "fontSize": 13,
+          "fontWeight": 500,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-candidates",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek–Mount Isa"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 15,
+          "examples": [
+            "IOCG exploration",
+            "E2 · 0–100"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "examples": [
+            "Find a location",
+            "Map options"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "200 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Analyst"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.495,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Analyst",
+            "Explain Cloncurry"
+          ],
+          "fontSize": 16,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "· Prepared demo"
+          ],
+          "fontSize": 13,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Context"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "r-422_c45"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Clear",
+            "Examples ( 10 )"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "What is the IOCG score near Cloncurry (−20.70, 140.50), and why?"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "You"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Project evidence"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "The stored E2 score for r-451_c175 is 0.0 / 100.",
+            "Deposition responds at zero, so the combined geometric-mean score is zero. This is proxy nonresponse"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Four component responses",
+            "1.000"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.000"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(163, 87, 44)",
+          "pass": true,
+          "ratio": 5.307,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            45,
+            80,
+            122
+          ],
+          "count": 1,
+          "examples": [
+            "Show on map"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Evidence & limitations"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            45,
+            80,
+            122
+          ],
+          "count": 1,
+          "examples": [
+            "Send"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-analyst-answer",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek–Mount Isa"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 15,
+          "examples": [
+            "IOCG exploration",
+            "E2 · 0–100"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explore"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Model & data",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "examples": [
+            "Find a location",
+            "Map options"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "+",
+            "–"
+          ],
+          "fontSize": 24,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            253,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "200 km"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(67, 83, 98)",
+          "pass": true,
+          "ratio": 7.834,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            254,
+            254,
+            254
+          ],
+          "count": 1,
+          "examples": [
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.138,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            238,
+            243
+          ],
+          "count": 1,
+          "examples": [
+            "N"
+          ],
+          "fontSize": 12,
+          "fontWeight": 650,
+          "foreground": "rgb(37, 63, 92)",
+          "pass": true,
+          "ratio": 9.252,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Prospectivity"
+          ],
+          "fontSize": 13,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            233,
+            237,
+            239
+          ],
+          "count": 1,
+          "examples": [
+            "20"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(68, 91, 104)",
+          "pass": true,
+          "ratio": 6.058,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Analyst"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Demo"
+          ],
+          "fontSize": 12,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.495,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Analyst",
+            "Explain Cloncurry"
+          ],
+          "fontSize": 16,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "· Prepared demo"
+          ],
+          "fontSize": 13,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Context"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "r-422_c45"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Clear",
+            "Examples ( 10 )"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "What is the IOCG score near Cloncurry (−20.70, 140.50), and why?"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "You"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            237,
+            242,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Project evidence"
+          ],
+          "fontSize": 12,
+          "fontWeight": 600,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.345,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "The stored E2 score for r-451_c175 is 0.0 / 100.",
+            "Deposition responds at zero, so the combined geometric-mean score is zero. This is proxy nonresponse"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Four component responses",
+            "1.000"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.000"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(163, 87, 44)",
+          "pass": true,
+          "ratio": 5.307,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            45,
+            80,
+            122
+          ],
+          "count": 1,
+          "examples": [
+            "Show on map"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Evidence & limitations"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            34,
+            62,
+            96
+          ],
+          "count": 1,
+          "examples": [
+            "Send"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(255, 255, 255)",
+          "pass": true,
+          "ratio": 10.904,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-analyst-send-hover",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Tennant Creek–Mount Isa",
+            "Explore the grid"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 3,
+          "examples": [
+            "IOCG exploration",
+            "·  phase-b3-v1  · stored score   0.000 / 100 . These values are geological responses, not additive c"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Explore",
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            245,
+            247,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Model & data"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.694,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Model & data"
+          ],
+          "fontSize": 24,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 3
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Relative geological evidence for IOCG exploration, across   5  km cells. The score supports investig"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "E2 expanded geological baseline"
+          ],
+          "fontSize": 13,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "phase-b3-v1"
+          ],
+          "fontSize": 10.8,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.713,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "How the score is formed"
+          ],
+          "fontSize": 18,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 4,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 14,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 9,
+          "examples": [
+            "Geological proxies consistent with a source of the mineral system.",
+            "Evidence for the energy and processes that could drive mineralisation."
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 7,
+          "examples": [
+            "= 100 × (Source × Energy × Pathway × Deposition)",
+            "West"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "E2"
+          ],
+          "fontSize": 13,
+          "fontWeight": 700,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.713,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "¼"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Selected-cell example"
+          ],
+          "fontSize": 14,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Tennant Creek review point"
+          ],
+          "fontSize": 14,
+          "fontWeight": 500,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "r-422_c45"
+          ],
+          "fontSize": 10.8,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Four terms. One geometric mean."
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Replay"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 8.267,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 15,
+          "examples": [
+            "Source",
+            "×"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 3,
+          "examples": [
+            "1.000",
+            "0.738"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "0.000"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(163, 87, 44)",
+          "pass": true,
+          "ratio": 4.951,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Stored E2 score"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "0.0"
+          ],
+          "fontSize": 20,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 3
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "How E2 was checked"
+          ],
+          "fontSize": 19,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "West and east held out separately. These development results informed model selection.",
+            "AUC compares known IOCG cells with unlabelled background; it is not accuracy. Capture uses the origi"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "AUC vs unlabelled background",
+            "Capture at 10% area"
+          ],
+          "fontSize": 14,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 4,
+          "examples": [
+            "0.581",
+            "0.761"
+          ],
+          "fontSize": 13,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "West   15",
+            "East   10"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "Full E2 metric table",
+            "Exploratory models and GA comparison"
+          ],
+          "fontSize": 14,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-model",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    },
+    {
+      "groups": [
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "GeoMine"
+          ],
+          "fontSize": 17,
+          "fontWeight": 700,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Explorer"
+          ],
+          "fontSize": 17,
+          "fontWeight": 450,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 5,
+          "examples": [
+            "Tennant Creek–Mount Isa",
+            "Open search"
+          ],
+          "fontSize": 13,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "IOCG exploration"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 2,
+          "examples": [
+            "Explore",
+            "Model & data"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 6.185,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            245,
+            247,
+            248
+          ],
+          "count": 1,
+          "examples": [
+            "Help"
+          ],
+          "fontSize": 14,
+          "fontWeight": 650,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.694,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Data snapshot"
+          ],
+          "fontSize": 12,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Help"
+          ],
+          "fontSize": 24,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 3
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 8,
+          "examples": [
+            "Find a place, read its evidence, then review a candidate.",
+            "Search a local place or deposit name, cell ID, or coordinates. Results identify the containing cell."
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 5,
+          "examples": [
+            "Find a place",
+            "Inspect a cell"
+          ],
+          "fontSize": 17,
+          "fontWeight": 650,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "Open Inspect",
+            "Read cell evidence"
+          ],
+          "fontSize": 14,
+          "fontWeight": 550,
+          "foreground": "rgb(45, 80, 122)",
+          "pass": true,
+          "ratio": 7.713,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 1,
+          "examples": [
+            "Glossary"
+          ],
+          "fontSize": 17,
+          "fontWeight": 550,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "14  terms",
+            "The map ranks geological evidence. It cannot estimate discovery probability, ore grade or tonnage. A"
+          ],
+          "fontSize": 13,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "count": 1,
+          "examples": [
+            "Search glossary"
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 14.552,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 2,
+          "examples": [
+            "14   terms",
+            "Contains data from Geoscience Australia, licensed under CC BY 4.0. Basemap: Natural Earth, public do"
+          ],
+          "fontSize": 12,
+          "fontWeight": 400,
+          "foreground": "rgb(83, 99, 114)",
+          "pass": true,
+          "ratio": 5.77,
+          "threshold": 4.5
+        },
+        {
+          "background": [
+            246,
+            247,
+            249
+          ],
+          "count": 4,
+          "examples": [
+            "Source",
+            "Energy"
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "foreground": "rgb(23, 43, 58)",
+          "pass": true,
+          "ratio": 13.576,
+          "threshold": 4.5
+        }
+      ],
+      "skipped": 0,
+      "state": "desktop-help",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      }
+    }
+  ],
+  "groups": 285,
+  "failures": [],
+  "minimumRatio": 4.951
+}

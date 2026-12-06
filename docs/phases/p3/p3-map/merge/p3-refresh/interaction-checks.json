@@ -1,0 +1,124 @@
+{
+  "desktop": {
+    "cloncurrySelected": "r-451_c175",
+    "frozenReliabilityUnchanged": true,
+    "analystStillActive": "true",
+    "cloncurrySourceContext": "Data mode\nSnapshot\nModel version\nphase-b3-v1\nSelection when asked\nr-332_c101\nAnswered cell\nr-451_c175\nSnapshot generated\n2026-12-04T10:40:30Z\nCanonical evidence\nPathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4).\nSource is 1.000, set by AusLAMP mantle conductivity (source_s6).\nDeposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence.\nCanonical cell explanation\nsnapshot/explanations/r-46_c17.json\nFields: cell_id, score, percentile, components, winning_criteria, drivers, limiting_evidence, coverage, thin_coverage\n\nThis answer keeps the context captured when it was requested. Moving the map does not update its values.",
+    "replayStarted": 1,
+    "replayStopped": true,
+    "selectionCancelledReplay": true,
+    "targetFit": {
+      "center": "138.439850,-18.689964",
+      "request": "1",
+      "selected": "r-422_c45",
+      "targets": "r-332_c101,r-445_c170,r-434_c136,r-430_c136,r-450_c170",
+      "zoom": "7.0030"
+    },
+    "layersAndTabs": [
+      {
+        "layer": "Source",
+        "active": "true",
+        "selected": "r-422_c45",
+        "center": "138.439850,-18.689964",
+        "zoom": "7.0030",
+        "fitRequest": "1",
+        "renderMs": "190"
+      },
+      {
+        "layer": "Energy",
+        "active": "true",
+        "selected": "r-422_c45",
+        "center": "138.439850,-18.689964",
+        "zoom": "7.0030",
+        "fitRequest": "1",
+        "renderMs": "173"
+      },
+      {
+        "layer": "Pathway",
+        "active": "true",
+        "selected": "r-422_c45",
+        "center": "138.439850,-18.689964",
+        "zoom": "7.0030",
+        "fitRequest": "1",
+        "renderMs": "117"
+      },
+      {
+        "layer": "Deposition",
+        "active": "true",
+        "selected": "r-422_c45",
+        "center": "138.439850,-18.689964",
+        "zoom": "7.0030",
+        "fitRequest": "1",
+        "renderMs": "164"
+      },
+      {
+        "layer": "Prospectivity",
+        "active": "true",
+        "selected": "r-422_c45",
+        "center": "138.439850,-18.689964",
+        "zoom": "7.0030",
+        "fitRequest": "1",
+        "renderMs": "169"
+      }
+    ],
+    "clearContextKeepsMap": "r-422_c45",
+    "clearedContextAnswer": "You\nInspect reliability\n\nPrepared answer\nUnavailable\nInspect reliability\nNo cell context\nphase-b3-v1\n\nSelect a cell or enable its map context first. This example needs that cell's actual criterion availability and coverage state.\n\nOpen model & data\nEvidence & source context",
+    "unsupported": "You\nPlease invent a regional copper forecast for every cell\n\nPrepared answer\nUnavailable\nTry a prepared question\nr-422_c45\nphase-b3-v1\n\nThis preview supports the example questions. The live analyst is not connected yet.\n\nView example questions\nEvidence & source context",
+    "emptyValidation": "Enter an example question, or choose one from the list.",
+    "clearedHighlights": null,
+    "numberedBadgeClick": {
+      "selected": "r-430_c136",
+      "panel": "true",
+      "highlights": null
+    }
+  },
+  "mobile": {
+    "layerPreservesSelectionAndViewport": true,
+    "zoomControls": [
+      {
+        "height": 44,
+        "width": 44
+      },
+      {
+        "height": 44,
+        "width": 44
+      }
+    ],
+    "composer": {
+      "bottom": 761.59375,
+      "top": 630.3125,
+      "width": 375
+    },
+    "width": {
+      "viewportWidth": 390,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "readyMs": "2288",
+      "layerRenderMs": "286",
+      "features": "30380",
+      "center": "137.154517,-18.198819",
+      "zoom": "5.4040",
+      "bounds": "130.927298,-24.081043,143.381736,-12.111316",
+      "failedResources": [],
+      "resourceCount": 12,
+      "externalResources": [],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "cores": 9,
+      "deviceMemoryGB": 8,
+      "resourceNames": [
+        "http://127.0.0.1:4173/after/assets/index--ka4oCZ3.js",
+        "http://127.0.0.1:4173/after/assets/index-Dx8oDyNj.css",
+        "http://127.0.0.1:4173/after/snapshot/metadata.json",
+        "http://127.0.0.1:4173/after/snapshot/grid.json",
+        "http://127.0.0.1:4173/after/snapshot/deposits.geojson",
+        "http://127.0.0.1:4173/after/snapshot/targets.json",
+        "http://127.0.0.1:4173/after/snapshot/explanations/r-43_c4.json",
+        "http://127.0.0.1:4173/after/basemap/land.geojson",
+        "http://127.0.0.1:4173/after/basemap/coastline.geojson",
+        "http://127.0.0.1:4173/after/basemap/boundaries.geojson",
+        "http://127.0.0.1:4173/after/basemap/towns.geojson",
+        "http://127.0.0.1:4173/after/snapshot/explanations/r-46_c17.json"
+      ]
+    }
+  }
+}

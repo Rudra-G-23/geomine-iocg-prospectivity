@@ -1,0 +1,401 @@
+{
+  "responsiveChecks": [
+    {
+      "label": "Desktop",
+      "mapWidth": 864,
+      "panelWidth": 576,
+      "scrollWidth": 1440,
+      "workspaceWidth": 1440,
+      "scale": "50 km",
+      "instance": "79"
+    },
+    {
+      "label": "Medium",
+      "mapWidth": 768,
+      "panelWidth": 512,
+      "scrollWidth": 1280,
+      "workspaceWidth": 1280,
+      "scale": "50 km",
+      "instance": "79"
+    },
+    {
+      "label": "Laptop",
+      "mapWidth": 584,
+      "panelWidth": 440,
+      "scrollWidth": 1024,
+      "workspaceWidth": 1024,
+      "scale": "50 km",
+      "instance": "79"
+    }
+  ],
+  "tourChecks": [
+    {
+      "layer": "Prospectivity",
+      "text": "Map walkthrough \u00b7 3 of 3\nPlace its value on the scale\nProspectivity \u00b7 r-409_c154\n2.1 / 100\n\nThe marker on the legend shows this actual value on the fixed domain. Higher values indicate stronger relative evidence on this layer.\n\nBack\nKeep this cell\nDone \u00b7 restore view\n\nClose restores the prior view. Selecting, changing layer or moving the map ends the walkthrough.",
+      "legend": "Prospectivity\nE2 \u00b7 0\u2013100\n\nr-409_c154: 2.1 \u00b7 Prospectivity\n\n>0\n25\n50\n75\n100\nZero response\nMissing\nHow to read this scale"
+    },
+    {
+      "layer": "Source",
+      "text": "Map walkthrough \u00b7 3 of 3\nPlace its value on the scale\nSource \u00b7 r-409_c154\n0.333 / 1\n\nThe marker on the legend shows this actual value on the fixed domain. Higher values indicate stronger relative evidence on this layer.\n\nThis component is one of four inputs to E2. It is not the overall score or a percentage contribution.\n\nBack\nKeep this cell\nDone \u00b7 restore view\n\nClose restores the prior view. Selecting, changing layer or moving the map ends the walkthrough.",
+      "legend": "Source\nComponent \u00b7 0\u20131\n\nr-409_c154: 0.333 \u00b7 Source\n\n>0\n0.25\n0.5\n0.75\n1\nZero response\nMissing\nHow to read this scale"
+    },
+    {
+      "layer": "Energy",
+      "text": "Map walkthrough \u00b7 3 of 3\nPlace its value on the scale\nEnergy \u00b7 r-409_c154\n0.123 / 1\n\nThe marker on the legend shows this actual value on the fixed domain. Higher values indicate stronger relative evidence on this layer.\n\nThis component is one of four inputs to E2. It is not the overall score or a percentage contribution.\n\nBack\nKeep this cell\nDone \u00b7 restore view\n\nClose restores the prior view. Selecting, changing layer or moving the map ends the walkthrough.",
+      "legend": "Energy\nComponent \u00b7 0\u20131\n\nr-409_c154: 0.123 \u00b7 Energy\n\n>0\n0.25\n0.5\n0.75\n1\nZero response\nMissing\nHow to read this scale"
+    },
+    {
+      "layer": "Pathway",
+      "text": "Map walkthrough \u00b7 3 of 3\nPlace its value on the scale\nPathway \u00b7 r-409_c154\n0.247 / 1\n\nThe marker on the legend shows this actual value on the fixed domain. Higher values indicate stronger relative evidence on this layer.\n\nThis component is one of four inputs to E2. It is not the overall score or a percentage contribution.\n\nBack\nKeep this cell\nDone \u00b7 restore view\n\nClose restores the prior view. Selecting, changing layer or moving the map ends the walkthrough.",
+      "legend": "Pathway\nComponent \u00b7 0\u20131\n\nr-409_c154: 0.247 \u00b7 Pathway\n\n>0\n0.25\n0.5\n0.75\n1\nZero response\nMissing\nHow to read this scale"
+    },
+    {
+      "layer": "Deposition",
+      "text": "Map walkthrough \u00b7 3 of 3\nPlace its value on the scale\nDeposition \u00b7 r-409_c154\n<0.001 / 1\n\nThe marker on the legend shows this actual value on the fixed domain. Higher values indicate stronger relative evidence on this layer.\n\nThis component is one of four inputs to E2. It is not the overall score or a percentage contribution.\n\nBack\nKeep this cell\nDone \u00b7 restore view\n\nClose restores the prior view. Selecting, changing layer or moving the map ends the walkthrough.",
+      "legend": "Deposition\nComponent \u00b7 0\u20131\n\nr-409_c154: <0.001 \u00b7 Deposition\n\n>0\n0.25\n0.5\n0.75\n1\nZero response\nMissing\nHow to read this scale"
+    }
+  ],
+  "paletteChecks": [
+    {
+      "name": "Blues",
+      "center": "15512548.498971218,-2141418.740142374",
+      "resolution": "611.4962262814101",
+      "locator": "true"
+    },
+    {
+      "name": "Cividis",
+      "center": "15512548.498971218,-2141418.740142374",
+      "resolution": "611.4962262814101",
+      "locator": "true"
+    },
+    {
+      "name": "Viridis",
+      "center": "15512548.498971218,-2141418.740142374",
+      "resolution": "611.4962262814101",
+      "locator": "true"
+    }
+  ],
+  "originalScenarioChecks": [
+    {
+      "question": "Show five saved targets",
+      "title": "Top five from the saved run",
+      "result": "PASS"
+    },
+    {
+      "question": "Explain Cloncurry",
+      "title": "Explain Cloncurry",
+      "text": "You\nExplain Cloncurry\n\nPrepared evidence\nExplain Cloncurry\nCloncurry query \u00b7 \u221220.70, 140.50\nr-451_c175\n\nAnswer for r-451_c175 \u00b7 current selection: r-335_c41.\n\nOverall prospectivity score\n0.0\n/ 100 \u00b7 E2\nZero-score tie\nFour component responses\n0\u20131 scale\nSource\n1.000\nEnergy\n0.336\nPathway\n1.000\nDeposition\n0.000\nExplain visually\n\nDeposition has a zero response, which makes the E2 score zero.\n\nA zero proxy response does not establish mineral absence. The tied percentile does not indicate moderate prospectivity.\n\nShow on map\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Check model validation",
+      "title": "Model checks",
+      "text": "You\nCheck model validation\n\nPrepared evidence\nModel checks\nE2 spatial development validation\nAUC versus background\n0\u20131 scale\nWest\n0.581\nEast\n0.761\nCapture in the top 10% of area\n0\u2013100% scale\nWest\n25.1%\nEast\n60.0%\n\nWest: 15 held-out positive cells \u00b7 East: 10 held-out positive cells\n\nCapture is tie-aware. It is not rounded into a count of individual deposit records.\n\nE2 performs differently in the two spatial folds. AUC compares known positive cells with unlabelled background.\n\nDevelopment validation \u00b7 small, geographically separated positive sets.\n\nRead validation details\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Compare two regions",
+      "title": "Compare two regions",
+      "text": "You\nCompare two regions\n\nUnavailable\nCompare two regions\nRegions have not been defined\nEast of Tennant Creek\nBoundary needed\nAround Mount Isa\nBoundary needed\n\nDefine the areas, summary rule and provenance before comparison.\n\nThese place descriptions do not define comparison areas. Verified region boundaries and saved summaries are unavailable.\n\nTwo point scores cannot answer this regional comparison.\n\nSee available evidence\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Explain Tennant Creek",
+      "title": "Explain Tennant Creek",
+      "text": "You\nExplain Tennant Creek\n\nPrepared evidence\nExplain Tennant Creek\nTennant Creek query \u00b7 \u221219.65, 134.19\nr-422_c45\n\nAnswer for r-422_c45 \u00b7 current selection: r-335_c41.\n\nSource inputs\nNormalized criterion scale \u00b7 0\u20131000\n0\n500\n1000\nAusLAMP mantle conductivity\n0.0\nsource_s6\nAvailable \u00b7 zero\nSolid Geology source proxy\n1000.0\nsource_s2\nMaximum\nLargest available input\n1000.0\n\u00f7 1000\n=\nStored Source\n1.000 / 1\n\nThe maximum sets this component. The two inputs are not added. The four components combine through E2's geometric mean.\n\nExact values & source record\n\nSource has the strongest component response. The highlighted input maximum sets each component.\n\nDeposition has a zero response, which makes the E2 score zero.\n\nInput maxima are proxy responses, not additive contributions.\n\nShow on map\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Check drilling data",
+      "title": "Check drilling data",
+      "text": "You\nCheck drilling data\n\nUnavailable\nCheck drilling data\nr-335_c41\n\nDrill-hole data is not included in the project, so I cannot provide a drill-hole count for this cell. Missing drilling data does not mean there are zero holes.\n\nOpen data inventory\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Ask about copper prices",
+      "title": "Ask about copper prices",
+      "text": "You\nAsk about copper prices\n\nUnavailable\nAsk about copper prices\nOutside project data\n\nCurrent copper prices are outside this geological dataset, and no current market-data source is connected. This preview cannot provide today's price.\n\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Inspect reliability",
+      "title": "Inspect reliability",
+      "text": "You\nInspect reliability\n\nNot assessed\nInspect reliability\nr-335_c41\nEvidence availability\nValues, not area coverage\nAusLAMP mantle conductivity\nsource_s6\nAvailable\nSolid Geology source proxy\nsource_s2\nAvailable \u00b7 zero\nAusREM crustal tomography\ndriver_d3\nAvailable\nSolid Geology energy proxy\ndriver_d1a\nAvailable \u00b7 zero\nAusREM mantle Vsv gradient\npathway_p3\nAvailable\nAusLAMP crustal conductivity\npathway_p4\nAvailable\nMagnetite/hematite inversion T1b1\ntrap_t1b1\nAvailable \u00b7 zero\nMagnetite/hematite inversion T1c4\ntrap_t1c4\nAvailable\nThin coverage\nNot assessed\n\nThin coverage has not been assessed for this cell.\n\nInput availability does not measure raster area coverage or confidence.\n\nShow on map\nEvidence & limitations 1 source record"
+    },
+    {
+      "question": "Compare the GA reference",
+      "title": "Compare the GA reference",
+      "text": "You\nCompare the GA reference\n\nPrepared evidence\nCompare the GA reference\nr-335_c41\nE2 baseline\nStored score \u00b7 0\u2013100\n33.1 / 100\nGA expert reference\noriginal GA raster units\n0.1185\n\nSeparate expert reference. Nominal calibration is not specified by the supplied schema; do not compare its numerical magnitude with E2.\n\nE2 evidence: Deposition is the lowest component at 0.282, limiting the combined score.\n\nE2 combines the four component responses. The saved GA value is a separate expert reference.\n\nDifferent units \u00b7 numerical magnitudes are not directly comparable.\n\nShow on map\nEvidence & limitations 2 source records"
+    },
+    {
+      "question": "Ask about orebody probability",
+      "title": "Ask about orebody probability",
+      "text": "You\nAsk about orebody probability\n\nUnavailable\nAsk about orebody probability\nr-335_c41\n\nThis model provides a relative geological evidence ranking. It does not establish a calibrated orebody probability, a deposit tonnage or the probability of a 10 Mt deposit.\n\nThe E2 score must not be converted into that probability. This scripted response demonstrates the intended limitation; it is not a test of a live AI system.\n\nHow this score works\nEvidence & limitations 1 source record"
+    }
+  ],
+  "mobileMetrics": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "clientWidth": 375,
+      "scrollWidth": 375
+    }
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:4173/after/index.html?cell=r-335_c41#explore",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "map": {
+      "palette": "viridis",
+      "background": "light",
+      "scaleOpacity": "1",
+      "cellOutlineMinPx": "12",
+      "selectionStyle": "outline-only",
+      "selectionLocator": "true",
+      "selectionScreenPx": "4.687",
+      "mapInstanceId": "79",
+      "viewProjectedCenter": "15411353.139429035,-2111877.7381127104",
+      "viewResolution": "1100.603100588187",
+      "trueScale": "100 km",
+      "ready": "true",
+      "cellCount": "30380",
+      "renderer": "OpenLayers Canvas 2D",
+      "renderedFeatureCount": "30380",
+      "viewCenter": "138.442541,-18.633875",
+      "viewZoom": "7.1521",
+      "viewBounds": "133.301360,-22.337702,143.583721,-14.847545",
+      "targetFitRequest": "1",
+      "moving": "false",
+      "reducedMotion": "false",
+      "layerRenderMs": "567",
+      "selectedId": "r-335_c41",
+      "highlightedTargets": "r-332_c101,r-445_c170,r-434_c136,r-430_c136,r-450_c170"
+    },
+    "app": {
+      "uiBuild": "inspect-v3",
+      "mapReadyMs": "2561"
+    },
+    "resourceCount": 14,
+    "externalResources": [],
+    "failedResources": [],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:4173/after/assets/index-BYrtJZwF.js",
+        "status": 200,
+        "duration": 20.600000001490116,
+        "bytes": 840643
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/assets/index-DxFTbhPZ.css",
+        "status": 200,
+        "duration": 17,
+        "bytes": 95828
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/metadata.json",
+        "status": 200,
+        "duration": 11.199999999254942,
+        "bytes": 8975
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/towns.geojson",
+        "status": 200,
+        "duration": 9.899999998509884,
+        "bytes": 2030
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/grid.json",
+        "status": 200,
+        "duration": 113.69999999925494,
+        "bytes": 3892168
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/deposits.geojson",
+        "status": 200,
+        "duration": 32.399999998509884,
+        "bytes": 5741
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/targets.json",
+        "status": 200,
+        "duration": 34.100000001490116,
+        "bytes": 16151
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/explanations/r-34_c4.json",
+        "status": 200,
+        "duration": 8.699999999254942,
+        "bytes": 227606
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/land.geojson",
+        "status": 200,
+        "duration": 49,
+        "bytes": 22070
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/coastline.geojson",
+        "status": 200,
+        "duration": 8.5,
+        "bytes": 22051
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/boundaries.geojson",
+        "status": 200,
+        "duration": 8.799999997019768,
+        "bytes": 1238
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/towns.geojson",
+        "status": 200,
+        "duration": 10.300000000745058,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/explanations/r-46_c17.json",
+        "status": 200,
+        "duration": 129.5,
+        "bytes": 220040
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/explanations/r-43_c4.json",
+        "status": 200,
+        "duration": 17.900000002235174,
+        "bytes": 224189
+      }
+    ],
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 9,
+    "deviceMemoryGB": 8
+  },
+  "walkthroughAdditionalChecks": {
+    "emptySelectionRestored": true,
+    "firstActualGridCell": "r-473_c184",
+    "keepCellRetained": true,
+    "manualKeyboardPanCancelled": true,
+    "focusReturnedToLegendOnExplicitExit": true,
+    "description": "Observed native UI actions in final V3 production snapshot build."
+  },
+  "closeZoom": {
+    "url": "http://127.0.0.1:4173/after/index.html?cell=r-335_c41",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "map": {
+      "palette": "viridis",
+      "background": "light",
+      "scaleOpacity": "1",
+      "cellOutlineMinPx": "12",
+      "selectionStyle": "outline-only",
+      "selectionLocator": "false",
+      "selectionScreenPx": "33.746",
+      "mapInstanceId": "79",
+      "viewProjectedCenter": "14908313.141261905,-1772624.8155443976",
+      "viewResolution": "152.87405657035254",
+      "trueScale": "20 km",
+      "ready": "true",
+      "cellCount": "30380",
+      "renderer": "OpenLayers Canvas 2D",
+      "renderedFeatureCount": "30380",
+      "viewCenter": "133.923656,-15.722638",
+      "viewZoom": "10.0000",
+      "viewBounds": "133.330394,-16.250708,134.516917,-15.193194",
+      "targetFitRequest": "0",
+      "moving": "false",
+      "reducedMotion": "false",
+      "selectedId": "r-335_c41",
+      "layerRenderMs": "476"
+    },
+    "app": {
+      "uiBuild": "inspect-v3",
+      "mapReadyMs": "2446"
+    },
+    "resourceCount": 12,
+    "externalResources": [],
+    "failedResources": [],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:4173/after/assets/index-BYrtJZwF.js",
+        "status": 200,
+        "duration": 24.199999999254942,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/assets/index-DxFTbhPZ.css",
+        "status": 200,
+        "duration": 20,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/metadata.json",
+        "status": 200,
+        "duration": 10.5,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/towns.geojson",
+        "status": 200,
+        "duration": 9.899999998509884,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/grid.json",
+        "status": 200,
+        "duration": 19.5,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/deposits.geojson",
+        "status": 200,
+        "duration": 11.800000000745058,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/targets.json",
+        "status": 200,
+        "duration": 12.300000000745058,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/snapshot/explanations/r-34_c4.json",
+        "status": 200,
+        "duration": 12.800000000745058,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/land.geojson",
+        "status": 200,
+        "duration": 13.800000000745058,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/coastline.geojson",
+        "status": 200,
+        "duration": 13.800000000745058,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/boundaries.geojson",
+        "status": 200,
+        "duration": 14.100000001490116,
+        "bytes": 300
+      },
+      {
+        "url": "http://127.0.0.1:4173/after/basemap/towns.geojson",
+        "status": 200,
+        "duration": 15.300000000745058,
+        "bytes": 300
+      }
+    ],
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 9,
+    "deviceMemoryGB": 8
+  }
+}
