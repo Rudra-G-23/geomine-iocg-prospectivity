@@ -1,4 +1,6 @@
-# GeoMine · IOCG prospectivity
+# GeoMine · IOCG Prospectivity
+
+![dashboard-img](/docs/product/imgs/geomine-dashboard-v1.png)
 
 **Track: AI/ML engineering.** A local exploration workspace for the Tennant Creek–Mount Isa region: reproducible geospatial processing, spatially evaluated models, faithful cell explanations, an interactive map, and a grounded analyst. The selected E2 geological baseline ranks evidence; its score is **not a discovery probability**.
 
@@ -43,19 +45,19 @@ On systems where Python is named `python3`, substitute `python3`. Existing raw f
 
 Then restart the app from the repository root:
 
-```cmd
+```bash
 docker compose up -d --force-recreate app
 ```
 
 A rebuild is not needed for an API-key change. If you also changed application code, use:
 
-```cmd
+```bash
 docker compose up --build -d
 ```
 
 Check that it started:
 
-```cmd
+```bash
 docker compose ps
 docker compose logs --tail=100 app
 ```
@@ -66,19 +68,19 @@ http://localhost:8000/api/analyst/status
 
 The command expanded to:
 
-```cmd
+```bash
 docker stop
 ```
 
 Remove its containers, local image, and Compose volumes with:
 
-```cmd
+```bash
 docker compose down --volumes --rmi local
 ```
 
 To remove all unused Docker resources across WSL:
 
-```cmd
+```bash
 docker system prune -a --volumes
 ```
 
