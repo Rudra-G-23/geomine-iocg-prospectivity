@@ -1,0 +1,34 @@
+# Dataset lineage and versioning
+
+This map describes the data currently present in `data/`. “Creating stage” means the stage that first supplied or generated the dataset, not the stage that later inspected it. Evidence is local unless noted. See `.agents/context/WORK_LOG.md` and the linked manifests/reports for detailed run history.
+
+## Dataset map
+
+| Path | Contents / role | Creating stage | Lineage evidence and status |
+|---|---|---|---|
+| `data/raw/zip/130587_00_1.zip` | Preserved Geoscience Australia IOCG assessment archive | Supplied source data, before repository analysis | VERIFIED_LOCAL: archive inventory and source catalogue are documented in `docs/data/archive/inventory.json` and `docs/data/archive/GEOMINE_DATASET_GUIDE.md`. Official source: https://pid.geoscience.gov.au/dataset/ga/130587 |
+| `data/raw/TISA_IOCG_Prospectivity/` | Extracted assessment rasters, FileGDB, mask, criteria workbook and metadata | Raw-data acquisition/extraction stage (Phase 0 setup) | VERIFIED_LOCAL: files correspond to the supplied archive; extraction procedure/revision is not fully recorded, so exact creation run is UNVERIFIED. Preserve the entire directory and internal `.gdb` names. |
+| `data/raw/149917_01_1.xlsx` | GA major Australian deposits workbook used as a candidate label source | Supplied source data, before repository analysis | VERIFIED_LOCAL: recorded in Phase 0 inventory and Phase 1A manifest. Official source: https://pid.geoscience.gov.au/dataset/ga/149917 |
+| `data/samples/synthetic_spatial_ml.parquet` | Small synthetic table for teaching spatial ML mechanics; not GA evidence | Phase 0 education/notebook stage | VERIFIED_LOCAL: `data/samples/phase0_sample_manifest.json` explicitly labels it synthetic and discloses its teaching purpose. It is generated, but the manifest does not identify a deterministic generator command/code revision: exact reproduction lineage is UNVERIFIED. |
+| `data/processed/phase1a_cells.parquet` | Provisional 5 km EPSG:3577 real-data feature and label table | Phase 1A provisional extraction stage | VERIFIED_LOCAL: `data/processed/phase1a_manifest.json`, `data/processed/phase1a_schema.json`, `docs/phases/p1/phase-a2/docs/PHASE1A_FINAL_REPORT.md`; build module `src/geomine_iocg_prospectivity/phase1a.py`. The table is provisional, not approved training data. |
+| `data/processed/phase1a_deposit_audit.parquet`, `phase1a_footprint_audit.parquet`, `phase1a_spatial_verification.json` | Phase 1A label, footprint and spatial audit outputs | Phase 1A verification/audit stage | VERIFIED_LOCAL: output names and byte counts in `data/processed/phase1a_manifest.json`; detailed results in Phase 1A final report. |
+| `data/processed/phase1a_expert_comparison.parquet`, `phase1a_expert_schema.json` | Five GA expert potential maps isolated for comparison | Phase 1A comparison extraction stage | VERIFIED_LOCAL: manifest and schema identify comparison outputs; these maps are not model features or labels. |
+
+`data/processed/phase1a_manifest.json` currently lists eight generated files and their sizes. `data/processed/phase1a_schema.json` describes the provisional cell table. The sample manifest predates Phase 1A and its `real_table_path: null` status is historical; it must not be treated as current Phase 1A status.
+
+## Current DVC status
+
+DVC 3.67.1 is a project dependency. Five Parquet datasets are DVC-tracked: four Phase 1A processed outputs and the synthetic teaching sample. Their `.dvc` pointer files are intended for Git; the contents are in the local `.dvc/cache`. `data/raw/` remains excluded and untouched. The JSON manifests and schemas remain Git-tracked.
+
+No shared DVC remote is configured. The local cache provides version storage on this machine, but does not back up or share dataset contents and a clean checkout on another machine cannot retrieve them until a remote is configured and the data is pushed. Set up a remote with adequate capacity before tracking large raw data; do not add the approximately 4.9 GB raw tree to a local cache without considering the extra storage. Verify changes with `uv run dvc status`; use `uv run dvc add <path>` for new datasets and commit the resulting pointer files alongside their manifests.
+
+## Required record for future datasets
+
+For every new or changed dataset, record:
+
+- path, purpose, format, size, and whether it is source, derived, synthetic, or comparison-only;
+- creating phase/stage and producing command or script entry point;
+- Git revision, input paths and DVC versions (or SHA-256 hashes until DVC is active), parameters, and relevant CRS/units/NoData semantics;
+- manifest/schema and verification result, including DVC status once configured.
+
+Unknown provenance stays marked UNVERIFIED. Do not silently upgrade a provisional table to an approved modelling dataset.

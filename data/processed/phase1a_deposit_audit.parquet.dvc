@@ -1,0 +1,5 @@
+outs:
+- md5: 4fddd3c7f42e2c163637224e34a76a6b
+  size: 5145
+  hash: md5
+  path: phase1a_deposit_audit.parquet

@@ -1,3 +1,20 @@
+# Data
+data/raw/*
+*.pdf
+
+!data/samples/
+!data/samples/phase0_sample_manifest.json
+!data/samples/synthetic_spatial_ml.parquet
+!data/raw/README.md
+
+# Rebuilt local Phase 1A data and private deposit audit
+data/processed/*
+!data/processed/README.md
+!data/processed/phase1a_manifest.json
+!data/processed/phase1a_schema.json
+!data/processed/*.parquet.dvc
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

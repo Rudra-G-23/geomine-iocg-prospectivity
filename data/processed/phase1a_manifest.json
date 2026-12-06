@@ -1,0 +1,37 @@
+{
+  "resolution_m": 5000,
+  "datum_assumption": "GDA94",
+  "grid_origin_m": [
+    0,
+    0
+  ],
+  "footprint": "data/raw/TISA_IOCG_Prospectivity/IOCG_Prospectivity/TISA_Investigation_Area/TISA_Investigation_Area.shp",
+  "cells": 17830,
+  "labels": {
+    "named": 1094,
+    "numeric_coordinates": 1069,
+    "brief_bounds": 178,
+    "iocg_group": 29,
+    "tennant_creek_type": 19,
+    "ernest_henry_type": 10,
+    "inside_footprint": 16,
+    "unique_positive_cells": 14
+  },
+  "feature_coverage": {
+    "source_s6": 17830,
+    "driver_d3": 17830,
+    "pathway_p3": 17830,
+    "trap_t1b1": 17830
+  },
+  "elapsed_seconds": 31.79,
+  "files_bytes": {
+    "phase1a_manifest.json": 797,
+    "phase1a_footprint_audit.parquet": 14675,
+    "phase1a_spatial_verification.json": 5589,
+    "phase1a_cells.parquet": 318057,
+    "phase1a_expert_schema.json": 1069,
+    "phase1a_schema.json": 5854,
+    "phase1a_deposit_audit.parquet": 5145,
+    "phase1a_expert_comparison.parquet": 172196
+  }
+}
