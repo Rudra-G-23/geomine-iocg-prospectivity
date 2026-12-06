@@ -92,12 +92,13 @@ npm test
 npm run build
 ```
 
-From the package root, after creating the pinned exporter environment as documented in README:
+From the repository root, after synchronizing the locked project environment:
 
 ```bash
-.venv-export/bin/python -m pytest -q tests/test_snapshot.py
-uv run --no-project --python .venv-export/bin/python ruff format --check .
-uv run --no-project --python .venv-export/bin/python ruff check .
+uv sync --frozen
+uv run pytest -q tests/test_snapshot.py
+uv run ruff format --check .
+uv run ruff check .
 ```
 
 The execution environment kept the pinned interpreter outside the clean copy while all imported project modules resolved inside it. The commands above use the documented package-local interpreter path for reproduction. No raw GIS pipeline or notebook was rerun. Abort/request-identity protection and timeout/cancellation are covered by focused transport tests and source review; this report does not claim a separately instrumented browser race-stress benchmark.

@@ -31,7 +31,7 @@ The map sources, fonts and context labels are local. There is no external tile s
 
 ## Data contract and export
 
-`scripts/export_phase3_snapshot.py` imports the original canonical explanation and serving-validation functions without starting the FastAPI app. The packaged canonical modules are byte-identical to the reviewed archive. Their import dependencies are explicitly pinned in `requirements-export.txt`; raw rasters are never opened by this exporter.
+`scripts/export_phase3_snapshot.py` imports the original canonical explanation and serving-validation functions without starting the FastAPI app. The exporter uses the repository's canonical dependencies from `pyproject.toml` and `uv.lock`; raw rasters are never opened by this exporter.
 
 The exporter checks input hashes, model family/version, schema, row counts, unique IDs, grid-index consistency, geographic and projected coordinates, finite normalized values, missing/availability flags, component maxima, stored E2 reconstruction and average-rank percentiles. It rejects contradictions rather than repairing the scientific data silently.
 

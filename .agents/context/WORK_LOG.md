@@ -344,3 +344,15 @@ fail, 1 blocked, 0 model used); no live LLM is claimed. App is running at
 `/tmp/opencode/geomine-app.pid`. Docker Compose could not run because Docker Desktop WSL
 integration is disabled; that verification remains blocked. Report:
 `docs/engineering/local-sync/20261205T091428Z/SYNC_REPORT.md`.
+
+2026-12-06 canonical dependency cleanup: removed the root `requirements-export.txt` and
+updated the current Phase 3 exporter documentation to use the project `pyproject.toml`
+and `uv.lock` via `uv sync --frozen` and `uv run`. Historical manifests and archived
+evidence were preserved; no generated files or scientific artifacts were changed.
+
+VERIFIED_LOCAL: with `UV_CACHE_DIR=/tmp/geomine-uv-cache`, `uv sync --frozen` succeeded;
+`uv run pytest -q tests/test_snapshot.py` passed 20 tests; Ruff format/check passed for
+the exporter, snapshot pipeline and snapshot tests; the exporter `--help` command passed;
+and `git diff --check` passed. The root export requirements file is absent. The first
+validation attempt hit the sandbox's read-only default uv cache and was rerun successfully
+with the temporary project-specific cache.
