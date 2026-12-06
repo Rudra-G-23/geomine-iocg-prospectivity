@@ -521,7 +521,8 @@ export function AnalystPanel({
   const [showExamples, setShowExamples] = useState(false);
   const [useSelection, setUseSelection] = useState(true);
   const [announcement, setAnnouncement] = useState("");
-  const [provider, setProvider] = useState<AnalystProvider>("auto");
+  const [provider, setProvider] = useState<AnalystProvider>("deterministic");
+  const providerChosen = useRef(false);
   const [liveStatus, setLiveStatus] = useState<AnalystStatus | null>(null);
   const [mobile, setMobile] = useState(
     () => window.matchMedia("(max-width: 700px)").matches,
@@ -535,7 +536,7 @@ export function AnalystPanel({
   const examplesSurface = useRef<HTMLDivElement>(null);
   const pendingId = useRef(0);
   const consumedRequests = useRef(new Set<string>());
-  const liveClient = useRef(createLiveAnalystClient());
+  const liveClient = useRef(createLiveAnalystClient(import.meta.env.VITE_API_BASE || "/api"));
   const effectiveSelection = useSelection ? selection : null;
   const identity = sourceIdentity(meta, adapter.mode);
   const identityRef = useRef(identity);
@@ -556,7 +557,10 @@ export function AnalystPanel({
     const request = new AbortController();
     void liveClient.current
       .status(request.signal)
-      .then(setLiveStatus)
+      .then((status) => {
+        setLiveStatus(status);
+        if (!providerChosen.current) setProvider(status.configured_provider);
+      })
       .catch(() => setLiveStatus(null));
     return () => request.abort();
   }, [adapter.mode, activeIdentity]);
@@ -818,7 +822,7 @@ export function AnalystPanel({
   return (
     <section
       className="analyst-panel"
-      aria-label="Analyst prepared demo"
+      aria-label={adapter.mode === "snapshot" ? "Analyst saved scenarios" : "Grounded Analyst"}
       onKeyDown={(event) => {
         if (event.key === "Escape" && showExamples) {
           event.preventDefault();
@@ -831,7 +835,7 @@ export function AnalystPanel({
         <div>
           <Icon name="chat" size={17} />
           <h2>
-            Analyst <span>· Prepared demo</span>
+            Analyst <span>· {adapter.mode === "snapshot" ? "Saved scenarios" : "Verified evidence"}</span>
           </h2>
         </div>
         <p>
@@ -843,7 +847,7 @@ export function AnalystPanel({
           <LiveAnalystControls
             status={liveStatus}
             provider={provider}
-            onChange={setProvider}
+            onChange={(choice) => { providerChosen.current = true; setProvider(choice); }}
             disabled={busy}
           />
         )}

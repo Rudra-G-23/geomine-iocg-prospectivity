@@ -1,0 +1,6 @@
+# Optional override AFTER an image has actually been published to this registry.
+# docker compose -f compose.yaml -f compose.registry.yaml up -d --no-build
+services:
+  app:
+    image: ${GEOMINE_IMAGE:-ghcr.io/rudra-g-23/geomine-iocg-prospectivity:latest}
+    pull_policy: always

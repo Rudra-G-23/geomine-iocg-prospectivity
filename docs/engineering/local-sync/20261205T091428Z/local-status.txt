@@ -1,0 +1,4 @@
+## feat/sync-organized-product
+ D .agents/prompts/p4/01-integrate-grounded-analyst.md
+?? docs/engineering/
+?? geomine-organized-product.zip

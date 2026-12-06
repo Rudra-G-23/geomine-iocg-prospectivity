@@ -7,7 +7,7 @@
   ],
   "footprint": "union of all 31 input raster extents; complete core coverage at 25 subcell centres",
   "candidate_cells": 30678,
-  "coverage_helper_sha256": "f84614a33ac9147fe05ba3512985898795f2d020b1f96e7c73cbdd42ad95589e",
+  "coverage_helper_sha256": "558d4b26cc202ab92a1da25c1bf3f0fdd8b3cbf48cfd6226fc7cf3fa1f785b9c",
   "extent_sources": {
     "data/raw/TISA_IOCG_Prospectivity/IOCG_Input_Data/D1a_norm_int.tif": {
       "bounds": [
@@ -341,7 +341,7 @@
   },
   "feature_config": "docs/phases/p1/phase-b2/feature_eligibility.json",
   "feature_config_sha256": "daec157cbf208d6b481b44ac4faa7d329d9377fd31421b3a65af84b6825fdfab",
-  "code_sha256": "2d04edd8d2a114ee9cbbf8f885c60006b23dec71ff7ab34657e933a8e1933b7b",
+  "code_sha256": "1ead3a7693a721bde02e873a09382301623b9ed5b0309c3169a6a9cc9302351b",
   "inputs": {
     "data/raw/149917_01_1.xlsx": {
       "bytes": 1052874,
@@ -417,23 +417,23 @@
     }
   },
   "outputs": {
-    "data/processed/phase1b_cells.parquet": {
+    "data/processed/phase-1b/phase1b_cells.parquet": {
       "bytes": 536180,
       "sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d"
     },
-    "data/processed/phase1b_deposit_audit.parquet": {
+    "data/processed/phase-1b/phase1b_deposit_audit.parquet": {
       "bytes": 6176,
       "sha256": "49ec65c8a09392eaf5f089b3196cd24215ff50dc49fec589544f57d0b625ff52"
     },
-    "data/processed/phase1b_expert_comparison.parquet": {
+    "data/processed/phase-1b/phase1b_expert_comparison.parquet": {
       "bytes": 255332,
       "sha256": "d64aea70188fc7f8999f4f832496fe7f87d2db73940a8975bf0ec7fdf5574180"
     },
-    "data/processed/phase1b_schema.json": {
+    "data/processed/phase-1b/phase1b_schema.json": {
       "bytes": 5906,
       "sha256": "f8d6148211551fa9e36a890e63f500219f44c483ded2d1aa808b2bd4cff1e317"
     },
-    "data/processed/phase1b_expert_schema.json": {
+    "data/processed/phase-1b/phase1b_expert_schema.json": {
       "bytes": 1069,
       "sha256": "638ea2050d53b109c53e79f49c3d6c89e5b64623ca0463f39a1fd83f0d4c4fda"
     }

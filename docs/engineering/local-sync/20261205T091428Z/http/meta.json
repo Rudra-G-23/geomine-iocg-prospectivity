@@ -1,0 +1,244 @@
+{
+  "study_area": "Tennant Creek-Mount Isa IOCG study footprint",
+  "grid_resolution_m": 5000,
+  "grid_crs": "EPSG:3577",
+  "display_crs": "EPSG:4326",
+  "cell_count": 30380,
+  "data_sources": [
+    "Geoscience Australia TISA IOCG normalized criterion rasters",
+    "Australian mineral deposits workbook 149917_01_1.xlsx for post-score target distance"
+  ],
+  "feature_definitions": [
+    {
+      "column": "source_s6",
+      "layer": "S6_norm_int",
+      "parent": "AusLAMP mantle conductivity"
+    },
+    {
+      "column": "source_s2",
+      "layer": "S2_norm_int",
+      "parent": "Solid Geology"
+    },
+    {
+      "column": "driver_d3",
+      "layer": "D3_norm_int",
+      "parent": "AusREM crustal tomography"
+    },
+    {
+      "column": "driver_d1a",
+      "layer": "D1a_norm_int",
+      "parent": "Solid Geology"
+    },
+    {
+      "column": "pathway_p3",
+      "layer": "P3_norm_int",
+      "parent": "AusREM mantle Vsv gradient"
+    },
+    {
+      "column": "pathway_p4",
+      "layer": "P4_norm_int",
+      "parent": "AusLAMP crustal conductivity"
+    },
+    {
+      "column": "trap_t1b1",
+      "layer": "T1b1_norm_int",
+      "parent": "Magnetite/hematite inversion"
+    },
+    {
+      "column": "trap_t1c4",
+      "layer": "T1c4_norm_int",
+      "parent": "Magnetite/hematite inversion"
+    }
+  ],
+  "component_definitions": {
+    "source": [
+      "source_s6",
+      "source_s2"
+    ],
+    "energy": [
+      "driver_d3",
+      "driver_d1a"
+    ],
+    "pathway": [
+      "pathway_p3",
+      "pathway_p4"
+    ],
+    "deposition": [
+      "trap_t1b1",
+      "trap_t1c4"
+    ]
+  },
+  "selected_model": {
+    "name": "E2 expanded geological baseline",
+    "version": "phase-b3-v1",
+    "score_formula": "100 * (source * energy * pathway * deposition) ** 0.25",
+    "component_rule": "maximum of two normalized criteria",
+    "probability": false
+  },
+  "evaluated_alternatives": [
+    "E0 geological baseline",
+    "E3 logistic",
+    "E3 bagged logistic"
+  ],
+  "comparison_only": "GA expert final potential; never a predictor",
+  "spatial_validation": [
+    {
+      "fold": "west",
+      "model": "e0_baseline",
+      "cells": 16982,
+      "positives": 15,
+      "auc": 0.4989391171096835,
+      "capture_5": 0.0479818246193792,
+      "capture_10": 0.09808804437625399,
+      "capture_20": 0.19830048389000351,
+      "zero_scores": 16946,
+      "cells_in_ties": 16946,
+      "distinct_scores": 37
+    },
+    {
+      "fold": "west",
+      "model": "e2_baseline",
+      "cells": 16982,
+      "positives": 15,
+      "auc": 0.5806919313962398,
+      "capture_5": 0.2095106265694861,
+      "capture_10": 0.25111533043425,
+      "capture_20": 0.33432473816377783,
+      "zero_scores": 16327,
+      "cells_in_ties": 16332,
+      "distinct_scores": 653
+    },
+    {
+      "fold": "west",
+      "model": "e3_logistic",
+      "cells": 16982,
+      "positives": 15,
+      "auc": 0.1425924834482623,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.0,
+      "zero_scores": 0,
+      "cells_in_ties": 9850,
+      "distinct_scores": 7494
+    },
+    {
+      "fold": "west",
+      "model": "e3_bagged",
+      "cells": 16982,
+      "positives": 15,
+      "auc": 0.43144731930610397,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.0,
+      "zero_scores": 0,
+      "cells_in_ties": 9850,
+      "distinct_scores": 7494
+    },
+    {
+      "fold": "west",
+      "model": "ga_expert",
+      "cells": 16982,
+      "positives": 15,
+      "auc": 0.9682167344452958,
+      "capture_5": 0.8,
+      "capture_10": 0.8666666666666667,
+      "capture_20": 1.0,
+      "zero_scores": 0,
+      "cells_in_ties": 4601,
+      "distinct_scores": 12666
+    },
+    {
+      "fold": "east",
+      "model": "e0_baseline",
+      "cells": 13398,
+      "positives": 10,
+      "auc": 0.7730803704810277,
+      "capture_5": 0.5,
+      "capture_10": 0.610176998302756,
+      "capture_20": 0.6534906651580054,
+      "zero_scores": 12373,
+      "cells_in_ties": 12584,
+      "distinct_scores": 835
+    },
+    {
+      "fold": "east",
+      "model": "e2_baseline",
+      "cells": 13398,
+      "positives": 10,
+      "auc": 0.761323573349268,
+      "capture_5": 0.5,
+      "capture_10": 0.6,
+      "capture_20": 0.6339656791599079,
+      "zero_scores": 11713,
+      "cells_in_ties": 11889,
+      "distinct_scores": 1531
+    },
+    {
+      "fold": "east",
+      "model": "e3_logistic",
+      "cells": 13398,
+      "positives": 10,
+      "auc": 0.3314273976695548,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.0,
+      "zero_scores": 0,
+      "cells_in_ties": 8370,
+      "distinct_scores": 5278
+    },
+    {
+      "fold": "east",
+      "model": "e3_bagged",
+      "cells": 13398,
+      "positives": 10,
+      "auc": 0.7590864953689871,
+      "capture_5": 0.3,
+      "capture_10": 0.4,
+      "capture_20": 0.6,
+      "zero_scores": 0,
+      "cells_in_ties": 8370,
+      "distinct_scores": 5278
+    },
+    {
+      "fold": "east",
+      "model": "ga_expert",
+      "cells": 13398,
+      "positives": 10,
+      "auc": 0.7669031968927398,
+      "capture_5": 0.0,
+      "capture_10": 0.0,
+      "capture_20": 0.8,
+      "zero_scores": 0,
+      "cells_in_ties": 6147,
+      "distinct_scores": 7506
+    }
+  ],
+  "limitations": [
+    "Scores are rankings, not deposit probabilities",
+    "Workbook coordinate datum is an unverified GDA94 assumption",
+    "Parent-map provenance and label independence remain unresolved",
+    "Model selection used inspected validation deposits"
+  ],
+  "ask_interface": "POST /ask is available through geomine_iocg_prospectivity.analyst_app:app; evidence is retrieved from this API before optional Groq/Ollama selection",
+  "analyst_capabilities": {
+    "providers": [
+      "auto",
+      "groq",
+      "ollama",
+      "deterministic"
+    ],
+    "default_provider": "deterministic",
+    "model_calls_server_side": true,
+    "tool_evidence_required": true,
+    "coverage": "optional sampled artifact; unknown until measured"
+  },
+  "build": {
+    "run_id": "20261205T091553703264Z",
+    "bundle_sha256": "4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477",
+    "artifact_source": "versioned_bundle",
+    "generated_at": "2026-12-05T09:18:37.247273+00:00"
+  },
+  "source_revision": "4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477",
+  "generated_at": "2026-12-05T09:18:37.247273+00:00",
+  "coverage_status": "measured"
+}

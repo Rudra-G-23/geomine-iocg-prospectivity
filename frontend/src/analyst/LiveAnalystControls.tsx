@@ -20,9 +20,9 @@ export function LiveAnalystControls({ status, provider, onChange, disabled }: {
     {!status ? <p role="status">{LOCAL_ANALYST_SETUP.message}</p> :
       <p role="status">Groq key: {status.groq_configured ? 'configured' : 'not configured'} · Ollama: {status.ollama_model_installed ? 'model installed' : status.ollama_reachable ? 'model not installed' : 'not reachable'}</p>}
     {(!status || !status.ollama_model_installed) && <details><summary>Run without a hosted API key</summary>
-      <p>Run these commands in a local terminal, not in the browser. Skip the download if the model is already installed.</p>
+      <p>For an existing host installation, run these commands in its terminal. For Docker-managed Ollama, enable the ollama profile in the setup guide. Skip the download if the model is installed.</p>
       <pre>{LOCAL_ANALYST_SETUP.ollamaStart}{'\n'}{LOCAL_ANALYST_SETUP.ollamaModel}</pre>
-      <p>Start the GeoMine API separately:</p><pre style={{whiteSpace:'pre-wrap'}}>{LOCAL_ANALYST_SETUP.backend}</pre>
+      <p>Start the complete GeoMine application:</p><pre style={{whiteSpace:'pre-wrap'}}>{LOCAL_ANALYST_SETUP.backend}</pre>
     </details>}
   </div>;
 }

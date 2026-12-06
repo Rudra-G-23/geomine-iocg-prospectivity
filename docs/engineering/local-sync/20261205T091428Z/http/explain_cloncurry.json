@@ -1,0 +1,122 @@
+{
+  "cell_id": "r-451_c175",
+  "latitude": -20.71220443230798,
+  "longitude": 140.48059562411765,
+  "x_m": 877500.0,
+  "y_m": -2252500.0,
+  "score": 0.0,
+  "percentile": 46.15042791310072,
+  "percentile_is_informative": false,
+  "components": {
+    "source": 1.0,
+    "energy": 0.336,
+    "pathway": 1.0,
+    "deposition": 0.0
+  },
+  "criteria": {
+    "source_s6": 1000.0,
+    "source_s2": 0.0,
+    "driver_d3": 336.0,
+    "driver_d1a": 0.0,
+    "pathway_p3": 349.0,
+    "pathway_p4": 1000.0,
+    "trap_t1b1": 0.0,
+    "trap_t1c4": 0.0
+  },
+  "winning_criteria": {
+    "source": [
+      "source_s6"
+    ],
+    "energy": [
+      "driver_d3"
+    ],
+    "pathway": [
+      "pathway_p4"
+    ],
+    "deposition": [
+      "trap_t1b1",
+      "trap_t1c4"
+    ]
+  },
+  "drivers": [
+    "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4).",
+    "Source is 1.000, set by AusLAMP mantle conductivity (source_s6).",
+    "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+  ],
+  "favorable_evidence": [
+    "Pathway is 1.000, set by AusLAMP crustal conductivity (pathway_p4).",
+    "Source is 1.000, set by AusLAMP mantle conductivity (source_s6).",
+    "Energy is 0.336, set by AusREM crustal tomography (driver_d3)."
+  ],
+  "limiting_evidence": [
+    "Deposition is zero because available criteria (trap_t1b1, trap_t1c4) respond at zero in this cell; this is not proof of mineral absence."
+  ],
+  "zero_score_explanation": "The deposition component responds at zero, making the product of the four components and its geometric mean zero. This is criterion nonresponse, not proof of mineral absence.",
+  "coverage": {
+    "source_s6": true,
+    "source_s2": true,
+    "driver_d3": true,
+    "driver_d1a": true,
+    "pathway_p3": true,
+    "pathway_p4": true,
+    "trap_t1b1": true,
+    "trap_t1c4": true
+  },
+  "missing_criteria": [],
+  "complete_coverage": true,
+  "thin_coverage": false,
+  "ga_comparison_score": 0.18399766087532043,
+  "model_version": "phase-b3-v1",
+  "formula": "100 * (source * energy * pathway * deposition) ** 0.25; each component is max(two criteria / 1000)",
+  "limitations": "The score is a relative geological evidence ranking, not a deposit probability. A zero criterion is nonresponse, not proof of mineral absence. Criterion provenance and workbook coordinate datum have unresolved uncertainty. The selected model was chosen after inspection of validation deposits. Zero-score cells share an average-rank percentile that is not evidence of moderate prospectivity.",
+  "measured_coverage": {
+    "status": "measured",
+    "thin_coverage": false,
+    "thin_layers": [],
+    "fractions": [
+      {
+        "criterion": "source_s6",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "source_s2",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "driver_d3",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "driver_d1a",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "pathway_p3",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "pathway_p4",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "trap_t1b1",
+        "valid_percent": 100.0,
+        "thin": false
+      },
+      {
+        "criterion": "trap_t1c4",
+        "valid_percent": 100.0,
+        "thin": false
+      }
+    ],
+    "thin_threshold_percent": 80.0,
+    "samples_per_axis": 10,
+    "method": "Estimated fraction of valid raster pixels at regular subcell sample centres; not a geological confidence probability."
+  }
+}

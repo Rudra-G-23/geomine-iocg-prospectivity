@@ -20,7 +20,8 @@ from rasterio.transform import from_origin
 from rasterio.vrt import WarpedVRT
 from shapely import contains_xy
 
-ROOT = Path(__file__).resolve().parents[2]
+from geomine_iocg_prospectivity.paths import ROOT
+
 RAW = ROOT / "data/raw/TISA_IOCG_Prospectivity"
 FEATURES = ROOT / "docs/phases/p1/phase-b2/feature_eligibility.json"
 BRIEF_BOUNDS = (130.25, -22.55, 142.12, -13.11)
@@ -227,18 +228,13 @@ def build(resolution: int, datum: str, output: Path) -> dict:
             how="left",
             validate="1:1",
         )
-    import importlib.util
+    from geomine_iocg_prospectivity.pipeline.footprints import coverage
 
-    spec = importlib.util.spec_from_file_location(
-        "footprints", ROOT / "docs/phases/p1/phase-b1/analyze_footprints.py"
-    )
-    coverage_module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(coverage_module)
     rr = np.rint((transform.f - table["y_m"].to_numpy()) / -transform.e - 0.5).astype(int)
     cc = np.rint((table["x_m"].to_numpy() - transform.c) / transform.a - 0.5).astype(int)
     keep = np.ones(table.height, dtype=bool)
     for feature in features:
-        valid, sampled = coverage_module.coverage(
+        valid, sampled = coverage(
             source_dir / f"{feature['source_layer']}.tif", transform, shape, rr, cc
         )
         keep &= valid & sampled
@@ -374,7 +370,7 @@ def build(resolution: int, datum: str, output: Path) -> dict:
         "footprint": "union of all 31 input raster extents; complete core coverage at 25 subcell centres",
         "candidate_cells": candidate_cells,
         "coverage_helper_sha256": sha256_file(
-            ROOT / "docs/phases/p1/phase-b1/analyze_footprints.py"
+            ROOT / "src/geomine_iocg_prospectivity/pipeline/footprints.py"
         ),
         "extent_sources": extent_sources,
         "producing_command": "python -m geomine_iocg_prospectivity.phase1b_dataset",

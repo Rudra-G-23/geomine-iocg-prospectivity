@@ -12,7 +12,7 @@ from .schemas import ProviderName
 
 @dataclass(frozen=True)
 class Settings:
-    provider: str = "auto"
+    provider: str = "deterministic"
     groq_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"
     ollama_url: str = "http://127.0.0.1:11434"
@@ -24,7 +24,7 @@ class Settings:
     @classmethod
     def from_env(cls):
         return cls(
-            provider=os.getenv("GEOMINE_ANALYST_PROVIDER", "auto"),
+            provider=os.getenv("GEOMINE_ANALYST_PROVIDER", "deterministic"),
             groq_key=os.getenv("GROQ_API_KEY", "").strip(),
             groq_model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
             ollama_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/"),

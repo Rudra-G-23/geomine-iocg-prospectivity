@@ -25,10 +25,10 @@ export interface AnalystStatus {
 }
 
 export const LOCAL_ANALYST_SETUP = {
-  backend: 'uv run uvicorn geomine_iocg_prospectivity.analyst_app:app --host 127.0.0.1 --port 8000',
+  backend: 'docker compose up --build -d',
   ollamaStart: 'ollama serve',
   ollamaModel: 'ollama pull qwen3:1.7b',
-  message: 'The live analyst backend is unavailable. The existing snapshot map and prepared answers still work. Start the local FastAPI service; for no-key inference, start Ollama with an installed model.',
+  message: 'The analyst service could not be reached. Check the application service and retry; provider setup is described in the setup guide. Verified API answers do not need an LLM key.',
 } as const;
 
 export class AnalystUnavailable extends Error {}
@@ -59,7 +59,7 @@ export function createLiveAnalystClient(apiBase = '/api') {
       const payload = JSON.stringify(request);
       const res = await call<LiveAskResponse>('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }, signal);
       if (typeof res.answer !== 'string' || !Array.isArray(res.tool_calls) || !res.grounding || !Array.isArray(res.focus_cells)) {
-        throw new AnalystUnavailable('Analyst response contract mismatch. Keep the prepared answer available.');
+        throw new AnalystUnavailable('Analyst response contract mismatch. Retry after checking the application service.');
       }
       if (request.request_id && res.request_id !== request.request_id) throw new AnalystUnavailable('Stale Analyst response.');
       // A grounding failure must be surfaced as unavailable, never as a successful scientific answer.

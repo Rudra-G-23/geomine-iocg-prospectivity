@@ -294,3 +294,78 @@ Limitations: no DVC remote; snapshot and `dist` are intentionally Git-ignored an
 **Verification:** 92 Python tests plus 7 subtests passed; the Phase 4 suite passed 29 tests; `npm run typecheck`, 167 frontend tests, production build, `uv run ruff format --check .` and `uv run ruff check .` passed. `scripts/build_phase4_coverage.py` processed all eight real TIFF inputs serially and reported 30,380 cells, zero thin cells and zero positive-score thin cells. Deterministic and Ollama ten-question transcripts are under `eval/phase4_results/`: both have 9 PASS, 0 FAIL and Q8 BLOCKED; Ollama used zero model answers and delivered verified fallback for the model-dependent questions. The unseen native-tool check did not pass with the local model.
 
 **Limitations:** The current environment lacks Chromium/Chrome and Playwright, so live Analyst click-through screenshots and browser console verification were not rerun; existing Phase 3 browser evidence remains historical. Docker was not run. Q8 is honestly unknown/blocked, not a pass. Full evidence and launch instructions are in `docs/phases/p4/PHASE4_TEST_REPORT.md` and `README_PHASE4.md`.
+
+
+## 2026-12-05 — Repository organization and real-data product verification
+
+Owner authorization: full repository organization, raw-to-app workflow, Docker lifecycle,
+future model build preservation, clean documentation, and a safe local synchronization
+prompt. No remote Git writes, image publishing, or Pages deployment were performed.
+
+Read all 99 source Markdown documents structurally and reviewed active scientific and
+engineering contracts with the supplied brief/JD. Inventory accounts for 561 original
+payload files; 29 historical navigation links repaired and 3 duplicate groups retained.
+Reusable helpers moved into the Python package with compatibility launchers. Added safe
+nested raw extraction, complete pipeline, provenance/cache DAG, validated immutable bundles,
+atomic activation/recovery, combined web app, Compose and future GHCR workflows. Preserved
+E2 scoring and scientific limitations; current map/API/analyst share artifacts and coverage.
+
+VERIFIED_LOCAL: official two raw downloads rebuilt successfully (first extraction/build
+118.105s; final source build 77.584s); optional legacy branch 95.450s; cached rerun 8.789s with
+8 cached stages plus fresh validation. Final active build organized-final-20261205.
+117 Python tests + 7 subtests passed; 175 frontend tests passed; TypeScript/build/Ruff and
+wheel build passed. 13 actual HTTP checks passed. Analyst 9 pass / 0 fail / 1 blocked, 10 grounded,
+0 accepted LLM answers. Q8 remains blocked because sampled thin cells=0. Compose actual
+rendering passed for default/Ollama/GHCR; no Docker daemon runtime or fresh browser test.
+Chromium acquisition returned 403. See docs/engineering/VERIFICATION.md and JSON receipts.
+Original changed/relocated bytes preserved in docs/archive/pre-reorganization/; source and
+delivery manifests support safe merging without overwriting local raw data or secrets.
+
+2026-12-05 local synchronization: merged the reorganized `geomine-organized-product.zip`
+(SHA-256 `343f0f40441874673c09f1413ce7c1654bb54e80984309e45958cd2057d7b9a1`) into a new
+branch `feat/sync-organized-product` from HEAD `b66fa9d`, without commits or pushes. The
+1,482-file delivery manifest verified exactly; 108 paths were added, 70 baseline-matching
+paths replaced, 428 unchanged, 875 delivered generated outputs left for local rebuild, and
+three local-only paths preserved. One uncommitted local deletion of the historical Phase 4
+prompt was resolved by restoring the source file. Pre-edit backup of 498 files
+(83,623,086 bytes) is at `/home/rudra/learn/geomine-sync-backup-20261205T091428Z`, with
+`FILE_DECISIONS.csv`, hashes and restore mapping under
+`docs/engineering/local-sync/20261205T091428Z/`.
+
+VERIFIED_LOCAL: `python3 geomine.py pipeline` passed all 9 stages in 169.163 s and activated
+run `20261205T091553703264Z` / model `phase-b3-v1` (30,380 cells, 25 positive, 28,040
+zero-score, 28 known deposit records, 20 saved targets), bundle SHA-256
+`4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477`. Checks: 117 Python
+tests + 7 subtests, 175 frontend tests across 11 files, typecheck, production build, Ruff
+format/check, `dvc status`, 13 HTTP checks, and headless Chromium map/candidate/cell/analyst
+interaction with no console or request errors. Analyst remained deterministic (9 pass, 0
+fail, 1 blocked, 0 model used); no live LLM is claimed. App is running at
+`http://127.0.0.1:8000/`, with the current listener PID recorded in
+`/tmp/opencode/geomine-app.pid`. Docker Compose could not run because Docker Desktop WSL
+integration is disabled; that verification remains blocked. Report:
+`docs/engineering/local-sync/20261205T091428Z/SYNC_REPORT.md`.
+
+2026-12-06 canonical dependency cleanup: removed the root `requirements-export.txt` and
+updated the current Phase 3 exporter documentation to use the project `pyproject.toml`
+and `uv.lock` via `uv sync --frozen` and `uv run`. Historical manifests and archived
+evidence were preserved; no generated files or scientific artifacts were changed.
+
+VERIFIED_LOCAL: with `UV_CACHE_DIR=/tmp/geomine-uv-cache`, `uv sync --frozen` succeeded;
+`uv run pytest -q tests/test_snapshot.py` passed 20 tests; Ruff format/check passed for
+the exporter, snapshot pipeline and snapshot tests; the exporter `--help` command passed;
+and `git diff --check` passed. The root export requirements file is absent. The first
+validation attempt hit the sandbox's read-only default uv cache and was rerun successfully
+with the temporary project-specific cache.
+
+2026-12-06 development version and GHCR workflow readiness: changed the package version
+from `0.1.0` to `0.1.0.dev0` in `pyproject.toml` and `uv.lock`. Added `attestations: write`
+and `id-token: write` to the manual GHCR container job because it enables BuildKit
+provenance and SBOM attestations. No image was published.
+
+VERIFIED_LOCAL: `UV_CACHE_DIR=/tmp/geomine-uv-cache uv lock --check` passed; installed
+package metadata reports `0.1.0.dev0`; and `git diff --check` passed. GitHub Actions and
+GHCR publication were not executed from this checkout.
+
+2026-12-06 follow-up: the requested package version is `0.0.1`; synchronized the editable
+package entry in `uv.lock` with the existing `pyproject.toml` value. `uv lock --check`,
+package metadata inspection, and `git diff --check` passed.

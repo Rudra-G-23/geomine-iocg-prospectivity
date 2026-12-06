@@ -52,19 +52,18 @@ To create a new static preview after changes, run `npm run build`. The built app
 
 ## Regenerate the snapshot
 
-The standalone package includes the two validated Parquets, their matching manifests, the canonical explanation/validation modules, and `requirements-export.txt`. From the delivery root, with `uv` installed:
+The integrated repository uses its canonical `pyproject.toml` and `uv.lock`. From the repository root, with `uv` installed:
 
 ```bash
-uv venv .venv-export --python 3.12
-uv pip install --python .venv-export/bin/python -r requirements-export.txt
-.venv-export/bin/python scripts/export_phase3_snapshot.py
+uv sync --frozen
+uv run python scripts/export_phase3_snapshot.py
 ```
 
-Python 3.12.16 was used for standalone regeneration checks. The original repository uses Python 3.13 or later; in that existing compatible `uv` environment, the equivalent command is `uv run python scripts/export_phase3_snapshot.py`. The exporter accepts `--cells PATH`, `--deposits PATH`, `--output PATH` and an optional `--generated-at ISO_TIMESTAMP`. The selected inputs must match the reviewed configuration/manifests; it fails on mismatches rather than combining unrelated versions.
+The exporter accepts `--cells PATH`, `--deposits PATH`, `--output PATH` and an optional `--generated-at ISO_TIMESTAMP`. The selected inputs must match the reviewed configuration/manifests; it fails on mismatches rather than combining unrelated versions.
 
 The default export destination is `frontend/public/snapshot/`, with a provenance copy at `data/processed/phase-3/snapshot_manifest.json`. Rebuild the frontend after regeneration so `frontend/dist` contains the same snapshot version. Canonical Python imports include GeoPandas/Rasterio, so those dependencies are pinned even though this exporter does not open the raw raster collection. Cell explanations are exported into bounded on-demand chunks; the initial browser load does not fetch every explanation.
 
-The basemap already works without regeneration. If you intentionally need to reproduce it, the optional command `.venv-export/bin/python scripts/build_phase3_basemap.py` downloads only the pinned Natural Earth sources, verifies their hashes and writes the same small local subset. This step needs internet and Shapely; normal snapshot viewing does not. Its cache is separate from deliverable data.
+The basemap already works without regeneration. If you intentionally need to reproduce it, run `uv run python scripts/build_phase3_basemap.py`; it downloads only the pinned Natural Earth sources, verifies their hashes and writes the same small local subset. This step needs internet and Shapely; normal snapshot viewing does not. Its cache is separate from deliverable data.
 
 ## Local API mode
 

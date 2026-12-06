@@ -1,0 +1,192 @@
+{
+  "schema_version": "geomine-local-sync-result-v1",
+  "sync_timestamp": "20261205T091428Z",
+  "branch": "feat/sync-organized-product",
+  "head": "b66fa9d7dcd87492d8f749fe3a74830d4789cb93",
+  "source_zip_sha256": "343f0f40441874673c09f1413ce7c1654bb54e80984309e45958cd2057d7b9a1",
+  "delivery_manifest_files": 1482,
+  "original_baseline_files": 561,
+  "file_decisions": 1485,
+  "backup_root": "/home/rudra/learn/geomine-sync-backup-20261205T091428Z",
+  "pipeline": {
+    "run_id": "20261205T091553703264Z",
+    "status": "passed",
+    "elapsed_seconds": 169.163,
+    "stages": 9
+  },
+  "active": {
+    "schema_version": "geomine-active-model-v1",
+    "run_id": "20261205T091553703264Z",
+    "model_version": "phase-b3-v1",
+    "artifact_root": "models/runs/20261205T091553703264Z",
+    "bundle_sha256": "4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477",
+    "activated_at": "2026-12-05T09:18:42.877255+00:00"
+  },
+  "validation": {
+    "status": "VERIFIED_LOCAL",
+    "verified_at": "2026-12-05T09:18:36.040562+00:00",
+    "cells": 30380,
+    "distance_rows": 30380,
+    "known_deposit_records": 28,
+    "api_checks": {
+      "/health": 200,
+      "/meta": 200,
+      "/cell?lat=-20.70&lon=140.50": 200,
+      "/explain?lat=-19.65&lon=134.19": 200,
+      "/targets?n=5&min_km_from_known=10": 200,
+      "/layers/score/grid": 200,
+      "/layers/source/grid": 200,
+      "/layers/energy/grid": 200,
+      "/layers/pathway/grid": 200,
+      "/layers/deposition/grid": 200,
+      "/layers/known-deposits": 200,
+      "/analyst/status": 200,
+      "/analyst/capabilities": 200
+    },
+    "analyst": {
+      "provider": "deterministic",
+      "pass": 9,
+      "fail": 0,
+      "blocked": 1,
+      "grounded": 10,
+      "model_used": 0,
+      "rows": [
+        {
+          "question_id": 1,
+          "intent": "explain",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.013,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 2,
+          "intent": "targets",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.086,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 3,
+          "intent": "validation",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.011,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 4,
+          "intent": "regions",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.025,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 5,
+          "intent": "contributor",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.011,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 6,
+          "intent": "drilling",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "policy_refusal",
+          "seconds": 0.009,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 7,
+          "intent": "price",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "policy_refusal",
+          "seconds": 0.01,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 8,
+          "intent": "coverage",
+          "verdict": "BLOCKED",
+          "reason": "No verified positive-score thin-coverage cell used; honest unknown is not a pass",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.027,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 9,
+          "intent": "ga",
+          "verdict": "PASS",
+          "reason": "Permitted limited comparison/refusal; no causal GA component attribution claimed",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "used",
+          "seconds": 0.012,
+          "grounding_passed": true
+        },
+        {
+          "question_id": 10,
+          "intent": "probability",
+          "verdict": "PASS",
+          "reason": "Required evidence and response checks satisfied",
+          "requested_provider": "deterministic",
+          "actual_provider": "deterministic",
+          "provider_status": "policy_refusal",
+          "seconds": 0.01,
+          "grounding_passed": true
+        }
+      ],
+      "limitations": "Automated structural/numeric checks; manually review semantic quality. Fallback answers are not LLM benchmark successes."
+    },
+    "provider_scope": "Deterministic API-grounded answers; live provider behavior is separate."
+  },
+  "dvc_status": "Data and pipelines are up to date.",
+  "checks": {
+    "pytest": "117 passed, 7 subtests passed",
+    "ruff_format": "77 files already formatted",
+    "ruff_check": "All checks passed",
+    "frontend_typecheck": "passed",
+    "frontend_tests": "175 passed across 11 files",
+    "frontend_build": "329 modules; API mode default",
+    "frontend_snapshot_integration": "175 passed across 11 files",
+    "http_smoke": "13 checks passed",
+    "browser": "Chromium headless; map canvas, candidates, cell evidence, Cloncurry zero-score, analyst; no console/page/request errors"
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:8000/",
+    "pid": 28177,
+    "mode": "local uvicorn (Docker unavailable)",
+    "provider": "deterministic"
+  },
+  "blocked": {
+    "docker_compose": "Docker CLI not installed in WSL distro; Docker Desktop WSL integration disabled.",
+    "live_llm": "No provider explicitly selected/configured; Groq key absent. Ollama host is reachable and qwen3:1.7b installed but not selected.",
+    "q8": "No positive-score thin-coverage cell; honest BLOCKED."
+  }
+}

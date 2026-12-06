@@ -86,6 +86,6 @@ The bundled `frontend/e2e/browser-harness.html` opens the real production app in
 
 ## Data scope and roadmap
 
-Read [DATA_USAGE.md](../../data/DATA_USAGE.md) for the full processed-archive inventory and current consumption: the browser uses JSON/GeoJSON; two Parquets produced the original snapshot, and the third packaged distance table remains a separate validated artifact. No data replacement or snapshot re-export was performed for this simplification.
+Read [DATA_USAGE.md](../../../../../data/DATA_USAGE.md) for the full processed-archive inventory and current consumption: the browser uses JSON/GeoJSON; two Parquets produced the original snapshot, and the third packaged distance table remains a separate validated artifact. No data replacement or snapshot re-export was performed for this simplification.
 
 Section 14 remains documentation-only future work. No live LLM, deployment, new GA/criterion map, subtype filter, arbitrary-cell distance export, regional aggregation or dynamic saved-candidate search is added by V2. Current unsupported questions must stay visibly unsupported.

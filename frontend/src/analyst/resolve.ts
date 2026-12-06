@@ -1,3 +1,4 @@
+import { metadataSourceRevision } from "../interactions/dataIdentity";
 import { COMPONENTS } from "../data/types";
 import type {
   Component,
@@ -108,8 +109,8 @@ async function anchoredExplanation(
 function contextFor(request: DemoRequest): DemoContext {
   return {
     modelVersion: request.meta.selected_model.version,
-    snapshotGeneratedAt: request.meta.generated_at,
-    sourceRevision: request.meta.source_revision,
+    snapshotGeneratedAt: request.meta.generated_at ?? undefined,
+    sourceRevision: metadataSourceRevision(request.meta),
     dataMode: request.adapter.mode,
     selectedCellId: request.selection?.cell_id ?? null,
     answeredCellId: request.selection?.cell_id ?? null,

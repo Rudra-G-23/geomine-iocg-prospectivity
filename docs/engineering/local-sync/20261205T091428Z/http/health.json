@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "dataset_status": "validated",
+  "cells": 30380,
+  "selected_model_version": "phase-b3-v1",
+  "api_version": "phase-2-v1",
+  "run_id": "20261205T091553703264Z",
+  "bundle_sha256": "4b15486b1745b3a0f9f903db336291ec11eaf45ffbfcf1e37291bbc85be17477",
+  "artifact_source": "versioned_bundle"
+}

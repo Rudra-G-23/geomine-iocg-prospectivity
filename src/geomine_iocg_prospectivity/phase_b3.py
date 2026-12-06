@@ -332,8 +332,11 @@ def main():
         distance = np.minimum(distance, np.linalg.norm(cell_xy - point, axis=1))
     selected = []
     for index in np.argsort(-improved, kind="stable"):
-        if distance[index] >= 10000 and all(
-            np.linalg.norm(cell_xy[index] - cell_xy[prior]) >= 20000 for prior in selected
+        if (
+            np.isfinite(improved[index])
+            and improved[index] > 0
+            and distance[index] >= 10000
+            and all(np.linalg.norm(cell_xy[index] - cell_xy[prior]) >= 20000 for prior in selected)
         ):
             selected.append(int(index))
         if len(selected) == 20:
@@ -391,7 +394,9 @@ def main():
             name: int(covered[:, i].sum()) for i, name in enumerate(names)
         },
         "folds": folds,
-        "serving_family": "bagged_logistic_development_candidate",
+        "serving_family": "expanded_geological_baseline",
+        "evaluated_alternative_family": "bagged_logistic_development_candidate",
+        "selected_model_version": config["version"],
         "selected_serving_family": "expanded_geological_baseline",
         "selected_score_transform": "100 * product(component_maxima) ** 0.25",
         "serving_intercept": intercept,

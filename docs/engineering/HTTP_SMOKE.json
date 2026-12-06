@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-05T08:16:24.687202+00:00",
+  "mode": "actual same-origin HTTP; does not establish browser or container execution",
+  "health": {
+    "status": "ok",
+    "dataset_status": "validated",
+    "cells": 30380,
+    "selected_model_version": "phase-b3-v1",
+    "api_version": "phase-2-v1",
+    "run_id": "organized-final-20261205",
+    "bundle_sha256": "bfb2c259db7ff5444c01f120dc84dc44a75fe9abf175b42518a371dc332498e7",
+    "artifact_source": "versioned_bundle"
+  },
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1099
+    },
+    {
+      "path": "./assets/index-CK70Dxfk.js",
+      "status": 200,
+      "bytes": 846428
+    },
+    {
+      "path": "api/health",
+      "status": 200,
+      "bytes": 280
+    },
+    {
+      "path": "api/meta",
+      "status": 200,
+      "bytes": 4784
+    },
+    {
+      "path": "healthz",
+      "status": 200,
+      "bytes": 54
+    },
+    {
+      "path": "api/cell?lat=-20.70&lon=140.50",
+      "status": 200,
+      "bytes": 308
+    },
+    {
+      "path": "api/explain?lat=-19.65&lon=134.19",
+      "status": 200,
+      "bytes": 3013
+    },
+    {
+      "path": "api/targets?n=5&min_km_from_known=10",
+      "status": 200,
+      "bytes": 3348
+    },
+    {
+      "path": "api/layers/score/grid",
+      "status": 200,
+      "bytes": 475497
+    },
+    {
+      "path": "api/layers/known-deposits",
+      "status": 200,
+      "bytes": 5440
+    },
+    {
+      "path": "api/analyst/coverage?lat=-20.70&lon=140.50",
+      "status": 200,
+      "bytes": 746
+    },
+    {
+      "path": "api/docs",
+      "status": 200,
+      "bytes": 1033
+    },
+    {
+      "path": "api/ask",
+      "status": 200,
+      "grounded": true
+    }
+  ]
+}

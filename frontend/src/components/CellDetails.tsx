@@ -1,3 +1,4 @@
+import { metadataSourceRevision } from "../interactions/dataIdentity";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type {
@@ -77,8 +78,8 @@ function CellLocation({
         longitude: data.longitude,
         modelVersion: data.model_version,
         sourceMode: dataMode,
-        sourceRevision: meta?.source_revision,
-        generatedAt: meta?.generated_at,
+        sourceRevision: metadataSourceRevision(meta),
+        generatedAt: meta?.generated_at ?? undefined,
       });
       await navigator.clipboard.writeText(text);
       if (!mounted.current || identity !== request.current) return;

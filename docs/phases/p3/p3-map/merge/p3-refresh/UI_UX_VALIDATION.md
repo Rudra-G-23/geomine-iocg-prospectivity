@@ -2,7 +2,7 @@
 
 **Date: 4 December 2026. Status: implementation, source parity, regressions, browser review and clean-package checks completed.**
 
-The refreshed production application was exercised with the real, unchanged E2 snapshot. The checks cover layout, the ten scripted examples, map actions, captured answer context, failure states, contrast and runtime behaviour. They do not establish a live AI analyst, live API integration, Docker operation or geological model improvement. The [original Phase 3 validation report](../p3/PHASE3_VALIDATION.md) remains a historical record; this document records the refresh separately.
+The refreshed production application was exercised with the real, unchanged E2 snapshot. The checks cover layout, the ten scripted examples, map actions, captured answer context, failure states, contrast and runtime behaviour. They do not establish a live AI analyst, live API integration, Docker operation or geological model improvement. The [original Phase 3 validation report](../../PHASE3_VALIDATION.md) remains a historical record; this document records the refresh separately.
 
 ## 1. Environment and automated checks
 

@@ -15,8 +15,9 @@ from pyproj import Transformer
 
 from geomine_iocg_prospectivity.explanation import explain_cell
 from geomine_iocg_prospectivity.phase1a import cell_id, grid_index
+from geomine_iocg_prospectivity.runtime import ARTIFACT_ROOT, digest, validate_runtime
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = ARTIFACT_ROOT
 DEFAULT_CELLS = ROOT / "data/processed/phase-b3/phase_b3_cells.parquet"
 DEFAULT_DISTANCES = ROOT / "data/processed/phase-b3/phase_b3_deposit_distances.parquet"
 METRICS = ROOT / "docs/phases/p1/phase-b3/results/metrics.csv"
@@ -47,6 +48,9 @@ class HealthResponse(BaseModel):
     cells: int
     selected_model_version: str
     api_version: str
+    run_id: str | None = None
+    bundle_sha256: str | None = None
+    artifact_source: str = "working_artifacts"
 
 
 class FeatureDefinition(BaseModel):
@@ -93,6 +97,10 @@ class MetaResponse(BaseModel):
     limitations: list[str]
     ask_interface: str
     analyst_capabilities: dict[str, object] = {}
+    build: dict[str, str | None] = {}
+    source_revision: str | None = None
+    generated_at: str | None = None
+    coverage_status: str = "unknown"
 
 
 class ExplanationResponse(BaseModel):
@@ -119,6 +127,7 @@ class ExplanationResponse(BaseModel):
     model_version: str
     formula: str
     limitations: str
+    measured_coverage: dict[str, object] = {}
 
 
 class PointGeometry(BaseModel):
@@ -204,9 +213,13 @@ def _lookup(request: Request, lat: float, lon: float) -> dict:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app.state.build = validate_runtime()
+    # An app reused by TestClient or reloaded must not retain old coverage.
+    if hasattr(app.state, "phase4_coverage"):
+        del app.state.phase4_coverage
     path = Path(os.environ.get("GEOMINE_CELLS_PATH", DEFAULT_CELLS))
     if not path.is_file():
-        raise RuntimeError(f"Missing serving cells: {path}. Run dvc pull or regenerate Phase B3.")
+        raise RuntimeError(f"Missing serving cells: {path}. Run python geomine.py pipeline.")
     from geomine_iocg_prospectivity.serving_contract import (
         load_deposit_distances,
         load_known_deposits,
@@ -219,7 +232,7 @@ async def lifespan(app: FastAPI):
     distance_path = Path(os.environ.get("GEOMINE_DISTANCES_PATH", DEFAULT_DISTANCES))
     if not distance_path.is_file():
         raise RuntimeError(
-            f"Missing deposit distances: {distance_path}. Generate the Phase 2 distance artifact."
+            f"Missing deposit distances: {distance_path}. Run python geomine.py pipeline."
         )
     distances = load_deposit_distances(distance_path, frame)
     app.state.distances = dict(
@@ -228,6 +241,14 @@ async def lifespan(app: FastAPI):
     if len(app.state.distances) != len(app.state.rows):
         raise RuntimeError("Distance table does not match serving cells")
     app.state.known_deposits = load_known_deposits().to_dicts()
+    from geomine_iocg_prospectivity.analyst.coverage import load_optional_coverage
+
+    artifact = load_optional_coverage()
+    app.state.phase4_coverage = (
+        artifact
+        if artifact is not None and set(artifact[0]["rows"]) == set(app.state.by_id)
+        else None
+    )
     yield
 
 
@@ -242,6 +263,7 @@ def health(request: Request):
         "cells": len(request.app.state.rows),
         "selected_model_version": "phase-b3-v1",
         "api_version": "phase-2-v1",
+        **request.app.state.build,
     }
 
 
@@ -281,11 +303,18 @@ def meta(request: Request):
         "ask_interface": "POST /ask is available through geomine_iocg_prospectivity.analyst_app:app; evidence is retrieved from this API before optional Groq/Ollama selection",
         "analyst_capabilities": {
             "providers": ["auto", "groq", "ollama", "deterministic"],
-            "default_provider": "auto",
+            "default_provider": os.environ.get("GEOMINE_ANALYST_PROVIDER", "deterministic"),
             "model_calls_server_side": True,
             "tool_evidence_required": True,
             "coverage": "optional sampled artifact; unknown until measured",
         },
+        "build": request.app.state.build,
+        "source_revision": request.app.state.build.get("bundle_sha256")
+        or digest(ROOT / "docs/phases/p1/phase-b3/results/manifest.json"),
+        "generated_at": request.app.state.build.get("generated_at"),
+        "coverage_status": "measured"
+        if request.app.state.phase4_coverage is not None
+        else "unknown",
     }
 
 
@@ -296,7 +325,13 @@ def cell(request: Request, lat: float, lon: float):
 
 @app.get("/explain", response_model=ExplanationResponse)
 def explain(request: Request, lat: float, lon: float):
-    return explain_cell(_lookup(request, lat, lon))
+    from geomine_iocg_prospectivity.analyst.coverage import describe_coverage
+
+    explanation = explain_cell(_lookup(request, lat, lon))
+    measured = describe_coverage(request.app.state.phase4_coverage, explanation["cell_id"])
+    explanation["thin_coverage"] = measured["thin_coverage"]
+    explanation["measured_coverage"] = measured
+    return explanation
 
 
 @app.get("/targets", response_model=list[TargetResponse])

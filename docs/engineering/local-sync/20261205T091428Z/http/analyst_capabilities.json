@@ -1,0 +1,19 @@
+{
+  "drilling_data": false,
+  "assay_data": false,
+  "land_tenure_data": false,
+  "market_prices": false,
+  "calibrated_probability": false,
+  "tonnage_prediction": false,
+  "score_meaning": "Relative geological evidence ranking",
+  "ga_scale": "GA native reference units, separate scale",
+  "supported_questions": [
+    "cell explanation",
+    "greenfield targets",
+    "spatial validation",
+    "regional summaries",
+    "strongest criteria",
+    "coverage",
+    "GA reference comparison"
+  ]
+}

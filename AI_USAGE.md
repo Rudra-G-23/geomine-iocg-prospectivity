@@ -1,6 +1,6 @@
 # AI and tool assistance — Phase 3
 
-> Earlier sections are historical. The Inspect V3 addendum at the end describes the current work; each phase retains its own verification record.
+> Earlier sections are historical. The most recent addendum describes the current work; each phase retains its own verification record.
 
 ## Scope and responsibility
 
@@ -84,3 +84,26 @@ selection output was rejected and verified deterministic fallback was used; this
 as model success. Groq was blocked by the absent key. Sampled coverage ran against all eight TIFFs
 and found zero thin cells, leaving Q8 blocked/unknown. No new Chromium binary or Playwright
 package was available, so live Analyst browser screenshots were not claimed.
+
+
+## Repository organization addendum — 5 December 2026
+
+The owner requested a complete source organization and synchronization review using AI
+subagents. ChatGPT coordinated separate pipeline, deployment/frontend, and documentation
+workstreams, then integrated and verified their changes. The supplied ZIP and original
+brief/job description were the starting materials. Reusable script logic was organized in
+the Python package; lifecycle, safe input preparation, provenance/cache, versioned serving
+bundles, same-origin web serving, Compose configuration, and setup/sync prompts were added.
+The existing scientific pipeline was rerun; this was not a newly selected scientific model.
+
+The documentation work scanned all 99 source Markdown files, reviewed the central scientific
+and operational evidence, recorded original hashes, repaired moved navigation links, and
+preserved historical reports. Current reporting distinguishes the E2 development results,
+historical analyst fallback, fresh execution, and tests unavailable in the environment.
+The complete source remains reviewable and the owner remains responsible for understanding
+and explaining the implementation.
+
+Actual commands, outcomes, timing where measured, and blockers are in
+[the verification record](docs/engineering/VERIFICATION.md). No elapsed work-hour estimate
+was measured for this reorganization, so it is recorded as unknown. No commit, push, image
+publication, public website deployment, or video recording is claimed by this addendum.

@@ -1,0 +1,128 @@
+{
+  "checked_date": "2026-12-05",
+  "references": [
+    {
+      "kind": "github_action",
+      "repository": "actions/checkout",
+      "reference": "v7",
+      "source": "https://api.github.com/repos/actions/checkout/git/ref/tags/v7",
+      "http_status": 200,
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "verified": true
+    },
+    {
+      "kind": "github_action",
+      "repository": "actions/setup-node",
+      "reference": "v7",
+      "source": "https://api.github.com/repos/actions/setup-node/git/ref/tags/v7",
+      "http_status": 200,
+      "sha": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "verified": true
+    },
+    {
+      "kind": "github_action",
+      "repository": "astral-sh/setup-uv",
+      "reference": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "source": "https://api.github.com/repos/astral-sh/setup-uv/commits/36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "http_status": 200,
+      "sha": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "verified": true
+    },
+    {
+      "kind": "github_action",
+      "repository": "docker/setup-buildx-action",
+      "reference": "v4",
+      "source": "https://api.github.com/repos/docker/setup-buildx-action/git/ref/tags/v4",
+      "http_status": 200,
+      "sha": "f87e5991a6d7451dcb8d9637bfbc97413f497069",
+      "verified": true
+    },
+    {
+      "kind": "github_action",
+      "repository": "docker/login-action",
+      "reference": "f4ef78c080cd8ba55a85445d5b36e214a81df20a",
+      "source": "https://api.github.com/repos/docker/login-action/commits/f4ef78c080cd8ba55a85445d5b36e214a81df20a",
+      "http_status": 200,
+      "sha": "f4ef78c080cd8ba55a85445d5b36e214a81df20a",
+      "verified": true
+    },
+    {
+      "kind": "github_action",
+      "repository": "docker/build-push-action",
+      "reference": "3b5e8027fcad23fda98b2e3ac259d8d67585f671",
+      "source": "https://api.github.com/repos/docker/build-push-action/commits/3b5e8027fcad23fda98b2e3ac259d8d67585f671",
+      "http_status": 200,
+      "sha": "3b5e8027fcad23fda98b2e3ac259d8d67585f671",
+      "verified": true
+    },
+    {
+      "kind": "docker_image",
+      "image": "library/node:24.22.3-bookworm-slim",
+      "source": "https://registry-1.docker.io/v2/library/node/manifests/24.22.3-bookworm-slim",
+      "http_status": 200,
+      "digest": "sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530",
+      "verified": true
+    },
+    {
+      "kind": "docker_image",
+      "image": "library/python:3.13-slim-bookworm",
+      "source": "https://registry-1.docker.io/v2/library/python/manifests/3.13-slim-bookworm",
+      "http_status": 200,
+      "digest": "sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+      "verified": true
+    },
+    {
+      "kind": "docker_image",
+      "image": "ollama/ollama:0.32.6",
+      "source": "https://registry-1.docker.io/v2/ollama/ollama/manifests/0.32.6",
+      "http_status": 200,
+      "digest": "sha256:b88c73ace3e115f8ec53dc8761ae1c0aabfa675406e3681786b98757ce050f42",
+      "verified": true
+    },
+    {
+      "kind": "docker_image",
+      "image": "ghcr.io/astral-sh/uv:0.13.9",
+      "source": "https://ghcr.io/v2/astral-sh/uv/manifests/0.13.9",
+      "http_status": 200,
+      "digest": "sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d",
+      "verified": true
+    }
+  ],
+  "compose_validation": {
+    "binary": "Docker Compose v5.8.1",
+    "source": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64",
+    "sha256": "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359",
+    "cases": [
+      {
+        "configuration": "default",
+        "services": [
+          "app"
+        ],
+        "app_image": "geomine-iocg-prospectivity:local",
+        "port": "8000",
+        "validated": true
+      },
+      {
+        "configuration": "ollama",
+        "services": [
+          "app",
+          "ollama",
+          "ollama-pull"
+        ],
+        "app_image": "geomine-iocg-prospectivity:local",
+        "port": "8000",
+        "validated": true
+      },
+      {
+        "configuration": "registry",
+        "services": [
+          "app"
+        ],
+        "app_image": "ghcr.io/rudra-g-23/geomine-iocg-prospectivity:latest",
+        "port": "8000",
+        "validated": true
+      }
+    ],
+    "daemon_execution": false
+  }
+}

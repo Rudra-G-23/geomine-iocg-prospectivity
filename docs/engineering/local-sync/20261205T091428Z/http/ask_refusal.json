@@ -1,0 +1,45 @@
+{
+  "request_id": null,
+  "status": "unsupported",
+  "answer": "I cannot estimate an orebody probability or tonnage. The prospectivity score is a relative ranking of geological evidence, not a calibrated discovery probability.",
+  "provider": "deterministic",
+  "model": null,
+  "attempts": [],
+  "intent": "probability",
+  "tool_calls": [
+    {
+      "id": "t1",
+      "name": "probability",
+      "arguments": {},
+      "result": {
+        "calibrated_probability": false,
+        "tonnage_prediction": false,
+        "score_meaning": "Relative geological evidence ranking"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "text": "I cannot estimate an orebody probability or tonnage. The prospectivity score is a relative ranking of geological evidence, not a calibrated discovery probability.",
+      "tool_id": "t1",
+      "fields": [
+        "calibrated_probability",
+        "tonnage_prediction",
+        "score_meaning"
+      ],
+      "required": true
+    }
+  ],
+  "selected_fact_ids": [
+    "f1"
+  ],
+  "grounding": {
+    "passed": true,
+    "numbers_checked": 0,
+    "unsupported": [],
+    "method": "verified_fact_selection_and_numeric_check"
+  },
+  "focus_cells": [],
+  "limitation": null
+}

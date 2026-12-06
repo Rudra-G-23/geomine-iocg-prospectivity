@@ -20,7 +20,8 @@ from rasterio.transform import from_origin
 from rasterio.vrt import WarpedVRT
 from shapely import contains_xy
 
-ROOT = Path(__file__).resolve().parents[2]
+from geomine_iocg_prospectivity.paths import ROOT
+
 RAW = ROOT / "data/raw/TISA_IOCG_Prospectivity"
 FEATURES = ROOT / "docs/phases/p1/others/phase1a_feature_allowlist.json"
 BRIEF_BOUNDS = (130.25, -22.55, 142.12, -13.11)

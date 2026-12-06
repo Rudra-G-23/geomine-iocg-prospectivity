@@ -68,7 +68,7 @@ describe("walkthrough ownership is tied to the full active source", () => {
     expect(identity).toEqual({
       dataMode: "snapshot",
       modelVersion: meta.selected_model.version,
-      sourceRevision: meta.source_revision,
+      sourceRevision: meta.source_revision ?? undefined,
       snapshotGeneratedAt: meta.generated_at,
     });
     expect(
@@ -107,7 +107,7 @@ describe("walkthrough ownership is tied to the full active source", () => {
     };
     expect(sameSource(unknown, { ...unknown })).toBe(true);
     expect(
-      sameSource(unknown, { ...unknown, sourceRevision: meta.source_revision }),
+      sameSource(unknown, { ...unknown, sourceRevision: meta.source_revision ?? "explicit-test-revision" }),
     ).toBe(false);
     expect(
       sameSource(unknown, {

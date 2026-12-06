@@ -27,7 +27,7 @@ labelled verified deterministic fallback. Snapshot mode never silently calls the
 For local mode, run `ollama serve` in another terminal and install `qwen3:1.7b` if absent. The
 current verification found the model installed and reachable; strict grounding rejected its
 answer-selection output, so the observed local responses used the verified fallback. Groq was
-not tested because no key was configured. See the [Phase 4 verification report](../../p4/PHASE4_TEST_REPORT.md).
+not tested because no key was configured. See the [Phase 4 verification report](../p3-analyst/PHASE4_TEST_REPORT.md).
 
 ## A four-minute walkthrough
 

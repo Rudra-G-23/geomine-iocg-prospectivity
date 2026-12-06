@@ -17,7 +17,8 @@ from sklearn.preprocessing import StandardScaler
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parents[2]
+from geomine_iocg_prospectivity.paths import ROOT
+
 FEATURES = ["source_s6", "driver_d3", "pathway_p3", "trap_t1b1"]
 
 

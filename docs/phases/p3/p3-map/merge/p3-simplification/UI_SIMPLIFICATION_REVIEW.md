@@ -136,7 +136,7 @@ The final archive includes source, production build, unchanged data, tests, repo
 
 The map retains 30,380 cells, 28,040 valid zero scores, 2,340 positive scores, 28 display records, 27 covered records, 25 unique positive cells and 20 saved candidates. Target distance is still a post-score rule based on 1,069 workbook records across commodities. Thin coverage is still not assessed. The original generation manifest and the later distance restoration addendum retain their historical meaning.
 
-The maintained [DATA_USAGE.md](../../data/DATA_USAGE.md) and [DATA_USAGE_AUDIT.json](../../data/DATA_USAGE_AUDIT.json) inspect the complete newly supplied `processed.zip`: **37 files, 14 Parquet entries, 12 distinct Parquet payloads**, with schemas, rows, hashes, DVC-pointer matches and phase comparisons.
+The maintained [DATA_USAGE.md](../../../../../data/DATA_USAGE.md) and [DATA_USAGE_AUDIT.json](../../../../../data/DATA_USAGE_AUDIT.json) inspect the complete newly supplied `processed.zip`: **37 files, 14 Parquet entries, 12 distinct Parquet payloads**, with schemas, rows, hashes, DVC-pointer matches and phase comparisons.
 
 - **Used to generate the current snapshot:** B3 serving cells and the Phase 1B deposit audit, plus the existing configuration, metrics and saved-candidate CSV.
 - **Included and validated, not browser-loaded:** the full 30,380-row distance Parquet. It matches the upload and previous restoration exactly.
@@ -153,7 +153,7 @@ From the extracted **geomine-ui-simplification-v2** folder:
 python3 -m http.server 5173 --bind 127.0.0.1 --directory frontend/dist
 ```
 
-Open `http://127.0.0.1:5173`. The prebuilt snapshot needs Python 3 and a browser; it does not need Node, a backend, an account or internet access. For editing, use Node 24.x and the locked commands documented in [README](../../../README.md) and the [local-run guide](../p3-refresh/LOCAL_RUN.md).
+Open `http://127.0.0.1:5173`. The prebuilt snapshot needs Python 3 and a browser; it does not need Node, a backend, an account or internet access. For editing, use Node 24.x and the locked commands documented in [README](../../../../../../README.md) and the [local-run guide](../p3-refresh/LOCAL_RUN.md).
 
 Section 14 priorities remain explicitly unimplemented:
 

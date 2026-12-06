@@ -108,8 +108,11 @@ describe("bounded copied-cell serialization and parsing", () => {
     ].join("\n");
     expect(serializeCellReference(reference)).toBe(expected);
     expect(parse(expected)).toEqual(reference);
-    expect(parse(expected).latitude).toBe(-18.885149118420614);
-    expect(parse(expected).longitude).toBe(139.35159412271184);
+    // Preserve the current export exactly; PROJ patch versions can differ at machine epsilon.
+    expect(parse(expected).latitude).toBe(reference.latitude);
+    expect(parse(expected).longitude).toBe(reference.longitude);
+    expect(parse(expected).latitude).toBeCloseTo(-18.885149118420614, 12);
+    expect(parse(expected).longitude).toBeCloseTo(139.35159412271184, 12);
   });
 
   it("round-trips actual positive, zero, tiny-positive and footprint-edge cells in raw and flattened forms", () => {

@@ -52,4 +52,6 @@ def run(root):
 
 
 if __name__ == "__main__":
-    run(Path(__file__).resolve().parents[2])
+    from geomine_iocg_prospectivity.paths import ROOT
+
+    run(ROOT)

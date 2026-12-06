@@ -4,7 +4,18 @@
 
 Build a reproducible, explainable, CPU-friendly IOCG mineral prospectivity prototype for the Tennant Creek-Mount Isa region of northern Australia. An exploration geologist needs to know where to explore next, why a cell ranks high or low, how much to trust the result, and what the data can answer in plain language. A score is a relative ranking, not a probability of an orebody, a reserve estimate, or proof of discovery.
 
-**Track:** AI/ML (proposed; confirm in final README). **Current phase:** Phase 3 local Inspect V3 integration, explicitly authorized by the owner through `.agents/prompts/p3/03-prompt-phase-3-merge.md` on 2026-12-05. The V3 frontend and offline snapshot are integrated with the existing Phase 2 serving contract; the prepared Analyst remains a labelled demo and live grounded AI remains future work. **Owner environment:** 8 GB RAM WSL/Linux laptop, CPU, no paid services. The brief's reference is 16 GB RAM, about 25-30 focused hours over seven days, full pipeline under 30 minutes on that reference machine. Do not promise that performance on 8 GB before measurement. Prefer correctness and an honest smaller working prototype over stretch goals.
+**Track:** AI/ML. **Current work:** repository organization and integrated product workflow,
+explicitly requested by the owner on 5 December 2026. The current source includes the
+regional scientific pipeline, Inspect V3 map, typed API, grounded analyst with explicit
+provider/fallback identity, one build command, Compose operation, and preserved serving
+builds. Read `README.md` and `docs/engineering/ARCHITECTURE.md` for current entry points;
+old phase-specific approvals below describe their historical tasks. The latest measured
+checks belong in `docs/engineering/VERIFICATION.md`.
+
+**Owner environment:** 8 GB RAM WSL/Linux laptop, CPU, no paid services. The brief's reference
+is 16 GB RAM, about 25–30 focused hours over seven days, and a full pipeline under 30 minutes
+on that reference machine. Do not promise that performance on 8 GB before measurement.
+Product organization does not remove scientific uncertainty or prove live LLM acceptance.
 
 ## Authoritative inputs
 
@@ -45,6 +56,32 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 - Coordinator reports what actually worked, updates living state, and stops for owner approval.
 
 ## Living state (coordinator may update from verified evidence)
+
+- 2026-12-05 local synchronization: the reorganized `geomine-organized-product.zip` was
+  merged into a new branch `feat/sync-organized-product` (starting HEAD `b66fa9d`) without
+  overwriting raw data, `.env` (absent), `.git`, DVC state, environments, or local-only
+  files. The delivery manifest verified 1,482/1,482 files; 108 paths were added, 70
+  baseline-matching paths updated, 875 delivered generated outputs left for local rebuild,
+  and one historical prompt deletion was resolved by restoring the source file. A backup of
+  498 files is at `/home/rudra/learn/geomine-sync-backup-20261205T091428Z`. `python3
+  geomine.py pipeline` passed 9/9 stages in 169.163 s and activated run
+  `20261205T091553703264Z` / `phase-b3-v1` with 30,380 cells, 25 positive cells, 28,040
+  zero-score cells, and zero thin cells (Q8 blocked). Verified: 117 pytest tests plus 7
+  subtests, 175 frontend tests, TypeScript, build, Ruff, DVC status, 13 HTTP checks, and
+  Chromium map/candidates/explanation/analyst interaction with no console errors. The app is
+  running locally at `http://127.0.0.1:8000/` with deterministic analyst mode; Docker
+  Compose is blocked because Docker Desktop WSL integration is disabled, and no live LLM
+  acceptance is claimed. See `docs/engineering/local-sync/20261205T091428Z/SYNC_REPORT.md`.
+
+- 2026-12-05 repository organization: current setup and safe sync prompts live under
+  `.agents/prompt/`; all 99 supplied Markdown files are indexed with original hashes in
+  `docs/engineering/DOCUMENT_REVIEW_INVENTORY.csv`. The current launcher, ordered pipeline,
+  same-origin web application, Compose configuration, and build registry connect the
+  previously separate stages. The first complete real-data build succeeded in the delivery
+  environment; final command/test outcomes and limitations are recorded separately in
+  `docs/engineering/VERIFICATION.md`. E2 scientific version remains `phase-b3-v1`. No remote
+  Git update, container publication, Pages publication, or new video is implied. Earlier
+  statuses below remain historical evidence.
 
 - 2026-12-05 Phase 3 Inspect V3 local integration: imported the V3 React/TypeScript frontend, offline snapshot, basemap, exporter, snapshot tests, Phase 3/UI documentation and donor prompts into the canonical repository. The local scientific package, `api.py`, DVC pointers/cache, three serving Parquets, notebooks and historical reports remain authoritative and unchanged. The snapshot's 344 declared outputs and seven input/4 code hashes match local canonical artifacts; all 345 snapshot files match `frontend/dist/snapshot`. The frontend works in default offline snapshot mode from `frontend/public/snapshot` and in explicit API mode through the Vite `/api` proxy. Checks passed: 43 unittest tests, 20 snapshot tests, Ruff on 35 files, 167 frontend tests, TypeScript, locked install, production build, DVC status, all API acceptance endpoints and two Chromium browser checks (API mode `r-451_c175`, snapshot mode `r-422_c45`, no console errors). The merge audit, file decisions, data linkage and integration report are under `docs/phases/p3/merge/integration-v3/`. No retraining, snapshot re-export, live LLM, `/ask`, Docker run, commit or push was performed. See `docs/phases/p3/merge/integration-v3/INTEGRATION_REPORT.md` for measured checks.
 
@@ -90,3 +127,13 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 - Next checkpoint: owner reviews `docs/phases/p1/phase-b1/PHASE1B_PLAN.md` and approves or declines the proposed footprint and eligibility decisions before Phase 1B modelling.
 
 When editing this section: include date, evidence paths, concise change and status (verified/inferred/blocked). Append the corresponding work-log entry. Do not change the stable objective or scientific rules to fit observed results.
+
+
+- 2026-12-05 organization verification: the complete raw-data pipeline and copied runtime
+  bundle passed fresh API validation; final active build `organized-final-20261205` retains
+  scientific version `phase-b3-v1`. 117 Python tests plus 7 subtests and 175 frontend tests
+  passed; all source formatting/lint and production builds passed. Cached rerun reused
+  eight stages and rechecked API/analyst. 9/0/1 analyst acceptance with 0 LLM answers remains
+  explicit. Docker runtime, browser rendering and live-provider acceptance remain pending
+  local verification. Current authority: `docs/engineering/VERIFICATION.md`; setup and sync
+  prompts are under `.agents/prompt/`. Original source bytes remain recoverable.

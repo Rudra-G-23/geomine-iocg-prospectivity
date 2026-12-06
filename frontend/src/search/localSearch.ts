@@ -1,3 +1,4 @@
+import { metadataSourceRevision } from "../interactions/dataIdentity";
 import { coordinateId, EPSG3577_PROJ4 } from "../data/projection";
 import type {
   DataMode,
@@ -187,8 +188,8 @@ export function buildLocalSearchIndex(
     named,
     cells,
     ...identity,
-    sourceRevision: meta.source_revision,
-    generatedAt: meta.generated_at,
+    sourceRevision: metadataSourceRevision(meta),
+    generatedAt: meta.generated_at ?? undefined,
     gridDefinition: {
       resolution: grid.resolution,
       origin: [...grid.origin],

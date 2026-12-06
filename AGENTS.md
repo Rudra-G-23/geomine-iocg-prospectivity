@@ -1,35 +1,77 @@
-# AGENTS.md - GeoMine repository instructions
+# AGENTS.md — GeoMine working agreement
 
-## Read before acting
-- Read `.agents/context/GOAL.md`, `.agents/context/WORK_LOG.md`, and the active prompt under `.agents/prompts/`. Locate the assignment PDFs under `.venv/problem-statement/`, the previous guide under `docs/data/archive/`, and the raw files. Respect any narrower repository instructions.
-- The owner authorized the Phase 3 local integration through `.agents/prompts/p3/03-prompt-phase-3-merge.md` on 2026-12-05. Its scope is importing the Inspect V3 frontend, reusing the local serving contract and linking the offline snapshot to the canonical processed data. It does not authorize retraining, new scientific features, a live LLM analyst or deployment.
-- The brief is the authority for assessment requirements; actual local observations and official Geoscience Australia (GA) metadata are authorities for data facts. A prior AI-generated guide is a hypothesis source, not proof. Report conflicts rather than resolving them silently.
+## Start here
 
-## Work safely and reproducibly
-- Inspect the repository tree, Git status, existing configuration and environment first. Preserve user changes, directory conventions, and useful work. Never reset, delete, overwrite raw sources, commit, push, create branches/worktrees, or publish without explicit permission. Do not expose keys or personal hiring material.
-- Discover paths instead of hardcoding an unknown machine path. Use project-relative paths or documented environment overrides. Keep the original ZIP, workbook and whole `.gdb` directory intact. Never rename internal geodatabase files. No duplicate full-size extraction unless needed and approved.
-- Laptop budget: WSL/Linux, 8 GB RAM, CPU only, limited disk. Run at most one memory-heavy GIS operation at a time; cap threads and raster windows, inspect free space, avoid full raster stacks and unnecessary copies. No paid service, GPU, system-wide installation, destructive cleanup or unapproved large download. Prefer existing project environment/lockfiles; document minimal compatible dependencies. If missing, attempt a safe project-local setup; otherwise explain the exact blocker and command needed.
-- Use Polars for tabular analysis, Parquet and summaries; GDAL/OpenFileGDB, Rasterio, Pyogrio, GeoPandas, Shapely and PyProj where appropriate for GIS operations. GeoPandas/pandas or NumPy are acceptable at spatial library/model interfaces; explain the conversion. No dependency additions just for decoration.
-- Never invent layers, metadata, units, coordinates, counts, labels, measurements, model metrics or successful execution. Separate VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED and UNVERIFIED. Cite local paths, layer/field names, commands, source links and access dates. Unknown is a valid result.
+Read `README.md`, `docs/engineering/ARCHITECTURE.md`, the current request, and the relevant
+setup or synchronization prompt under `.agents/prompt/`. Use
+`.agents/context/GOAL.md` for scientific history and `.agents/context/WORK_LOG.md` for
+recorded evidence. `docs/README.md` separates current guides from historical phase reports.
 
-- For every Python or notebook change, run `uv run ruff format <changed files>` and `uv run ruff check <changed files>`. Before returning, run `uv run ruff format --check .` and `uv run ruff check .`; fix failures. Ruff configuration in `pyproject.toml` covers Python files and notebooks.
-- For frontend changes, work from `frontend/` with Node 24.x and the locked dependencies. Run `npm run typecheck`, `npm test` and `npm run build`; never hand-edit compiled JavaScript or CSS in `frontend/dist`. The Python snapshot tests are the authority for snapshot/input/code parity.
+The owner authorized repository organization, end-to-end pipeline integration, container
+setup, and local synchronization on 5 December 2026. Older phase-specific stopping rules
+are historical and do not cancel that authorization. A later user instruction takes
+precedence. The scientific exclusions below remain in force. Read narrower instructions
+when working in a subdirectory.
 
-## Dataset lineage and versioning
-- Maintain `docs/data/DATA_LINEAGE.md` as the human-readable map of each `data/` dataset to its source and creating phase/stage. Mark lineage as VERIFIED_LOCAL, VERIFIED_SOURCE, INFERRED or UNVERIFIED; do not infer a creating stage from folder names alone.
-- Use DVC for dataset versions. Keep DVC metadata (`.dvc` files, `dvc.yaml`, `.dvc/config`) in Git and data contents in DVC storage. Configure and document a remote before adding large raw data; never silently create a second full-size local copy or claim version tracking is active when `dvc status` cannot verify it.
-- For each derived dataset, record the producing command/code revision, input dataset versions or source hashes, parameters, output paths, and a manifest/schema. Keep raw sources immutable. Use `dvc repro` only for declared reproducible stages; do not make generated data appear reproducible without a successful run.
-- When changing data, update the lineage map and relevant stage manifest, then verify DVC status and the Git diff. Do not check large data contents into Git as a substitute for DVC.
+## One implementation, explicit data flow
 
-## Scientific non-negotiables
-- Target IOCG in the specified Tennant Creek-Mount Isa region, not all mineral deposits. Positives are deduplicated known IOCG cells; others are unlabelled, not proven absent. Verify classifications and coordinate datum.
-- CRS: inspect originals; use EPSG:3577 or justified metric equal-area CRS for distances/grid; transform API/display coordinates explicitly. Preserve NoData/coverage flags and a common aligned grid. No treating missing data as true zero by default.
-- GA component/final potential maps are comparison-only; no use as features or labels. No known-deposit-derived model feature (including distance or density). Distance to deposits can be used after scoring for greenfield target selection.
-- Do not infer eligibility from names alone. Exclude unknown-provenance and label-derived proxies from training until resolved. Fit label-dependent preprocessing only within training folds. Spatial blocks >= 50 km; never use random CV for headline metrics. Report AUC against unlabelled/background, capture at 5/10/20% area, success-rate curve, and count of held-out deposits. Scores are rankings, not discovery probabilities.
-- The full prototype needs four geological components (source, energy, pathway, deposition), a transparent baseline, a data-driven model, explanations/coverage, a typed API, a map, and a tool-grounded analyst. Report only completed phases as delivered.
+- Put reusable Python logic in `src/geomine_iocg_prospectivity/`; keep `scripts/` as thin
+  entry points. Use `python geomine.py pipeline` as the supported complete build.
+- Resolve paths through the package path configuration. Never embed a developer's home
+  directory or require a particular current working directory inside reusable functions.
+- Preserve the raw ZIP, workbook, complete `.gdb` directories, and raster sidecars.
+  Inputs are immutable; write processed outputs separately and record input/output hashes.
+- Publish a serving bundle only after validation. Keep `run_id` (build provenance) separate
+  from `model_version` (scientific configuration). Do not relabel unchanged E2 science as
+  a newly validated model. Read `docs/engineering/MODEL_VERSIONS.md` before extending it.
+- API-mode frontend and analyst obtain scientific results through the same API. A failed
+  API request must remain visible; it must not silently fall back to an older snapshot.
+- Update the current guide when a command or artifact path changes. Preserve dated reports,
+  historical transcripts, and relevant unique work. Record redirects or moves explicitly.
 
-## Coordination and changes
-- Delegate separate, nonoverlapping workstreams when the runtime supports them and the task warrants it. Agree on file ownership and coordinate memory-heavy GIS work.
-- Update `.agents/context/GOAL.md` living-state section when facts, decisions, risks or phase completion change. Do not rewrite the original problem, assessment requirements or leakage rules. Log evidence and reason for each material update in `.agents/context/WORK_LOG.md`; append, never erase prior entries.
-- For ambiguous requests, use the brief and repo context for harmless reversible defaults and record them. Ask only for material decisions or inaccessible inputs that cannot be resolved safely. Do not infer authorization for a later phase from a successful notebook or test run.
-- Before returning: check actual outputs, notebook execution status, relative paths, data size, leakage, Git diff/status, and unfinished work. A partial result with precise blockers is preferable to fake completion. End with a brief report, suggested next action, and stop.
+## Preserve work and credentials
+
+Inspect Git status and diffs before editing an existing checkout. Preserve uncommitted
+changes and files unique to the local machine. Never reset, clean, delete raw inputs,
+overwrite `.env`, publish an image, push, or change remote settings without applicable user
+authorization. The synchronization prompt specifies a reviewable comparison and backup.
+Do not print secrets, save them in reports, or expose them through `VITE_` variables.
+
+The owner has an 8 GB CPU laptop. Run memory-heavy GIS stages serially, limit threads,
+reuse existing downloads/extractions, and avoid full raster stacks. Use Polars for tabular
+work; NumPy and pandas/GeoPandas are acceptable at model and GIS interfaces.
+
+## Scientific rules
+
+- Target IOCG within the approved regional input-raster footprint. Keep the narrower
+  Phase 1A polygon run as historical evidence, not the production footprint.
+- Positives are deduplicated known deposit cells; other cells are unlabelled, not confirmed
+  negatives. Preserve the label audit and explain every change to its filters.
+- Use metric equal-area EPSG:3577 for grid, area, and distance; use WGS84 at the API/display
+  boundary. Retain the workbook datum assumption until authoritative evidence resolves it.
+- GA component and final potential maps are comparison-only. Known-deposit distance/density
+  must never enter predictors. Distances may filter targets after scoring. Preserve the
+  exclusions and provenance reasons for P2a/P2b and other inadmissible features.
+- Fit label-dependent preprocessing within training folds. Headline evaluation uses spatial
+  separation of at least 50 km and reports positive-versus-unlabelled AUC, capture at 5/10/20%
+  area, tie treatment, and numbers of held-out positives.
+- Scores are relative rankings. Genuine zero, NoData, outside support, and unknown thin
+  coverage are distinct. A component's zero response is not proof of mineral absence.
+- The selected E2 baseline has component maxima and a multiplicative equation; do not
+  describe ML comparison contributions as explanations of E2 or invent additive shares.
+- Every analyst number must be supported by the API evidence for that request. Preserve
+  explicit provider/fallback identity. A deterministic fallback is not a successful LLM test.
+
+## Verification and communication
+
+For Python/notebook changes run `uv run ruff format <changed files>` and
+`uv run ruff check <changed files>`; before handoff run the repository-wide checks.
+Run meaningful tests for changed contracts. Frontend changes require `npm run typecheck`,
+`npm test`, and `npm run build` using the locked dependencies; never edit compiled assets.
+Do not erase a test failure by swapping in fake data or silently skipping required inputs.
+
+Report commands actually executed and separate fresh evidence from historical claims,
+assumptions, and blocked checks. Never promise zero errors, unmeasured runtime, production
+scientific validity, or a successful provider/container/publication without observation.
+Append material changes and verification to `WORK_LOG.md`; retain prior entries. Update
+current living state in `GOAL.md` without rewriting the historical scientific record.

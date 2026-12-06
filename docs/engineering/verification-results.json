@@ -1,0 +1,264 @@
+{
+  "verified_at": "2026-12-05T08:18:08.474335+00:00",
+  "status": "verified_with_explicit_environment_limits",
+  "python": {
+    "tests_passed": 117,
+    "subtests_passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": [
+      "Upstream Starlette/httpx TestClient deprecation; tests still passed"
+    ]
+  },
+  "frontend": {
+    "tests_passed": 175,
+    "files_passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "modules": 329
+  },
+  "ruff": {
+    "format": "passed",
+    "lint": "passed",
+    "files": 77
+  },
+  "wheel": "geomine_iocg_prospectivity-0.1.0-py3-none-any.whl built successfully",
+  "pipeline_runs": [
+    {
+      "run_id": "organized-validation-1",
+      "status": "passed",
+      "seconds": 118.105,
+      "stages": [
+        {
+          "name": "inventory",
+          "status": "passed"
+        },
+        {
+          "name": "features",
+          "status": "passed"
+        },
+        {
+          "name": "baseline",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_ml",
+          "status": "passed"
+        },
+        {
+          "name": "selected_model",
+          "status": "passed"
+        },
+        {
+          "name": "target_distances",
+          "status": "passed"
+        },
+        {
+          "name": "coverage",
+          "status": "passed"
+        },
+        {
+          "name": "snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "validation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "organized-verified-20261205",
+      "status": "passed",
+      "seconds": 95.45,
+      "stages": [
+        {
+          "name": "legacy_phase1a",
+          "status": "passed"
+        },
+        {
+          "name": "legacy_quality",
+          "status": "passed"
+        },
+        {
+          "name": "legacy_spatial_audit",
+          "status": "passed"
+        },
+        {
+          "name": "inventory",
+          "status": "passed"
+        },
+        {
+          "name": "features",
+          "status": "passed"
+        },
+        {
+          "name": "baseline",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_ml",
+          "status": "passed"
+        },
+        {
+          "name": "selected_model",
+          "status": "passed"
+        },
+        {
+          "name": "target_distances",
+          "status": "passed"
+        },
+        {
+          "name": "coverage",
+          "status": "passed"
+        },
+        {
+          "name": "snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "validation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "organized-final-20261205",
+      "status": "passed",
+      "seconds": 77.584,
+      "stages": [
+        {
+          "name": "inventory",
+          "status": "passed"
+        },
+        {
+          "name": "features",
+          "status": "passed"
+        },
+        {
+          "name": "baseline",
+          "status": "passed"
+        },
+        {
+          "name": "spatial_ml",
+          "status": "passed"
+        },
+        {
+          "name": "selected_model",
+          "status": "passed"
+        },
+        {
+          "name": "target_distances",
+          "status": "passed"
+        },
+        {
+          "name": "coverage",
+          "status": "passed"
+        },
+        {
+          "name": "snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "validation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "organized-cache-check-20261205",
+      "status": "passed",
+      "seconds": 8.789,
+      "stages": [
+        {
+          "name": "inventory",
+          "status": "cached"
+        },
+        {
+          "name": "features",
+          "status": "cached"
+        },
+        {
+          "name": "baseline",
+          "status": "cached"
+        },
+        {
+          "name": "spatial_ml",
+          "status": "cached"
+        },
+        {
+          "name": "selected_model",
+          "status": "cached"
+        },
+        {
+          "name": "target_distances",
+          "status": "cached"
+        },
+        {
+          "name": "coverage",
+          "status": "cached"
+        },
+        {
+          "name": "snapshot",
+          "status": "cached"
+        },
+        {
+          "name": "validation",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "active": {
+    "schema_version": "geomine-active-model-v1",
+    "run_id": "organized-final-20261205",
+    "model_version": "phase-b3-v1",
+    "artifact_root": "models/runs/organized-final-20261205",
+    "bundle_sha256": "bfb2c259db7ff5444c01f120dc84dc44a75fe9abf175b42518a371dc332498e7",
+    "activated_at": "2026-12-05T08:15:32.752479+00:00"
+  },
+  "analyst": {
+    "provider": "deterministic",
+    "pass": 9,
+    "fail": 0,
+    "blocked": 1,
+    "grounded": 10,
+    "model_used": 0,
+    "limitations": "Automated structural/numeric checks; manually review semantic quality. Fallback answers are not LLM benchmark successes."
+  },
+  "compose": {
+    "actual_config_rendering": [
+      "default",
+      "ollama",
+      "registry"
+    ],
+    "image_build": "not_run_no_docker_daemon",
+    "container_runtime": "not_run_no_docker_daemon"
+  },
+  "browser": "not_run_no_installed_browser_and_Chromium_download_returned_HTTP_403",
+  "live_llm": "not_tested_no_credentials_or_running_Ollama",
+  "remote_publication": "no GitHub pushes, image publishing or Pages deployment performed",
+  "delivery_relocation": {
+    "status": "passed",
+    "delivered_source_used": true,
+    "raw_sources_present": false,
+    "dependency_environment_inside_delivery": false,
+    "active_run": "organized-final-20261205",
+    "bundle_sha256": "bfb2c259db7ff5444c01f120dc84dc44a75fe9abf175b42518a371dc332498e7",
+    "checks": {
+      "/": 200,
+      "/api/health": 200,
+      "/api/meta": 200,
+      "/api/explain?lat=-20.7&lon=140.5": 200,
+      "/api/targets?n=5": 200,
+      "/api/ask": 200
+    },
+    "note": "Relocated delivery tree tested with existing verified dependencies; does not claim a fresh Docker installation."
+  },
+  "current_navigation_links": {
+    "checked": 197,
+    "missing": 0
+  }
+}

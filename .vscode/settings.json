@@ -4,5 +4,6 @@
         "geospatial",
         "imgs",
         "iocg"
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }

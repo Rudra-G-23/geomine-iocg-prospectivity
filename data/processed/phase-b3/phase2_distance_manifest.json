@@ -1,9 +1,9 @@
 {
   "status": "VERIFIED_LOCAL",
-  "producer_command": "uv run python scripts/build_phase2_distances.py",
-  "producer_git_revision": "8a7ea92c2178a5d6ee83afd91c79599636dcc7cc",
-  "producer_code_sha256": "102336448f48bfc968eacddce7aaf322557a151c7fa1ba58ab99e6edf9dcfedb",
-  "serving_contract_code_sha256": "c6e93aada4788694d1d0d7890a2d4a5a188014c63cad70f09f08d0dfe6fda79b",
+  "producer_command": "python -m geomine_iocg_prospectivity.pipeline.distances",
+  "producer_git_revision": "b66fa9d7dcd87492d8f749fe3a74830d4789cb93",
+  "producer_code_sha256": "ee14e64767221c694eb79e94a2735a73ba31f61fff0aa6661bf6f432ccdeb383",
+  "serving_contract_code_sha256": "5d4e33fac09b3640339254bcf7f01884d6e87513ee4fb3c760e6e6939d568ab4",
   "inputs": {
     "data/processed/phase-b3/phase_b3_cells.parquet": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
     "data/raw/149917_01_1.xlsx": "615c5d1c6d3e45761efd427f0123b191c483c32e7f63b167f16acb2e07265aca"

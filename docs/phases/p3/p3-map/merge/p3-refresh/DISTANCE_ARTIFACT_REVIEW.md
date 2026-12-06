@@ -4,7 +4,7 @@
 
 The newly supplied `phase_b3_deposit_distances(2).parquet` is byte-for-byte the artifact expected by the reviewed Phase 2 distance manifest. It covers every serving cell, passes the original canonical validators, and reproduces all 20 saved target distances exactly. This review restores evidence that was unavailable when the original Phase 3 snapshot was generated; it does not generate new distances, change model scores, enable a dynamic target workflow, or establish that the live API runs.
 
-The machine-readable observations are in [distance-artifact-review.json](distance-artifact-review.json). The reviewed producer manifest is [phase2_distance_manifest.json](../../../data/processed/phase-b3/phase2_distance_manifest.json). Paths below are relative to the package root unless stated otherwise.
+The machine-readable observations are in [distance-artifact-review.json](distance-artifact-review.json). The reviewed producer manifest is [phase2_distance_manifest.json](../../../../../../data/processed/phase-b3/phase2_distance_manifest.json). Paths below are relative to the package root unless stated otherwise.
 
 ## What was checked
 

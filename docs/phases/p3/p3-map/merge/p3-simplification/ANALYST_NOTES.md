@@ -28,7 +28,7 @@ Files changed for this bounded presentation task:
 
 From `frontend/`, `npm test -- src/analyst/analyst.test.ts` passed **23 tests** in **1.69 seconds**. The preserved checks cover all ten source-bound scenarios, exact aliases, unsupported-text no-fetch behavior, saved/API capability guards, missing/zero/tied-value distinctions, immutable context, separate GA units, source/version failures, abort handling and the static product explanation. `npm run typecheck` passed. No production build or browser session was started by this task while the coordinator integrated the other panels.
 
-The processed-data review is maintained separately in [DATA_USAGE.md](../../data/DATA_USAGE.md), with its full [machine-readable audit](../../data/DATA_USAGE_AUDIT.json). Section 14 remains a roadmap; the additional source tables do not enable new Analyst answers or browser capabilities.
+The processed-data review is maintained separately in [DATA_USAGE.md](../../../../../data/DATA_USAGE.md), with its full [machine-readable audit](../../../../../data/DATA_USAGE_AUDIT.json). Section 14 remains a roadmap; the additional source tables do not enable new Analyst answers or browser capabilities.
 
 ## Final integration addendum — 4 December 2026
 

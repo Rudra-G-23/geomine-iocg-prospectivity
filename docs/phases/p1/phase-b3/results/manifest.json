@@ -1,7 +1,7 @@
 {
   "config_version": "phase-b3-v1",
   "config_sha256": "0fd994b7f18ae30198c7547a4b120d6c329a48688fddd7ff998ccd62c9ffdc75",
-  "code_sha256": "81e45a4785f71d9f724f0b4f7dbdd583d3bc2eb85bd1b2399b9164f01baa5592",
+  "code_sha256": "5bda13a21f247c2427aabebeeec75a621f19ebd86bc931d785b00c1762ba43d4",
   "reference_cells_sha256": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
   "input_hashes": {
     "data/processed/phase-1b/phase1b_cells.parquet": "de810a0cc15f1b6b74923743b9f53967b9b8d36de4ab0e321a8ba89839a5049d",
@@ -72,14 +72,15 @@
     }
   ],
   "serving_family": "expanded_geological_baseline",
-  "selected_serving_family": "expanded_geological_baseline",
+  "evaluated_alternative_family": "bagged_logistic_development_candidate",
   "selected_model_version": "phase-b3-v1",
+  "selected_serving_family": "expanded_geological_baseline",
   "selected_score_transform": "100 * product(component_maxima) ** 0.25",
-  "evaluated_bagged_intercept": -1.9813262829164437,
+  "serving_intercept": -1.9813262829164437,
   "target_exclusion_deposit_count": 1069,
   "target_rule": "10 km from any coordinate-valid workbook deposit; 20 km between targets; post-score only",
   "note": "Full-data bagged map is training-inclusive. Held-out model selection remains exploratory.",
-  "runtime_seconds": 24.014886941999976,
+  "runtime_seconds": 18.659759399999984,
   "outputs": {
     "data/processed/phase-b3/phase_b3_cells.parquet": {
       "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",
