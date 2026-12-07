@@ -62,6 +62,18 @@ export function MapOptions(props: Props) {
           role="group"
           aria-label="Map options"
         >
+          <div className="map-options-heading">
+            <strong>Map options</strong>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Close map options"
+              title="Close map options"
+              onClick={() => props.onOpenChange(false)}
+            >
+              <Icon name="close" size={16} />
+            </button>
+          </div>
           <fieldset>
             <legend>Overlays</legend>
             <div className="map-overlay-row">

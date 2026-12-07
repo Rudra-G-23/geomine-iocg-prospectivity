@@ -529,3 +529,47 @@ record locations. Added layout styling so the icons remain aligned with their co
 
 - **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
   production build passed (331 modules).
+
+### 2026-12-07 02:34 UTC | Map Options close control
+
+**Status:** Completed
+**Summary:** Added a visible close/cancel X button to the open Map Options panel. It has
+an accessible label and title, closes the panel through the existing state handler, and
+preserves Escape and outside-click dismissal.
+
+- **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
+  production build passed (331 modules).
+
+### 2026-12-07 02:33 UTC | About & Help social links
+
+**Status:** Completed
+**Summary:** Updated Settings > About & Help with GitHub and LinkedIn links. Added reusable
+GitHub and LinkedIn line icons, retained the project repository link, and added a styled
+Connect section for the LinkedIn profile and GitHub project.
+
+- **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
+  production build passed (331 modules).
+
+### 2026-12-07 02:38 UTC | Analyst answer hierarchy and Local Ollama setup split
+
+**Status:** Completed
+**Summary:** Refined the Analyst answer surface and split the Local Ollama setup guidance
+into two explicit, collapsible paths.
+
+- **Files:** `frontend/src/analyst/LiveAnalystEvidence.tsx`,
+  `frontend/src/components/ProductSettings.tsx`, `frontend/src/styles/product.css`.
+- **Changes:** Settings > AI & providers > Local Ollama now offers two toggle sections:
+  `Install manually with command` with the `ollama serve`/pull commands, copy action and
+  installer link, and `Prompt for installation` with the guided setup prompt and Docker note.
+  The Analyst `Read full grounded answer` control is now a highlighted card placed directly
+  above the `Show … on map` action, renders the answer as a point-wise bullet list, and no
+  longer draws a divider between the trigger and the answer text.
+- **Validation:** `npm run typecheck` passed; `npm test` passed (12 files / 178 tests);
+  `npm run build` passed (331 modules); scoped whitespace checks on the changed frontend
+  files and `WORK_LOG.md` passed.
+- **Browser check:** Headless Chromium against the local serving bundle confirmed both setup
+  toggles at desktop and mobile widths, and the highlighted grounded-answer card, bullets,
+  missing divider and placement above the map action on a real API response. The local ask
+  selected Ollama, but the model did not complete that request; the verified deterministic
+  API answer was displayed and labelled as such. No live model completion is claimed.
+- **Next:** Owner review; no commit, push or publication performed.

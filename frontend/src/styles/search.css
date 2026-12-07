@@ -31,6 +31,21 @@
   border-radius: 8px;
   box-shadow: 0 8px 26px #172b3a20;
 }
+.map-options-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px -4px 14px;
+}
+.map-options-heading strong {
+  font-size: 14px;
+}
+.map-options-heading .icon-button {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+}
 .map-options-form fieldset {
   padding: 0;
   margin: 0 0 16px;
