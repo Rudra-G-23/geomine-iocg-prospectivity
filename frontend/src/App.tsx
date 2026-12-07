@@ -1139,15 +1139,6 @@ export default function App() {
         <div className="header-study">
           Tennant Creek–Mount Isa<span>IOCG exploration</span>
         </div>
-        <nav className="main-nav" aria-label="Main navigation">
-          <button
-            aria-current={page === "explore" ? "page" : undefined}
-            onClick={() => navigate("explore")}
-          >
-            <Icon name="map" size={16} />
-            Explore
-          </button>
-        </nav>
         <div className="header-utilities">
           <button type="button" className="header-utility" title="Settings · AI providers, model and data" aria-label="Open settings" onClick={() => openSettings("analyst")}><Icon name="settings" size={19}/><span>Settings</span></button>
           <button type="button" className="header-utility" title="Info · help, project repository and limitations" aria-label="Project information" onClick={() => openSettings("about")}><Icon name="info" size={19}/><span>Info</span></button>

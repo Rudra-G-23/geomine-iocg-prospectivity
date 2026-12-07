@@ -461,3 +461,71 @@ with one expected generated-snapshot skip, and production build passed; `docker 
 pointer and serving artifacts are absent in this checkout. Docker daemon access is denied here,
 so healthy container startup remains unverified; the API test startup check was stopped after
 reproducing the repository's known TestClient lifespan hang.
+
+VERIFIED_LOCAL follow-up: `python3 geomine.py pipeline --download` found/downloaded the official
+130587 archive and 149917 workbook, verified the extracted raw layout, reused valid cached
+stages, and reached validation. The active bundle `20261207T011921327412Z` is present with
+`phase-b3-v1`; `geomine.py doctor` and `geomine.py models list` report both raw inputs and the
+active model. A direct Uvicorn startup completed application lifespan, but local socket access
+is restricted in this environment. The validation command remains blocked by the known
+TestClient startup hang.
+
+### 2026-12-07 01:59 UTC | Frontend product refinement | Dashboard, Analyst and Settings cleanup
+
+**Status:** Completed
+**Summary:** Refined the dashboard chrome, Inspect cell action, Analyst feedback and Settings
+hierarchy without changing scientific logic, scoring, API contracts or provider behavior.
+
+- **Files:** `frontend/src/App.tsx`, `frontend/src/components/CellDetails.tsx`,
+  `frontend/src/components/AnalystPanel.tsx`, `frontend/src/components/ProductSettings.tsx`,
+  `frontend/src/styles/analyst.css`, `frontend/src/styles/inspect.css`,
+  `frontend/src/styles/product.css`.
+- **Changes:** Removed the redundant header `Explore` word/map icon and the Analyst settings
+  icon; hid the `Evidence only` badge next to the Analyst title; removed the Inspect `Demo`
+  badge; grouped and right-aligned the Analyst `Explain`/`Clear` context actions; added a
+  numbered provider hierarchy (Provider, Groq, Local Ollama) with status/type badges in
+  Settings. Selected-cell explanations now remove the previous selected-cell reply, show a
+  spinner plus looping shimmer while reading, enforce a minimum 1.8 s visible loading state,
+  and then append the fresh canonical explanation.
+- **Validation:** `npm run typecheck` passed; `npm test` passed 12 files / 178 tests;
+  `npm run build` passed (331 modules). Scoped `git diff --check -- frontend/src` passed; a
+  repository-wide `git diff --check` reports trailing whitespace in a concurrently modified
+  `.env.example`, which was left untouched.
+- **Browser check:** Headless Chromium smoke checks against `geomine_iocg_prospectivity.web_app`
+  at `127.0.0.1:8123` using the local serving bundle confirmed the revised desktop and mobile
+  dashboard header, Settings hierarchy, Analyst header, right-aligned context actions, and the
+  loading-to-answer transition for cell `r-332_c101`. This was a visual interaction check, not
+  a full scientific or accessibility audit.
+- **Uncertainty:** No live LLM provider answer was exercised because no provider was configured;
+  the deterministic canonical cell explanation path was checked. The screenshots were temporary
+  local QA captures and were not added to the repository.
+- **Next:** Owner review of the revised product surfaces; no commit, push or publication was
+  performed.
+
+### 2026-12-07 02:01 UTC | Server-side Groq key enforcement
+
+**Status:** Completed
+**Summary:** Diagnosed the configured-key issue: the local `.env` had a Groq key but
+`GEOMINE_ANALYST_PROVIDER=deterministic`, so Compose correctly started the API in
+evidence-only mode. Removed the Groq key field and browser credential header from the
+frontend, removed the backend session-key override, and set this local `.env` provider to
+`groq` without recording the secret.
+
+- **Validation:** Targeted Python analyst tests passed (31 tests); Ruff format/check passed;
+  frontend typecheck passed; frontend tests passed (12 files / 178 tests); production build
+  passed (331 modules); `docker compose config --quiet` passed and resolved the provider as
+  `groq` with the key redacted.
+- **Runtime limitation:** Docker/container startup and live Groq inference were not exercised
+  because this environment cannot access the local Docker/app socket. The owner should recreate
+  the app container and verify `/api/analyst/status` before claiming live provider success.
+
+### 2026-12-07 02:20 UTC | Overlay source information
+
+**Status:** Completed
+**Summary:** Added an info icon and accessible popover to each Map Options overlay: Known
+IOCG records now explain that they are original workbook coordinate locations, while positive
+cell centres explain the deduplicated serving-grid cell labels and their distinction from
+record locations. Added layout styling so the icons remain aligned with their controls.
+
+- **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
+  production build passed (331 modules).

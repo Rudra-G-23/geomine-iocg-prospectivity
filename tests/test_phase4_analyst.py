@@ -4,7 +4,7 @@ import asyncio
 
 import httpx
 import pytest
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Request
 from pydantic import ValidationError
 
 from geomine_iocg_prospectivity.analyst.coverage import describe_coverage
@@ -476,7 +476,7 @@ def test_session_credentials_are_request_scoped(monkeypatch):
         }
     )
     groq = request_settings(request, AskRequest(question="Explain", provider="groq"))
-    assert groq.groq_key == "session-fixture" and groq.ollama_model == "server-model"
+    assert groq.groq_key == "server-fixture" and groq.ollama_model == "server-model"
     local = request_settings(request, AskRequest(question="Explain", provider="ollama"))
     assert local.groq_key == "server-fixture" and local.ollama_model == "session-model"
     plain = request_settings(request, AskRequest(question="Explain", provider="deterministic"))
@@ -485,9 +485,7 @@ def test_session_credentials_are_request_scoped(monkeypatch):
     assert Settings.from_env().ollama_model == "server-model"
 
 
-def test_session_key_format_rejected_without_echo():
+def test_browser_groq_key_is_ignored():
     request = Request({"type": "http", "headers": [(b"x-geomine-groq-key", b"bad key")]})
-    with pytest.raises(HTTPException) as error:
-        request_settings(request, AskRequest(question="Explain", provider="groq"))
-    assert error.value.status_code == 400
-    assert "bad key" not in error.value.detail
+    result = request_settings(request, AskRequest(question="Explain", provider="groq"))
+    assert result.groq_key == ""
