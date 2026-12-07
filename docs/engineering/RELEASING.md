@@ -4,6 +4,20 @@ The package version is declared in `pyproject.toml` and mirrored in `uv.lock`. A
 tag must match both files. The container workflow publishes automatically when a tag whose
 name starts with `v` is pushed, and removes the leading `v` from the GHCR image tag.
 
+## Continuous checks and container builds
+
+Every branch push and pull request starts `.github/workflows/ci.yml`. The workflow runs
+dataset-independent Python tests, Ruff format and lint checks, frontend typecheck and lint,
+all frontend unit tests, the production build, and a Docker runtime image build with
+publishing disabled. Data-dependent tests run in the manual integration workflow after the
+pipeline has generated the required artifacts.
+
+These checks run automatically in GitHub Actions after each push. They do not publish a
+registry image. The repository also provides optional local Git hooks: run
+`./scripts/install-git-hooks.sh` once per checkout to enable Ruff and frontend lint on commit,
+then dataset-independent Python and frontend tests on push. A local commit does not start
+GitHub Actions until that commit is pushed.
+
 For example, Git tag `v0.0.2` publishes:
 
 ```text

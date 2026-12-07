@@ -30,8 +30,16 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen ruff format --check .
       - run: uv run --frozen ruff check .
-      - name: Dataset-independent unit and contract tests
-        run: uv run --frozen pytest -q tests/test_baseline.py tests/test_spatial_ml.py tests/test_phase4_analyst.py tests/test_runtime.py tests/test_web_app.py tests/test_pipeline.py tests/test_model_recovery.py
+      - name: Dataset-independent Python tests
+        run: >-
+          uv run --frozen pytest -q
+          tests/test_baseline.py
+          tests/test_spatial_ml.py
+          tests/test_phase4_analyst.py
+          tests/test_runtime.py
+          tests/test_web_app.py
+          tests/test_pipeline.py
+          tests/test_model_recovery.py
 
   frontend:
     runs-on: ubuntu-latest

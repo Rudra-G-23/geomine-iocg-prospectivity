@@ -1,12 +1,21 @@
 #!/bin/sh
-# Validate staged Python/notebook changes with the locked Ruff version.
 set -eu
-cd "$(git rev-parse --show-toplevel)"
-# Do not check unstaged content in place of a staged commit. Require matching staged
-# Python/notebook files, then run the locked repository quality checks.
-if ! git diff --quiet -- '*.py' '*.ipynb'; then
-    printf '%s\n' 'Unstaged Python/notebook changes exist. Stage or stash them before committing.' >&2
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+# Prevent Ruff and frontend linters from checking unstaged disk changes
+# instead of what is actually staged for commit.
+if ! git diff --quiet -- '*.py' '*.ipynb' 'frontend/'; then
+    printf '%s\n' 'Unstaged changes exist in Python, notebooks, or frontend/. Stage or stash them before committing.' >&2
     exit 1
 fi
-uv run --frozen ruff check .
+
+echo "Running Python Ruff format check..."
 uv run --frozen ruff format --check .
+
+echo "Running Python Ruff lint check..."
+uv run --frozen ruff check .
+
+echo "Running frontend lint check..."
+npm --prefix frontend run lint

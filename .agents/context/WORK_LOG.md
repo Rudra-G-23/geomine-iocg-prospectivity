@@ -370,6 +370,41 @@ GHCR publication were not executed from this checkout.
 package entry in `uv.lock` with the existing `pyproject.toml` value. `uv lock --check`,
 package metadata inspection, and `git diff --check` passed.
 
+### 2026-12-06 UTC | Coordinator | Push and commit quality gates
+
+**Status:** Workflow and local-hook integration completed; full Python suite verification is blocked by an API TestClient startup hang in this environment.
+
+Updated `.github/workflows/ci.yml` so every branch push and pull request runs the complete
+Python test suite, Ruff format/lint, frontend lint/typecheck/unit tests/build, and a
+non-publishing container build. Documented automatic push checks and tag/manual GHCR behavior
+in `.github/workflows/README.md` and `docs/engineering/RELEASING.md`. Preserved the existing
+uncommitted local pre-commit and pre-push hooks, which run Ruff/frontend lint on commit and
+Python/frontend tests on push.
+
+Verification: frontend typecheck, lint, 175 unit tests, and production build passed. Ruff
+format and lint passed. Full `pytest -q` collected 117 tests but hangs at
+`tests/test_api.py::ApiTests::test_acceptance_coordinates_and_zero_explanation` during
+`TestClient(app).__enter__`; a 30-second focused timeout reproduced the hang. Direct API
+lifespan execution completed in 3.8 seconds. `git diff --check` passed before the latest edits.
+
+2026-12-06: added versioned `.githooks/pre-commit` and `.githooks/pre-push` scripts plus
+`scripts/install-git-hooks.sh`. Pre-commit runs Python Ruff format/lint checks and the
+frontend lint command; pre-push runs the Python tests, frontend typecheck, and frontend
+tests. Added the frontend `lint` script using the TypeScript compiler's no-output static
+check. The managed checkout's read-only `.git/config` prevented activating
+`core.hooksPath` locally; the installer remains available for normal writable checkouts.
+
+VERIFIED_LOCAL: Ruff format/check passed with `UV_CACHE_DIR=/tmp/geomine-uv-cache`; frontend
+lint and typecheck passed; frontend tests passed with 11 files and 175 tests. The full
+Python suite reached the first API test during verbose collection but did not complete
+within 90 seconds, so the pre-push Python test verification remains incomplete in this
+environment.
+
+2026-12-06 correction: normal CI and the local pre-push hook now run the existing
+dataset-independent Python test set. Full data-dependent tests remain in the manual
+`integration.yml` workflow after `geomine.py pipeline --download` creates the required
+artifacts. This prevents clean clones from failing on missing generated data.
+
 2026-12-06 product-refinement integration: branch `enh/ai-analyst-chat-interface`
 was created from `enh/ghcr`; the donor ZIP and sync prompt are preserved under
 `docs/archive/enh-analyst-chat-interface/`. The donor was extracted to a sibling temporary
