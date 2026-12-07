@@ -446,3 +446,18 @@ BLOCKED: no live Groq/Ollama answer, no fresh pipeline build, no GitHub Actions 
 GHCR publication. The worktree had no generated artifacts, so full data-dependent checks
 used the existing main-checkout bundle through temporary read-only copies/mounts, which were
 removed afterwards. These checks do not certify production hosting or scientific validity.
+
+### 2026-12-07 UTC | Analyst model details and Docker startup diagnosis
+
+Added a Model/API details disclosure below the live Analyst evidence disclosure. It reports
+the response provider/model, configured provider, backend state, Groq/Ollama availability and
+provider attempts without exposing credentials. The live provider status is passed from the
+existing Analyst panel contract. Improved missing serving-artifact startup errors to name the
+required pipeline and supported Compose command.
+
+VERIFIED_LOCAL: Ruff format/check and `git diff --check` passed; frontend typecheck, 26 tests
+with one expected generated-snapshot skip, and production build passed; `docker compose config
+--quiet` passed. `python3 geomine.py doctor` confirmed the raw archive, workbook, active model
+pointer and serving artifacts are absent in this checkout. Docker daemon access is denied here,
+so healthy container startup remains unverified; the API test startup check was stopped after
+reproducing the repository's known TestClient lifespan hang.

@@ -1,7 +1,7 @@
 {
   "status": "VERIFIED_LOCAL",
   "producer_command": "python -m geomine_iocg_prospectivity.pipeline.distances",
-  "producer_git_revision": "b66fa9d7dcd87492d8f749fe3a74830d4789cb93",
+  "producer_git_revision": "bd5a4c2d466b4d57971a9e9375de469357c654d7",
   "producer_code_sha256": "ee14e64767221c694eb79e94a2735a73ba31f61fff0aa6661bf6f432ccdeb383",
   "serving_contract_code_sha256": "5d4e33fac09b3640339254bcf7f01884d6e87513ee4fb3c760e6e6939d568ab4",
   "inputs": {

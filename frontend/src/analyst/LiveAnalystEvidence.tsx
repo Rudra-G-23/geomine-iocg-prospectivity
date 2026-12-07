@@ -1,4 +1,4 @@
-import type { LiveAskResponse } from './liveClient';
+import type { AnalystStatus, LiveAskResponse } from './liveClient';
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { formatEvidenceValue } from '../components/evidence-format';
@@ -49,9 +49,10 @@ function ToolVisual({ result, onFocus }: {result: LiveAskResponse; onFocus?: (ce
 }
 
 /** Render verified structured values; prose never drives chart numbers or map locations. */
-export function LiveAnalystEvidence({ result, onFocus }: {
+export function LiveAnalystEvidence({ result, onFocus, status }: {
   result: LiveAskResponse;
   onFocus?: (cell: LiveAskResponse['focus_cells'][number]) => void;
+  status?: AnalystStatus | null;
 }) {
   if (!result.grounding.passed) return <section className="analyst-live-evidence" aria-label="Unverified response"><strong>Answer not verified</strong><p>Inspect the cell or retry. Unverified values and map actions are hidden.</p></section>;
   const label = result.provider === 'deterministic' ? 'Verified API · no language model' : `${result.provider === 'groq' ? 'Groq' : 'Ollama'} · ${result.model ?? 'configured model'}`;
@@ -65,5 +66,6 @@ export function LiveAnalystEvidence({ result, onFocus }: {
     {result.provider === 'deterministic' && result.attempts.length > 0 && <p className="live-limit">The selected language model did not complete this request. The verified API supplied the answer instead.</p>}
     {result.focus_cells.length > 0 && onFocus && result.intent !== 'targets' && result.status !== 'unavailable' && <div className="live-map-actions">{result.focus_cells.map((cell,index) => <button type="button" className="analyst-action is-primary" key={cell.cell_id ?? index} onClick={() => onFocus(cell)}><Icon name="pin" size={15}/> Show {cell.cell_id ?? 'cell'} on map</button>)}</div>}
     <details className="analyst-evidence"><summary>Evidence & source details <span>{result.tool_calls.length} records</span></summary><div className="analyst-evidence-content"><p>Grounding check passed · {result.grounding.numbers_checked} numeric expressions checked.</p>{result.limitation && <p>{result.limitation}</p>}{result.tool_calls.map(call => <details className="analyst-technical" key={call.id}><summary>{call.name} · technical record</summary><pre>{JSON.stringify(call.result,null,2)}</pre></details>)}</div></details>
+    <details className="analyst-evidence analyst-model-details"><summary>Model/API details <span>{result.provider}</span></summary><div className="analyst-evidence-content"><dl className="analyst-message-context"><div><dt>Response provider</dt><dd>{result.provider}</dd></div><div><dt>Response model</dt><dd>{result.model ?? 'No language model used'}</dd></div><div><dt>Configured provider</dt><dd>{status?.configured_provider ?? 'Not reported'}</dd></div><div><dt>Live API backend</dt><dd>{status?.live_backend === false ? 'Unavailable' : 'Connected'}</dd></div><div><dt>Groq</dt><dd>{status ? `${status.groq_configured ? 'Configured' : 'Not configured'} · ${status.groq_model}` : 'Not reported'}</dd></div><div><dt>Ollama</dt><dd>{status ? `${status.ollama_reachable ? 'Reachable' : 'Not reachable'} · ${status.ollama_model}${status.ollama_model_installed ? ' · installed' : ''}` : 'Not reported'}</dd></div></dl>{result.attempts.length > 0 && <><h4>Provider attempts</h4><ul>{result.attempts.map((attempt, index) => <li key={`${attempt.provider}-${attempt.stage}-${index}`}>{attempt.provider} · {attempt.stage} · {attempt.status}</li>)}</ul></>}</div></details>
   </section>;
 }

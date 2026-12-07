@@ -861,7 +861,7 @@ export function AnalystPanel({
             <article className="analyst-message" key={message.id}>
               <QuestionBubble question={message.question} timestamp={message.timestamp}/>
               {!sameSource(message.identity, identityRef.current) && <p className="analyst-context-notice">Earlier data source · map actions disabled.</p>}
-              <LiveAnalystEvidence result={message.result} onFocus={sameSource(message.identity, identityRef.current) ? (cell) => {
+              <LiveAnalystEvidence result={message.result} status={liveStatus} onFocus={sameSource(message.identity, identityRef.current) ? (cell) => {
                 if (cell.model_version && cell.model_version !== meta.selected_model.version) { setError('This answer belongs to a different model version.'); return; }
                 onSelectCell(cell.lat, cell.lon, `Analyst focus · ${cell.cell_id ?? 'cell'}`, cell.cell_id);
               } : undefined}/>
