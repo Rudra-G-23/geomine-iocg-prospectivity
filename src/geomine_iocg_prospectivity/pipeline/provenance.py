@@ -24,10 +24,21 @@ def utc_now() -> str:
 
 def git_revision(root: Path) -> str | None:
     """A downloaded source ZIP has no Git metadata; its hashes remain valid."""
+    environment = os.environ.copy()
+    for variable in (
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_COMMON_DIR",
+        "GIT_INDEX_FILE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    ):
+        environment.pop(variable, None)
     try:
         result = subprocess.run(
             ["git", "rev-parse", "--show-toplevel"],
             cwd=root,
+            env=environment,
             text=True,
             capture_output=True,
             check=False,
@@ -43,7 +54,12 @@ def git_revision(root: Path) -> str | None:
     except (OSError, ValueError):
         return None
     revision = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=root, text=True, capture_output=True, check=False
+        ["git", "rev-parse", "HEAD"],
+        cwd=root,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
     )
     return revision.stdout.strip() if revision.returncode == 0 else None
 
