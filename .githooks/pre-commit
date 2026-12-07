@@ -4,6 +4,13 @@ set -eu
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 
+# Prevent Ruff and frontend linters from checking unstaged disk changes
+# instead of what is actually staged for commit.
+if ! git diff --quiet -- '*.py' '*.ipynb' 'frontend/'; then
+    printf '%s\n' 'Unstaged changes exist in Python, notebooks, or frontend/. Stage or stash them before committing.' >&2
+    exit 1
+fi
+
 echo "Running Python Ruff format check..."
 uv run --frozen ruff format --check .
 

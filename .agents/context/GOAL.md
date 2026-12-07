@@ -57,6 +57,19 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 
 ## Living state (coordinator may update from verified evidence)
 
+- 2026-12-06 product refinement: branch `enh/ai-analyst-chat-interface` was created from
+  `enh/ghcr` and the donor product-refinement ZIP was merged file by file. The workspace now
+  has the settings/info chrome, evidence-first Analyst conversation, session-only provider
+  setup, request-scoped credential forwarding, candidate-spacing explanation, safer Docker
+  layers and local quality scripts. Verified: 119 Python tests plus 7 subtests, 178 frontend
+  tests plus integration, TypeScript, production build, Ruff, Compose rendering, and the app
+  image importing without a source copy as non-root. A read-only mount of the existing
+  validated bundle served 30,380 cells, `phase-b3-v1`, zero/positive evidence and 20
+  candidates; desktop, mobile and snapshot browser checks passed without console errors or
+  API calls in snapshot mode. Live providers, a fresh pipeline rebuild, CI and GHCR
+  publication remain unverified. See
+  `docs/product-refinement/qa/local-integration/README.md`.
+
 - 2026-12-05 local synchronization: the reorganized `geomine-organized-product.zip` was
   merged into a new branch `feat/sync-organized-product` (starting HEAD `b66fa9d`) without
   overwriting raw data, `.env` (absent), `.git`, DVC state, environments, or local-only

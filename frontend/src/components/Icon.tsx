@@ -28,7 +28,10 @@ export type IconName =
   | "replay"
   | "copy"
   | "user"
-  | "target";
+  | "target"
+  | "settings"
+  | "github"
+  | "linkedin";
 const paths: Record<IconName, React.ReactNode> = {
   user: (
     <>
@@ -174,6 +177,9 @@ const paths: Record<IconName, React.ReactNode> = {
       <circle cx="12" cy="12" r=".7" fill="currentColor" />
     </>
   ),
+  settings: <><circle cx="12" cy="12" r="3"/><path d="M10 3h4l.6 2.2 2 .9 2-1.1 2 3.5-1.6 1.7.2 2.4 1.7 1.5-2 3.5-2.2-.6-2 1.2-.4 2.3h-4l-.4-2.3-2-1.2-2.2.6-2-3.5 1.7-1.5.2-2.4L3.4 8.5l2-3.5 2 1.1 2-.9Z"/></>,
+  github: <path d="M9 19c-4 .9-4-2-5-2m10 4v-3.9c0-1.1-.4-1.8-1-2.1 3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 18.3 4 5.1 5.1 0 0 0 18.2.3S17 0 14 2.1a13.4 13.4 0 0 0-7 0C4 0 2.8.3 2.8.3A5.1 5.1 0 0 0 2.7 4a5.5 5.5 0 0 0-1.5 4c0 5.4 3.5 6.6 6.8 7-.6.3-1 1.1-1 2.1V21" />,
+  linkedin: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10v6M8 7.5v.01M12 16v-3.2a2.8 2.8 0 0 1 5.6 0V16M12 10v6" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
 };
 export function Icon({
