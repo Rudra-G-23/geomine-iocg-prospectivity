@@ -357,6 +357,16 @@ and `git diff --check` passed. The root export requirements file is absent. The 
 validation attempt hit the sandbox's read-only default uv cache and was rerun successfully
 with the temporary project-specific cache.
 
+2026-12-07 provenance and README merge follow-up: hardened `git_revision()` so an artifact
+root nested inside a Git checkout is not mistaken for a Git checkout itself, preserving
+`None` for ZIP-style roots. Restored the Docker operations disclosure section that was
+present on `main` but omitted from the merged README.
+
+VERIFIED_LOCAL: `tests/test_pipeline.py` passed 16 tests; Ruff format/check and
+`git diff --check` passed. The selected pre-push suite still reaches the known API
+`TestClient` startup hang after partial progress; no new failure was observed in the
+focused pipeline tests.
+
 2026-12-06 development version and GHCR workflow readiness: changed the package version
 from `0.1.0` to `0.1.0.dev0` in `pyproject.toml` and `uv.lock`. Added `attestations: write`
 and `id-token: write` to the manual GHCR container job because it enables BuildKit

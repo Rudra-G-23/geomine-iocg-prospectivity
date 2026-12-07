@@ -26,11 +26,26 @@ def git_revision(root: Path) -> str | None:
     """A downloaded source ZIP has no Git metadata; its hashes remain valid."""
     try:
         result = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=root, text=True, capture_output=True, check=False
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=root,
+            text=True,
+            capture_output=True,
+            check=False,
         )
     except OSError:
         return None
-    return result.stdout.strip() if result.returncode == 0 else None
+    if result.returncode != 0:
+        return None
+    try:
+        repository_root = Path(result.stdout.strip()).resolve()
+        if repository_root != root.resolve():
+            return None
+    except (OSError, ValueError):
+        return None
+    revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True, capture_output=True, check=False
+    )
+    return revision.stdout.strip() if revision.returncode == 0 else None
 
 
 def atomic_json(path: Path, value: object) -> None:

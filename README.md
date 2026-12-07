@@ -39,6 +39,46 @@ docker compose down
 
 On systems where Python is named `python3`, substitute `python3`. Existing raw files are reused; for manual-only input, omit `--download`. See [operations](docs/engineering/OPERATIONS.md) for provider choices, readiness, and troubleshooting.
 
+<details>
+<summary>All about Docker</summary>
+
+Then restart the app from the repository root:
+
+```bash
+docker compose up -d --force-recreate app
+```
+
+A rebuild is not needed for an API-key change. If you also changed application code, use:
+
+```bash
+docker compose up --build -d
+```
+
+Check that it started:
+
+```bash
+docker compose ps
+docker compose logs --tail=100 app
+```
+
+Then reload http://localhost:8000 and check:
+
+http://localhost:8000/api/analyst/status
+
+Remove its containers, local image, and Compose volumes with:
+
+```bash
+docker compose down --volumes --rmi local
+```
+
+To remove all unused Docker resources across WSL:
+
+```bash
+docker system prune -a --volumes
+```
+
+</details>
+
 ## Explore the work
 
 - [Build story, decisions, and evidence](docs/product/PROJECT_STORY.md) — the narrative for the planned GitHub Pages showcase.
