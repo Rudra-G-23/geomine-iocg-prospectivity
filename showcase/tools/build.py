@@ -529,8 +529,8 @@ deploy = (
     + '''</div><div class="terminal"><div class="terminal-top"><span>LOCAL CHECKOUT</span><button class="copy" data-copy="local-command">Copy</button></div><pre id="local-command">git clone https://github.com/Rudra-G-23/geomine-iocg-prospectivity.git
 cd geomine-iocg-prospectivity
 python geomine.py pipeline --download
-docker compose up --build -d</pre><p>Open <a href="http://localhost:8000">localhost:8000</a> after health checks pass.</p><div class="terminal-top"><span>REGISTRY OPTION · USER-REPORTED 0.0.1</span><button class="copy" data-copy="registry-command">Copy</button></div><pre id="registry-command">docker pull ghcr.io/rudra-g-23/geomine-iocg-prospectivity:0.0.1
-GEOMINE_IMAGE=ghcr.io/rudra-g-23/geomine-iocg-prospectivity:0.0.1 docker compose -f compose.yaml -f compose.registry.yaml up -d --no-build</pre><p>WSL/Linux shell. Build local artifacts first. Confirm the tag and availability on the <a href="'''
+docker compose up --build -d</pre><p>Open <a href="http://localhost:8000">localhost:8000</a> after health checks pass.</p><div class="terminal-top"><span>REGISTRY OPTION · LATEST</span><button class="copy" data-copy="registry-command">Copy</button></div><pre id="registry-command">docker pull ghcr.io/rudra-g-23/geomine-iocg-prospectivity:latest
+GEOMINE_IMAGE=ghcr.io/rudra-g-23/geomine-iocg-prospectivity:latest docker compose -f compose.yaml -f compose.registry.yaml up -d --no-build</pre><p>WSL/Linux shell. Build local artifacts first. Confirm the tag and availability on the <a href="'''
     + repo_url
     + """/pkgs/container/geomine-iocg-prospectivity">registry page</a>; image execution is not tested by this showcase.</p></div></div></section><section class="section wrap">"""
     + section(

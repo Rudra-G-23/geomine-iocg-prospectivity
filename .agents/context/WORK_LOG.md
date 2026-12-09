@@ -585,3 +585,15 @@ preserved.
 
 - **Validation:** Commit hooks passed Ruff format, Ruff lint, and frontend TypeScript lint.
   The initially absent lockfile-pinned frontend dependencies were installed with `npm ci`.
+
+### 2026-12-09 | Reviewer showcase motion and latest image tag
+
+**Status:** Implemented
+**Summary:** Solution layer/gallery tabs and Case Study layer tabs now cycle automatically,
+pausing while hovered or keyboard-focused and respecting reduced-motion preferences. Showcase
+stat counters count up once on page load except on Evidence; the initial Case Study score also
+counts up once, and recorded AUC bars reveal from zero. Deployment commands now explicitly use
+the GHCR `latest` tag. Updated the source generator and regenerated the static pages.
+
+- **Validation:** Regenerated six pages with `./.venv/bin/python showcase/tools/build.py --repo .`;
+  `git diff --check` passed. Browser and automated tests were not run.

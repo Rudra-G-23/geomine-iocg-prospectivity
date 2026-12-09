@@ -23,7 +23,7 @@ Alternatively, open `showcase/site/index.html` in a normal desktop browser; the 
 | Case study | Follow a real location through the geology | Five captured API targets, two acceptance-point explanations, exact components and original footprint figure |
 | Evidence | Review model selection, results and limitations | Historical metrics CSV, selected E2 figure and success curves |
 | Analyst | See actual grounded behavior without setup | All ten original deterministic evaluation transcripts, facts, tool returns and verdicts |
-| Deployment | Reproduce the original application | Existing pipeline/Compose commands, verification records and user-reported GHCR 0.0.1 option |
+| Deployment | Reproduce the original application | Existing pipeline/Compose commands, verification records and GHCR latest option |
 
 The site contains no artificial scientific values, generic product screenshots, invented live model answers, fabricated customer claims, or commercial purchase controls. A score is not a discovery probability; the case-study grid is a read-only visualization derived from recorded API arrays, not a replacement GIS application. Candidate points are screening locations. The five captured targets are from a specific API query; they are not the entire 20-target local application list. Analyst scenarios are recorded, not new inference.
 
@@ -89,7 +89,7 @@ python3 showcase/tools/check_static.py
 
 `build.py` regenerates HTML, source-derived raster maps, WebP screenshot/figure derivatives, data.js, and provenance.json. Hand-authored `site.css`, `site.js`, and `favicon.svg` remain in `site/assets/`. Edit the HTML templates in `build.py` if you plan to regenerate. The recorded run is explicitly pinned to December 5, 2026; a newer model run should be adopted deliberately (update evidence paths, numbers, captions, limitations and tests together), not silently substituted. `assets/provenance.json` lists each used source path and SHA-256. The map images use exact row/column cells, north-up in EPSG:3577, with a display-only palette; no interpolation. The prepared source ZIP need not be shared or published.
 
-The repository snapshot still describes registry publication as planned in a few guides; the user's latest statement indicates a published image. The website labels the 0.0.1 tag as user-reported and directs readers to verify the package. Do not claim successful fresh-container or live-provider runs from this delivery. Source links target `main`; verify the links after merging because the source ZIP may include changes not yet on that branch.
+The deployment page uses GHCR's `latest` tag and directs readers to verify package availability. Do not claim successful fresh-container or live-provider runs from this delivery. Source links target `main`; verify the links after merging because the source ZIP may include changes not yet on that branch.
 
 ## 6. Browser verification (optional, local)
 
