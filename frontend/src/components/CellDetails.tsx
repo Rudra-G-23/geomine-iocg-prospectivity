@@ -37,6 +37,7 @@ type Props = {
   onAsk?: () => void;
   onCandidates?: () => void;
   activeLayer?: Layer;
+  mapContextLabel?: string;
   dataMode?: DataMode;
   onDetailOpen?: () => void;
   detailResetKey?: number;
@@ -346,6 +347,7 @@ function SelectedCellDetails({
   meta,
   place,
   activeLayer = "score",
+  mapContextLabel,
   dataMode,
   onAsk,
   onDetailOpen,
@@ -530,9 +532,9 @@ function SelectedCellDetails({
             );
           })}
         </div>
-        {activeLayer !== "score" && (
+        {(mapContextLabel || activeLayer !== "score") && (
           <p className="inspect-map-cue">
-            Map: {COMPONENT_INFO[activeLayer].label} · 0–1
+            Map: {mapContextLabel ?? (activeLayer === "score" ? "Prospectivity · 0–100" : `${COMPONENT_INFO[activeLayer].label} · 0–1`)}
           </p>
         )}
       </section>

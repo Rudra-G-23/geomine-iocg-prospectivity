@@ -80,7 +80,7 @@
   "target_exclusion_deposit_count": 1069,
   "target_rule": "10 km from any coordinate-valid workbook deposit; 20 km between targets; post-score only",
   "note": "Full-data bagged map is training-inclusive. Held-out model selection remains exploratory.",
-  "runtime_seconds": 26.747898163000173,
+  "runtime_seconds": 18.659759399999984,
   "outputs": {
     "data/processed/phase-b3/phase_b3_cells.parquet": {
       "sha256": "761d744f037277ad40238e6505e5f297ca8bb46ec6a40c8af63d05c66403c81a",

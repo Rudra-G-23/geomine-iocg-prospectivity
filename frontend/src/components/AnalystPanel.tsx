@@ -813,7 +813,7 @@ export function AnalystPanel({
       }}
     >
       <div className="analyst-disclosure product-analyst-header">
-        <div className="analyst-header-title"><div><Icon name="chat" size={17}/><h2>Analyst</h2>{chatEnabled && <span className="analyst-mode"><i className="connection-dot is-ready"/>{'AI enabled'}</span>}</div></div>
+        <div className="analyst-header-title"><div><Icon name="chat" size={17}/><h2>Analyst</h2><span className="analyst-mode"><i className={`connection-dot ${chatEnabled ? 'is-ready' : ''}`}/>{chatEnabled ? 'AI enabled' : 'Evidence only'}</span></div><button type="button" className="icon-button" aria-label="Analyst settings" title="Configure answer provider" onClick={onOpenSettings}><Icon name="settings" size={19}/></button></div>
       </div>
       <div className="analyst-context-strip">
         <div className="analyst-context-chip">

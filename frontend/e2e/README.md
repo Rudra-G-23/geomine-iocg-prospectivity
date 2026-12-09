@@ -28,4 +28,30 @@ Check the following:
 
 The app’s Content Security Policy disallows external assets and external fetches. Dev-server HMR requests may appear when the harness is opened through Vite; the final static-server check must have only the production bundle and local data/basemap requests.
 
-API-offline UI is checked with a separate temporary API-mode build while no backend is available. Mocked adapter contract tests separately cover 404/422/500, malformed JSON, timeout and cancellation. The restored distance Parquet is now included, but a real API end-to-end test and dynamic target execution were not run in this UI-only task. No LLM or `/ask` request is made by the scripted Analyst.
+API-offline UI is checked with a separate temporary API-mode build while no backend is available. Mocked adapter contract tests separately cover 404/422/500, malformed JSON, timeout and cancellation. Real-API end-to-end and dynamic candidate checks are separate acceptance gates below. No LLM or `/ask` request is made by the scripted Analyst.
+
+## Current release: real-map acceptance
+
+Install Playwright in a separate QA environment with Chromium. Run against an already running
+real-data app; use one port per instance. The app's Content Security Policy is not changed.
+
+```bash
+python frontend/e2e/verify_map_workflows.py --stage p12 --url http://127.0.0.1:8000/ --out /tmp/geomine-real-p12
+python frontend/e2e/verify_map_workflows.py --stage p34 --url http://127.0.0.1:8000/ --out /tmp/geomine-real-p34
+```
+
+The main script uses Playwright `bypass_csp=True` for QA-only in-page predicate evaluation; it does
+not add `unsafe-eval` to the application. It checks real OpenLayers, 30,380 cells, linked camera,
+pan/zoom, range, category counts, selection, settings/search/help, reduced-motion guide, pins and
+1440x900 / 1024x768 / 390x844 layout. A failed check is a blocker; investigate rather than suppress.
+See `docs/product-next/p12/RELEASE.md` and `docs/product-next/p34/RELEASE.md`.
+
+P34 additional interactions (one synthetic aborted canonical-detail request is retry testing, not a
+data substitution):
+
+```bash
+python frontend/e2e/verify_p34_interactions.py --url http://127.0.0.1:8000/ --out /tmp/geomine-p34-interactions
+```
+
+Local real-artifact results and limits:
+`docs/product-next/local-verification/20261206-p34/README.md`.
