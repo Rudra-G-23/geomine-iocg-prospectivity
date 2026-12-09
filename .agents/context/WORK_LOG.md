@@ -641,6 +641,8 @@ snapshot absent), and production build passed; repository-wide Ruff format and l
 with `uv run --no-sync`; `git diff --check` passed. After an unsandboxed `uv sync --frozen`
 fetched the new locked dependencies, `uv run --frozen pytest` passed 63 dataset-independent
 Python tests with the known hanging `test_real_router_on_synthetic_fastapi` deselected.
-Full Python and aggregate runs stalled after 34 and 25 tests, respectively, consistent
-with the recorded API TestClient startup hang, and were stopped. No pipeline, container,
-or live-provider verification was performed in this merge.
+Earlier full Python and aggregate runs stalled after 34 and 25 tests, respectively,
+and were stopped. The configured pre-push hook subsequently passed all 66 selected Python
+tests, frontend typecheck, and 30 frontend tests; the earlier stall did not recur in that
+run. The full data-dependent suite, pipeline, container, and live provider were not
+verified in this merge.

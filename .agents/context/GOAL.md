@@ -156,6 +156,6 @@ When editing this section: include date, evidence paths, concise change and stat
 
 - 2026-12-09: `feat/map-intelligence` integrates remote `main` through `e661366`, retaining
   P1/P2 map intelligence and main's product refinement/analyst work. Frontend build and
-  63 selected Python tests, 30 frontend tests, and repository-wide Ruff checks passed locally. Generated snapshot,
+  66 pre-push Python tests, 30 frontend tests, and repository-wide Ruff checks passed locally. Generated snapshot,
   full Python suite, pipeline, container, and live-provider checks remain unverified for this
   merge; see the 2026-12-09 `WORK_LOG.md` entry. Scientific version remains `phase-b3-v1`.
