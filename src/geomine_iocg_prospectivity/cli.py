@@ -146,6 +146,18 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.setdefault(key, "2")
     try:
         if args.command == "pipeline":
+            if "--download" in remaining:
+                installer = ROOT / "scripts" / "install-git-hooks.sh"
+                try:
+                    hook_status = subprocess.call([str(installer)], cwd=ROOT)
+                except OSError as exc:
+                    hook_status = 1
+                    print(f"Could not start Git hook installer: {exc}", file=sys.stderr)
+                if hook_status:
+                    print(
+                        "Git hooks were not enabled; continuing with the pipeline.",
+                        file=sys.stderr,
+                    )
             return subprocess.call(
                 [sys.executable, "-m", "geomine_iocg_prospectivity.pipeline", *remaining], cwd=ROOT
             )

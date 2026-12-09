@@ -2,6 +2,21 @@
 
 ![dashboard-img](/docs/product/imgs/geomine-dashboard-v1.png)
 
+[GeoMine website (GitHub Pages)](https://rudra-g-23.github.io/geomine-iocg-prospectivity/)
+
+<details>
+<summary>Preview the website locally</summary>
+
+From the repository root, start the static site server:
+
+```bash
+python3 -m http.server 8081 --directory showcase/site
+```
+
+Open <http://localhost:8081/> in your browser. Stop the server with `Ctrl+C` in the terminal.
+
+</details>
+
 **Track: AI/ML engineering.** A local exploration workspace for the Tennant Creek–Mount Isa region: reproducible geospatial processing, spatially evaluated models, faithful cell explanations, an interactive map, and a grounded analyst. The selected E2 geological baseline ranks evidence; its score is **not a discovery probability**.
 
 ## Start with your coding agent
@@ -129,7 +144,8 @@ uv run ruff format --check .
 uv run ruff check .
 ```
 
-Enable the repository's local Git hooks once per checkout:
+`python geomine.py pipeline --download` enables the repository's local Git hooks before
+starting the pipeline. If you build without `--download`, enable them manually once per checkout:
 
 ```bash
 ./scripts/install-git-hooks.sh
