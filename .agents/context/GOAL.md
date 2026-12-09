@@ -151,3 +151,11 @@ When editing this section: include date, evidence paths, concise change and stat
   explicit. Docker runtime, browser rendering and live-provider acceptance remain pending
   local verification. Current authority: `docs/engineering/VERIFICATION.md`; setup and sync
   prompts are under `.agents/prompt/`. Original source bytes remain recoverable.
+
+- 2026-12-05: P1/P2 — Map intelligence extends the existing E2 product without changing the scientific contract. Implementation and fixture checks complete; production/locked-build verification blocked pending local checks. See `docs/product-next/p12/RELEASE.md`.
+
+- 2026-12-09: `feat/map-intelligence` integrates remote `main` through `e661366`, retaining
+  P1/P2 map intelligence and main's product refinement/analyst work. Frontend build and
+  66 pre-push Python tests, 30 frontend tests, and repository-wide Ruff checks passed locally. Generated snapshot,
+  full Python suite, pipeline, container, and live-provider checks remain unverified for this
+  merge; see the 2026-12-09 `WORK_LOG.md` entry. Scientific version remains `phase-b3-v1`.

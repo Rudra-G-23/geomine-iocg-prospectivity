@@ -147,7 +147,19 @@
 .analyst-example-footer:empty { display:none; }
 @media(max-width:760px) {
   :root { --header-height:56px; }
-  .app-header { display:flex; height:var(--header-height); gap:8px; padding:0 12px; }
+  :root { --header-height:93px; }
+  .app-header {
+    display:grid;
+    grid-template-areas:"brand source utilities" "navigation navigation navigation";
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-rows:48px 44px;
+    height:var(--header-height);
+    gap:0 8px;
+    padding:0 12px;
+  }
+  .app-header .main-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .app-header .mode-badge { grid-area:source; }
+  .header-utilities { grid-area:utilities; margin-left:0; }
   .app-header .brand-light { display:inline; }
   .app-header .brand { font-size:14px; }
   .header-utility { width:36px; padding:0; }
@@ -158,5 +170,10 @@
   .product-settings-nav button { flex:1; justify-content:center; padding:7px; font-size:12px; }
   .product-settings-heading { padding:12px 16px; }
   .toolbar-search { width:36px; padding:0; }
+}
+@media(max-width:380px) {
+  .app-header .source-label-long { display:none; }
+  .app-header .source-label-short { display:inline; }
+  .app-header .main-nav button { font-size:12px; padding:0 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .analyst-question .question-time { transition:none; } }

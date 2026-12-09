@@ -174,6 +174,10 @@ Priority next work: demonstrate accepted live-provider tool calls, resolve the t
 
 Contains data from Geoscience Australia, licensed under CC BY 4.0. Local regional basemap: Natural Earth, public domain. [Data and software notices](docs/phases/p3/p3-map/sources-and-licenses.md). [AI assistance record](AI_USAGE.md). [License](LICENSE).
 
+### Current product increment: P1/P2 — Map intelligence
+
+Read [release report and QA screenshots](docs/product-next/p12/RELEASE.md) for features, scientific boundaries, verification and local acceptance.
+
 ### Product refinement and local quality checks
 
 See [product refinement and verification](docs/product-refinement/PRODUCT_REFINEMENT.md) for the Analyst workspace, provider setup, Docker audit and limitations. Enable the repository Ruff pre-commit hook with `sh scripts/install-git-hooks.sh` after reviewing any existing hooks. Use `sh scripts/audit-image.sh <image>` to measure Docker layers. For Ollama setup, read [the local setup runbook](.agents/prompts/context/ollama-local-setup.md).
