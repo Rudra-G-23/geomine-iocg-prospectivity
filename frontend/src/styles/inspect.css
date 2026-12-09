@@ -23,12 +23,6 @@
   border-color: #bdcadb;
   color: var(--accent);
 }
-.inspect-v3 .explain-cell > span {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
 .inspect-v3 .inspect-result {
   margin-top: 22px;
   padding-bottom: 17px;

@@ -97,6 +97,11 @@ def test_zip_checkout_does_not_require_git_metadata(tmp_path):
     assert git_revision(tmp_path) is None
 
 
+def test_zip_checkout_ignores_inherited_git_metadata(tmp_path, monkeypatch):
+    monkeypatch.setenv("GIT_DIR", str(Path.cwd() / ".git"))
+    assert git_revision(tmp_path) is None
+
+
 def test_incomplete_release_does_not_replace_active_model(tmp_path):
     models = tmp_path / "models"
     models.mkdir()

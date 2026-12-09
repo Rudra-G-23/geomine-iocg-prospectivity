@@ -2,10 +2,11 @@
 
 import asyncio
 import statistics
+from dataclasses import replace
 
 import httpx
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .coverage import describe_coverage, load_optional_coverage
 from .orchestrator import answer_question
@@ -26,20 +27,29 @@ class StatusResponse(BaseModel):
     configured_provider: str
     setup_commands: list[str]
     live_backend: bool = True
+    ollama_models: list[str] = Field(default_factory=list)
 
 
 @router.get("/analyst/status", response_model=StatusResponse)
 async def analyst_status():
     s = Settings.from_env()
     reachable = installed = False
+    models = []
     try:
         async with httpx.AsyncClient(timeout=2, trust_env=False) as client:
             r = await client.get(s.ollama_url + "/api/tags")
             r.raise_for_status()
             reachable = True
-            installed = any(
-                s.ollama_model in (m.get("name"), m.get("model")) for m in r.json()["models"]
+            models = sorted(
+                {
+                    name
+                    for m in r.json()["models"]
+                    if isinstance(m, dict)
+                    and isinstance(name := m.get("name", m.get("model")), str)
+                    and 0 < len(name) <= 200
+                }
             )
+            installed = s.ollama_model in models
     except (httpx.HTTPError, ValueError, KeyError, TypeError):
         pass
     return StatusResponse(
@@ -49,6 +59,7 @@ async def analyst_status():
         ollama_model_installed=installed,
         ollama_model=s.ollama_model,
         configured_provider=s.provider,
+        ollama_models=models,
         setup_commands=["ollama serve", "ollama pull qwen3:1.7b"],
     )
 
@@ -179,15 +190,28 @@ async def thin_coverage_example(request: Request):
     }
 
 
+def request_settings(request: Request, body: AskRequest) -> Settings:
+    """Apply safe per-request model overrides without accepting browser secrets."""
+    settings = Settings.from_env()
+    provider = body.provider or settings.provider
+    model = request.headers.get("x-geomine-ollama-model", "").strip()
+    if provider in ("auto", "ollama") and model:
+        if len(model) > 200 or not model.isascii() or any(c.isspace() for c in model):
+            raise HTTPException(400, "Invalid local model name")
+        settings = replace(settings, ollama_model=model)
+    return settings
+
+
 @router.post("/ask", response_model=AskResponse)
 async def ask(request: Request, body: AskRequest):
     # Native local calls use the already-started app, not a self-referential network URL.
     # A concurrent request is rejected promptly rather than exhausting memory.
     if _inference_lock.locked():
         raise HTTPException(429, "Analyst is busy. Try again shortly; the map remains usable.")
+    settings = request_settings(request, body)
     async with _inference_lock:
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=request.app, raise_app_exceptions=False),
             base_url="http://geomine.internal",
         ) as client:
-            return await answer_question(body, client)
+            return await answer_question(body, client, settings=settings)

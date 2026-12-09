@@ -422,7 +422,7 @@ function SelectedCellDetails({
           onClick={onAsk}
         >
           <Icon name="chat" size={17} />
-          Explain this cell<span>Demo</span>
+          Explain this cell
         </button>
       )}
       <section

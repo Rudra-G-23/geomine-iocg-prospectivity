@@ -3,7 +3,7 @@
 FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS frontend-build
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 COPY frontend/ ./
 ENV VITE_DATA_MODE=api VITE_API_BASE=/api
 RUN npm run build
@@ -14,7 +14,7 @@ WORKDIR /app
 ENV UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ ./src/
-RUN uv sync --frozen --no-dev --no-editable
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable
 
 FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS runtime
 LABEL org.opencontainers.image.title="GeoMine IOCG prospectivity" \
@@ -26,14 +26,13 @@ RUN apt-get update \
     && groupadd --gid 10001 geomine \
     && useradd --uid 10001 --gid geomine --create-home geomine
 WORKDIR /app
+# Application and venv are read-only at runtime. Keep them root-owned and readable;
+# recursive chown after COPY creates a second filesystem layer of the whole venv.
 COPY --from=python-deps /app/.venv /app/.venv
-COPY src/ ./src/
 COPY --from=frontend-build /build/frontend/dist ./frontend/dist
 COPY deploy/healthcheck.py ./deploy/healthcheck.py
-RUN mkdir -p data/processed models docs/phases/p1/phase-b3 \
-    && chown -R geomine:geomine /app
+RUN mkdir -p data/processed models docs/phases/p1/phase-b3
 ENV PATH="/app/.venv/bin:$PATH" \
-    PYTHONPATH=/app/src \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     MPLBACKEND=Agg \
