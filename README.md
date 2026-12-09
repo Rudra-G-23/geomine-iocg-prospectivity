@@ -129,7 +129,8 @@ uv run ruff format --check .
 uv run ruff check .
 ```
 
-Enable the repository's local Git hooks once per checkout:
+`python geomine.py pipeline --download` enables the repository's local Git hooks before
+starting the pipeline. If you build without `--download`, enable them manually once per checkout:
 
 ```bash
 ./scripts/install-git-hooks.sh

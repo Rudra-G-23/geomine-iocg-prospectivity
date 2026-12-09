@@ -5,6 +5,7 @@
 Build a reproducible, explainable, CPU-friendly IOCG mineral prospectivity prototype for the Tennant Creek-Mount Isa region of northern Australia. An exploration geologist needs to know where to explore next, why a cell ranks high or low, how much to trust the result, and what the data can answer in plain language. A score is a relative ranking, not a probability of an orebody, a reserve estimate, or proof of discovery.
 
 **Track:** AI/ML. **Current work:** repository organization and integrated product workflow,
+including automatic local Git hook setup during `pipeline --download`,
 explicitly requested by the owner on 5 December 2026. The current source includes the
 regional scientific pipeline, Inspect V3 map, typed API, grounded analyst with explicit
 provider/fallback identity, one build command, Compose operation, and preserved serving

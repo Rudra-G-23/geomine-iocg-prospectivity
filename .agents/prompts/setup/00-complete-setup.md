@@ -76,8 +76,9 @@ Required original files:
 The historical `data/raw/zip/130587_00_1.zip` is supported. Reuse complete existing
 extractions. Do not overwrite raw files or flatten `.gdb` directories. If browser-renamed
 files are present, verify their identity and make an intentional copy under the expected
-name rather than guessing. For automatic acquisition, the pipeline `--download` flag
-fetches missing originals only.
+name rather than guessing. For automatic acquisition, `python geomine.py pipeline --download`
+enables the local Git hooks and fetches missing originals only. Hook setup is best-effort:
+a source ZIP without Git metadata or conflicting hook configuration can still run the pipeline.
 
 Use `.env.example` and `deploy/README.md` for the actual supported environment keys:
 

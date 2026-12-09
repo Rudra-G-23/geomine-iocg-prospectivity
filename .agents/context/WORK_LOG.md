@@ -573,3 +573,15 @@ into two explicit, collapsible paths.
   selected Ollama, but the model did not complete that request; the verified deterministic
   API answer was displayed and labelled as such. No live model completion is claimed.
 - **Next:** Owner review; no commit, push or publication performed.
+
+### 2026-12-09 | Enable local Git hooks during download builds
+
+**Status:** Implemented
+**Summary:** `python geomine.py pipeline --download` now runs the existing hook installer
+before starting the pipeline. Hook setup failure is reported but does not block a build,
+which supports source ZIPs without Git metadata and repositories with existing hook conflicts.
+README, architecture, and setup guidance describe the behavior. Existing README edits were
+preserved.
+
+- **Validation:** Commit hooks passed Ruff format, Ruff lint, and frontend TypeScript lint.
+  The initially absent lockfile-pinned frontend dependencies were installed with `npm ci`.
