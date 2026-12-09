@@ -41,3 +41,23 @@ Linked maps, lowest-component regional map, multi-candidate comparison tray, inp
 ## Local integration
 
 Read `.agents/prompts/context/geomine-product-sync.md`. Compare changed files with the actual local branch before merging; preserve working data and local changes. The donor ZIP is not a replacement for a complete generated data installation. Use the screenshots as component-level visual references and repeat browser QA against the deployed local application.
+
+## Local integration addendum (2026-12-06)
+
+The donor was merged into branch `enh/ai-analyst-chat-interface` from `enh/ghcr`, preserving
+the newer GHCR release-tag workflow, release guide, canonical `.agents/prompts/` paths and
+the local README dashboard image. Donor duplicate paths and the package version bump were
+not imported.
+
+The merged code passed the locked Python environment, Ruff, the dataset-independent Python
+subset and full data-dependent suite (119 tests plus 7 subtests), TypeScript, 178 frontend
+tests, frontend integration tests and the production build. The app image built without a
+`/app/src` copy, imported the installed package as the non-root user, and ran against the
+existing validated read-only bundle: 30,380 cells, `phase-b3-v1`, zero and positive cell
+explanations, 20 candidates, and a grounded deterministic answer. Browser QA covered
+desktop and mobile widths, Settings/Info, timestamp disclosure, provider-gated composer,
+session-key non-persistence, and snapshot mode without `/api/` requests.
+
+This is not a live LLM acceptance, a fresh pipeline reproduction, a GitHub Actions run or a
+published image. The full commands, screenshots and limitations are in
+[local integration QA](qa/local-integration/README.md).

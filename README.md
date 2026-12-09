@@ -2,6 +2,21 @@
 
 ![dashboard-img](/docs/product/imgs/geomine-dashboard-v1.png)
 
+[GeoMine website (GitHub Pages)](https://rudra-g-23.github.io/geomine-iocg-prospectivity/)
+
+<details>
+<summary>Preview the website locally</summary>
+
+From the repository root, start the static site server:
+
+```bash
+python3 -m http.server 8081 --directory showcase/site
+```
+
+Open <http://localhost:8081/> in your browser. Stop the server with `Ctrl+C` in the terminal.
+
+</details>
+
 **Track: AI/ML engineering.** A local exploration workspace for the Tennant Creek–Mount Isa region: reproducible geospatial processing, spatially evaluated models, faithful cell explanations, an interactive map, and a grounded analyst. The selected E2 geological baseline ranks evidence; its score is **not a discovery probability**.
 
 ## Start with your coding agent
@@ -40,8 +55,7 @@ docker compose down
 On systems where Python is named `python3`, substitute `python3`. Existing raw files are reused; for manual-only input, omit `--download`. See [operations](docs/engineering/OPERATIONS.md) for provider choices, readiness, and troubleshooting.
 
 <details>
-    <summary> All about Docker </summary>
-
+<summary>All about Docker</summary>
 
 Then restart the app from the repository root:
 
@@ -66,12 +80,6 @@ Then reload http://localhost:8000 and check:
 
 http://localhost:8000/api/analyst/status
 
-The command expanded to:
-
-```bash
-docker stop
-```
-
 Remove its containers, local image, and Compose volumes with:
 
 ```bash
@@ -89,7 +97,7 @@ docker system prune -a --volumes
 ## Explore the work
 
 - [Build story, decisions, and evidence](docs/product/PROJECT_STORY.md) — the narrative for the planned GitHub Pages showcase.
-- [Validation report](REPORT.md) · [repository guide](docs/README.md) · [complete documentation audit](docs/engineering/DOCUMENTATION_AUDIT.md).
+- [Validation report](docs/product/REPORT.md) · [repository guide](docs/README.md) · [complete documentation audit](docs/engineering/DOCUMENTATION_AUDIT.md).
 - **Demo video:** recording/link still to be added. [Five-minute recording outline](docs/product/DEMO_VIDEO.md).
 - **GitHub Pages:** planned, not published by this delivery. [Publishing plan and intended URL](docs/product/SHOWCASE.md).
 
@@ -115,8 +123,7 @@ flowchart TD
 | `data/raw/`, `data/processed/`, `data/runs/` | Immutable inputs, working outputs, and build records. |
 | `models/` | Validated serving bundles and active build selection. |
 | `docs/`, `notebooks/`, `eval/` | Current guides, preserved research, learning, and analyst evaluations. |
-| `.agents/prompt/` | Current setup and safe synchronization prompts. |
-| `.agents/prompts/` | Historical phase specifications, retained for provenance. |
+| `.agents/prompts/` | Current setup, synchronization, provider context, and historical phase specifications. |
 
 Read [architecture and data flow](docs/engineering/ARCHITECTURE.md) before extending the code and [model versioning](docs/engineering/MODEL_VERSIONS.md) before publishing another ranking.
 
@@ -136,6 +143,17 @@ uv run pytest -q
 uv run ruff format --check .
 uv run ruff check .
 ```
+
+`python geomine.py pipeline --download` enables the repository's local Git hooks before
+starting the pipeline. If you build without `--download`, enable them manually once per checkout:
+
+```bash
+./scripts/install-git-hooks.sh
+```
+
+The pre-commit hook checks Python formatting and linting with Ruff and runs the frontend
+lint command. The pre-push hook runs the Python tests, frontend typecheck, and all frontend
+tests. A failed check stops the commit or push.
 
 If uv was installed only by the launcher, use `.venv/bin/python -m pytest -q` and `.venv/bin/python -m ruff` for the corresponding checks (Windows: `.venv/Scripts/python.exe`).
 

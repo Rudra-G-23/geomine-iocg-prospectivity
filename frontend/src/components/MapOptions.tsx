@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Icon } from "./Icon";
 import { RangeControls } from "../analysis/MapAnalysisControls";
 import type { ValueRange } from "../analysis/mapEvidence";
+import { InfoPopover } from "./InfoPopover";
 import { PALETTES, scaleGradient, SCALE_OPACITY } from "../map/scales";
 import type { PaletteId, BackgroundId } from "../map/scales";
 interface Props {
@@ -67,28 +68,56 @@ export function MapOptions(props: Props) {
           role="group"
           aria-label="Map options"
         >
+          <div className="map-options-heading">
+            <strong>Map options</strong>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Close map options"
+              title="Close map options"
+              onClick={() => props.onOpenChange(false)}
+            >
+              <Icon name="close" size={16} />
+            </button>
+          </div>
           <fieldset>
             <legend>Overlays</legend>
-            <label className="checkbox-row">
-              <input
-                type="checkbox"
-                checked={props.showDeposits}
-                onChange={(e) => props.onDeposits(e.target.checked)}
-              />
-              <i className="deposit-symbol" />
-              <span>Known IOCG records</span>
-              <small>{props.depositCount}</small>
-            </label>
-            <label className="checkbox-row">
-              <input
-                type="checkbox"
-                checked={props.showPositives}
-                onChange={(e) => props.onPositives(e.target.checked)}
-              />
-              <i className="positive-symbol" />
-              <span>Positive-cell centres</span>
-              <small>{props.positiveCount}</small>
-            </label>
+            <div className="map-overlay-row">
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={props.showDeposits}
+                  onChange={(e) => props.onDeposits(e.target.checked)}
+                />
+                <i className="deposit-symbol" />
+                <span>Known IOCG records</span>
+                <small>{props.depositCount}</small>
+              </label>
+              <InfoPopover label="Known IOCG records">
+                <p>
+                  Original coordinate locations from the known-deposit
+                  workbook. Multiple records can occur in the same model cell.
+                </p>
+              </InfoPopover>
+            </div>
+            <div className="map-overlay-row">
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={props.showPositives}
+                  onChange={(e) => props.onPositives(e.target.checked)}
+                />
+                <i className="positive-symbol" />
+                <span>Positive-cell centres</span>
+                <small>{props.positiveCount}</small>
+              </label>
+              <InfoPopover label="Positive-cell centres">
+                <p>
+                  Centroids of serving-grid cells labelled positive after
+                  known deposits are deduplicated to one cell-level label.
+                </p>
+              </InfoPopover>
+            </div>
             <p className="map-option-note">
               Cell centres are a validation overlay, separate from record
               locations.

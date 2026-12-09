@@ -10,18 +10,18 @@ const status: AnalystStatus = {
 describe("provider availability and private session state", () => {
   it("keeps the composer locked in evidence and snapshot modes", () => {
     expect(canChat(DEFAULT_SESSION, status, "api")).toBe(false);
-    expect(canChat({...DEFAULT_SESSION, provider: "groq", groqKey: "fixture"}, status, "snapshot")).toBe(false);
-    expect(canChat({...DEFAULT_SESSION, provider: "groq", groqKey: "fixture"}, null, "api")).toBe(false);
+    expect(canChat({...DEFAULT_SESSION, provider: "groq"}, status, "snapshot")).toBe(false);
+    expect(canChat({...DEFAULT_SESSION, provider: "groq"}, null, "api")).toBe(false);
   });
-  it("requires a Groq key or configured server and sends only selected provider headers", () => {
-    const session = {...DEFAULT_SESSION, provider: "groq" as const, groqKey: " fixture ", ollamaModel: "fixture:small"};
-    expect(canChat({...session, groqKey: ""}, status, "api")).toBe(false);
-    expect(canChat(session, status, "api")).toBe(true);
-    expect(requestHeaders(session)).toEqual({"X-Geomine-Groq-Key": "fixture"});
+  it("requires a server-configured Groq provider and sends no browser key", () => {
+    const session = {...DEFAULT_SESSION, provider: "groq" as const, ollamaModel: "fixture:small"};
+    expect(canChat(session, {...status, groq_configured: false}, "api")).toBe(false);
+    expect(canChat(session, {...status, groq_configured: true}, "api")).toBe(true);
+    expect(requestHeaders(session)).toEqual({});
     expect(requestHeaders({...session, provider: "deterministic"})).toEqual({});
   });
   it("allows only models discovered on the configured local server", () => {
-    const session = {...DEFAULT_SESSION, provider: "ollama" as const, ollamaModel: "fixture:small", groqKey: "fixture"};
+    const session = {...DEFAULT_SESSION, provider: "ollama" as const, ollamaModel: "fixture:small"};
     expect(installedModels(status)).toEqual(["fixture:small"]);
     expect(canChat(session, status, "api")).toBe(true);
     expect(canChat({...session, ollamaModel: "missing"}, status, "api")).toBe(false);

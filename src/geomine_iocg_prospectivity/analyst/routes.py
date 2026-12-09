@@ -191,15 +191,10 @@ async def thin_coverage_example(request: Request):
 
 
 def request_settings(request: Request, body: AskRequest) -> Settings:
-    """Only per-request overrides; never change environment, disk or shared settings."""
+    """Apply safe per-request model overrides without accepting browser secrets."""
     settings = Settings.from_env()
     provider = body.provider or settings.provider
-    key = request.headers.get("x-geomine-groq-key", "").strip()
     model = request.headers.get("x-geomine-ollama-model", "").strip()
-    if provider in ("auto", "groq") and key:
-        if len(key) > 256 or not key.isascii() or any(c.isspace() for c in key):
-            raise HTTPException(400, "Invalid session key format")
-        settings = replace(settings, groq_key=key)
     if provider in ("auto", "ollama") and model:
         if len(model) > 200 or not model.isascii() or any(c.isspace() for c in model):
             raise HTTPException(400, "Invalid local model name")

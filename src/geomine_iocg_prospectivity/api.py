@@ -219,7 +219,10 @@ async def lifespan(app: FastAPI):
         del app.state.phase4_coverage
     path = Path(os.environ.get("GEOMINE_CELLS_PATH", DEFAULT_CELLS))
     if not path.is_file():
-        raise RuntimeError(f"Missing serving cells: {path}. Run python geomine.py pipeline.")
+        raise RuntimeError(
+            f"Missing serving cells: {path}. Build the validated artifacts first with "
+            "python geomine.py pipeline, then start with docker compose up --build -d."
+        )
     from geomine_iocg_prospectivity.serving_contract import (
         load_deposit_distances,
         load_known_deposits,
@@ -232,7 +235,8 @@ async def lifespan(app: FastAPI):
     distance_path = Path(os.environ.get("GEOMINE_DISTANCES_PATH", DEFAULT_DISTANCES))
     if not distance_path.is_file():
         raise RuntimeError(
-            f"Missing deposit distances: {distance_path}. Run python geomine.py pipeline."
+            f"Missing deposit distances: {distance_path}. Build the validated artifacts "
+            "first with python geomine.py pipeline, then start with docker compose up --build -d."
         )
     distances = load_deposit_distances(distance_path, frame)
     app.state.distances = dict(

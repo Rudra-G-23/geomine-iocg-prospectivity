@@ -5,6 +5,7 @@
 Build a reproducible, explainable, CPU-friendly IOCG mineral prospectivity prototype for the Tennant Creek-Mount Isa region of northern Australia. An exploration geologist needs to know where to explore next, why a cell ranks high or low, how much to trust the result, and what the data can answer in plain language. A score is a relative ranking, not a probability of an orebody, a reserve estimate, or proof of discovery.
 
 **Track:** AI/ML. **Current work:** repository organization and integrated product workflow,
+including local Git hook setup during `pipeline --download` and reviewer showcase animation updates,
 explicitly requested by the owner on 5 December 2026. The current source includes the
 regional scientific pipeline, Inspect V3 map, typed API, grounded analyst with explicit
 provider/fallback identity, one build command, Compose operation, and preserved serving
@@ -56,6 +57,19 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 - Coordinator reports what actually worked, updates living state, and stops for owner approval.
 
 ## Living state (coordinator may update from verified evidence)
+
+- 2026-12-06 product refinement: branch `enh/ai-analyst-chat-interface` was created from
+  `enh/ghcr` and the donor product-refinement ZIP was merged file by file. The workspace now
+  has the settings/info chrome, evidence-first Analyst conversation, session-only provider
+  setup, request-scoped credential forwarding, candidate-spacing explanation, safer Docker
+  layers and local quality scripts. Verified: 119 Python tests plus 7 subtests, 178 frontend
+  tests plus integration, TypeScript, production build, Ruff, Compose rendering, and the app
+  image importing without a source copy as non-root. A read-only mount of the existing
+  validated bundle served 30,380 cells, `phase-b3-v1`, zero/positive evidence and 20
+  candidates; desktop, mobile and snapshot browser checks passed without console errors or
+  API calls in snapshot mode. Live providers, a fresh pipeline rebuild, CI and GHCR
+  publication remain unverified. See
+  `docs/product-refinement/qa/local-integration/README.md`.
 
 - 2026-12-05 local synchronization: the reorganized `geomine-organized-product.zip` was
   merged into a new branch `feat/sync-organized-product` (starting HEAD `b66fa9d`) without
@@ -154,3 +168,10 @@ When editing this section: include date, evidence paths, concise change and stat
   containerized Docker acceptance remain explicitly blocked, not passed; no production scientific
   or live-provider validation is claimed. Evidence:
   `docs/product-next/local-verification/20261206-p34/README.md`.
+
+- 2026-12-09 main merge: integrated remote `main` into the P12/P34 feature branch.
+  The merged product retains the P12/P34 map and candidate workflows alongside the
+  newer Analyst interface, server-configured Groq provider, quality hooks and showcase.
+  Local Python, Ruff, frontend, snapshot integration and build checks passed. The
+  existing E2 snapshot and scientific model remain unchanged; no new scientific
+  validation or live-provider acceptance is claimed.

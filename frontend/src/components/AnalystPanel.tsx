@@ -62,6 +62,10 @@ export interface AnalystPanelProps {
 }
 
 type LiveMessage = { id: number; question: string; timestamp: string; result: LiveAskResponse; identity: SourceIdentity };
+const EXPLAIN_THINKING_MS = 1800;
+function wait(ms: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
 function QuestionBubble({ question, timestamp }: { question: string; timestamp?: string }) {
   const label = timestamp ? new Date(timestamp).toLocaleString() : undefined;
   return <div className="analyst-question" tabIndex={0} title={label}><span><Icon name="user" size={13}/> You {timestamp && <time className="question-time" dateTime={timestamp}>{label}</time>}</span>{question}</div>;
@@ -625,6 +629,10 @@ export function AnalystPanel({
     setShowExamples(false);
     setText("");
     if (selected) setUseSelection(true);
+    if (selected)
+      setMessages((previous) =>
+        previous.filter((message) => message.reply.scenarioId !== "selected-cell"),
+      );
     const frozenSelection = effectiveSelection
       ? structuredClone(effectiveSelection)
       : null;
@@ -673,7 +681,10 @@ export function AnalystPanel({
       }
       if (!selected) throw new Error("Select a cell in Inspect, or connect an answer provider.");
       const input = { adapter, meta, selection: effectiveSelection, targets };
-      const reply = await resolveSelectedCell(selected, input, request.signal);
+      const [reply] = await Promise.all([
+        resolveSelectedCell(selected, input, request.signal),
+        wait(EXPLAIN_THINKING_MS),
+      ]);
       if (
         request.signal.aborted ||
         requestId !== pendingId.current ||
@@ -811,24 +822,29 @@ export function AnalystPanel({
           <strong>{effectiveSelection?.cell_id ?? "No cell context"}</strong>
         </div>
         {effectiveSelection ? (
-          <><button type="button" disabled={busy} className="analyst-context-explain" onClick={() => {
-            const current = effectiveSelection;
-            void read(`Explain this cell: ${current.cell_id}`, {requestId: `analyst-${Date.now()}`, cellId: current.cell_id, latitude: current.latitude, longitude: current.longitude, identity: identityRef.current});
-          }}>Explain</button><button
-            type="button"
-            aria-label="Clear analyst cell context; keep map selection"
-            onClick={() => {
-              setUseSelection(false);
-              setAnnouncement(
-                "Question context cleared. Map selection is unchanged.",
-              );
-            }}
-          >
-            Clear
-          </button></>
+          <div className="analyst-context-actions">
+            <button type="button" disabled={busy} className="analyst-context-explain" onClick={() => {
+              const current = effectiveSelection;
+              void read(`Explain this cell: ${current.cell_id}`, {requestId: `analyst-${Date.now()}`, cellId: current.cell_id, latitude: current.latitude, longitude: current.longitude, identity: identityRef.current});
+            }}><Icon name="chat" size={13}/>Explain</button>
+            <button
+              type="button"
+              className="analyst-context-clear"
+              aria-label="Clear analyst cell context; keep map selection"
+              onClick={() => {
+                setUseSelection(false);
+                setAnnouncement(
+                  "Question context cleared. Map selection is unchanged.",
+                );
+              }}
+            >
+              Clear
+            </button>
+          </div>
         ) : selection ? (
           <button
             type="button"
+            className="analyst-context-use"
             onClick={() => setUseSelection(true)}
             aria-label={`Use map selection ${selection.cell_id} as question context`}
           >
@@ -861,7 +877,7 @@ export function AnalystPanel({
             <article className="analyst-message" key={message.id}>
               <QuestionBubble question={message.question} timestamp={message.timestamp}/>
               {!sameSource(message.identity, identityRef.current) && <p className="analyst-context-notice">Earlier data source · map actions disabled.</p>}
-              <LiveAnalystEvidence result={message.result} onFocus={sameSource(message.identity, identityRef.current) ? (cell) => {
+              <LiveAnalystEvidence result={message.result} status={liveStatus} onFocus={sameSource(message.identity, identityRef.current) ? (cell) => {
                 if (cell.model_version && cell.model_version !== meta.selected_model.version) { setError('This answer belongs to a different model version.'); return; }
                 onSelectCell(cell.lat, cell.lon, `Analyst focus · ${cell.cell_id ?? 'cell'}`, cell.cell_id);
               } : undefined}/>
@@ -872,17 +888,29 @@ export function AnalystPanel({
           {pendingQuestion && <article className="analyst-message"><QuestionBubble {...pendingQuestion}/></article>}
         </div>
         {busy && (
-          <div className="analyst-reading" role="status">
-            Reading the requested project evidence…
-            <button
-              type="button"
-              onClick={() => {
-                cancelRead();
-                setAnnouncement("Data read cancelled.");
-              }}
-            >
-              Cancel
-            </button>
+          <div className="analyst-reading" role="status" aria-live="polite">
+            <div className="analyst-reading-status">
+              <span className="spinner" aria-hidden="true" />
+              <span>
+                {pendingQuestion?.question.startsWith("Explain this cell")
+                  ? "Preparing this cell’s explanation…"
+                  : "Reading the requested project evidence…"}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  cancelRead();
+                  setAnnouncement("Data read cancelled.");
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="analyst-reading-loop" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
         )}
       </div>

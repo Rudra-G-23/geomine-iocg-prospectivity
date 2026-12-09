@@ -10,7 +10,7 @@ an explicitly labelled static mode; it is not an automatic fallback for a failed
 | Task | Entry point | Responsibility |
 |---|---|---|
 | Bootstrap and complete build | `python geomine.py pipeline` | Local environment, ordered stages, validation, bundle publication. |
-| Missing-data download plus build | `python geomine.py pipeline --download` | Obtain only missing originals, then the same build. |
+| Missing-data download plus build | `python geomine.py pipeline --download` | Enable local Git hooks, obtain only missing originals, then run the same build. |
 | Prerequisite summary | `python geomine.py doctor` | Paths, tools, disk, and artifact availability without secrets. |
 | Local full application | `docker compose up --build -d` | Build the frontend and serve UI/API together. |
 | Python development server | `python geomine.py serve` | Same-origin application; frontend must already be built. |
