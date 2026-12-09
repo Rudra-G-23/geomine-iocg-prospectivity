@@ -13,7 +13,8 @@ started” records that phase's state and is not the application's current capab
 | Understand input → model → API → map | [Architecture](engineering/ARCHITECTURE.md) |
 | Start, stop, diagnose, or choose a provider | [Operations](engineering/OPERATIONS.md) and [container guide](../deploy/README.md) |
 | Add, retain, activate, or compare versions | [Model versions](engineering/MODEL_VERSIONS.md) |
-| Review the scientific result | [Compact report](../REPORT.md) |
+| Review the scientific result | [Compact report](product/REPORT.md) |
+| Review the product refinement and local QA record | [Product refinement](product-refinement/PRODUCT_REFINEMENT.md) |
 | See what was actually checked in this delivery | [Verification](engineering/VERIFICATION.md) |
 | Find any supplied Markdown report | [Complete document index](engineering/DOCUMENT_INDEX.md) |
 | Understand the reorganization and remaining risks | [Documentation audit](engineering/DOCUMENTATION_AUDIT.md) |

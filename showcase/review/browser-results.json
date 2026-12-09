@@ -1,0 +1,261 @@
+{
+  "pages": [
+    {
+      "page": "index",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 22
+    },
+    {
+      "page": "solution",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 17
+    },
+    {
+      "page": "case-study",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "http": 200,
+      "overflow": false,
+      "images": 3,
+      "internal_links": 18
+    },
+    {
+      "page": "evidence",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 18
+    },
+    {
+      "page": "analyst",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "http": 200,
+      "overflow": false,
+      "images": 1,
+      "internal_links": 16
+    },
+    {
+      "page": "deployment",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "http": 200,
+      "overflow": false,
+      "images": 0,
+      "internal_links": 17
+    },
+    {
+      "page": "index",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 22
+    },
+    {
+      "page": "solution",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 17
+    },
+    {
+      "page": "case-study",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": false,
+      "images": 3,
+      "internal_links": 18
+    },
+    {
+      "page": "evidence",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 18
+    },
+    {
+      "page": "analyst",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": false,
+      "images": 1,
+      "internal_links": 16
+    },
+    {
+      "page": "deployment",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": false,
+      "images": 0,
+      "internal_links": 17
+    },
+    {
+      "page": "index",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 22
+    },
+    {
+      "page": "solution",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 17
+    },
+    {
+      "page": "case-study",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "overflow": false,
+      "images": 3,
+      "internal_links": 18
+    },
+    {
+      "page": "evidence",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 18
+    },
+    {
+      "page": "analyst",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "overflow": false,
+      "images": 1,
+      "internal_links": 16
+    },
+    {
+      "page": "deployment",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "overflow": false,
+      "images": 0,
+      "internal_links": 17
+    },
+    {
+      "page": "index",
+      "viewport": "small-mobile",
+      "width": 320,
+      "height": 740,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 22
+    },
+    {
+      "page": "solution",
+      "viewport": "small-mobile",
+      "width": 320,
+      "height": 740,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 17
+    },
+    {
+      "page": "case-study",
+      "viewport": "small-mobile",
+      "width": 320,
+      "height": 740,
+      "http": 200,
+      "overflow": false,
+      "images": 3,
+      "internal_links": 18
+    },
+    {
+      "page": "evidence",
+      "viewport": "small-mobile",
+      "width": 320,
+      "height": 740,
+      "http": 200,
+      "overflow": false,
+      "images": 2,
+      "internal_links": 18
+    },
+    {
+      "page": "analyst",
+      "viewport": "small-mobile",
+      "width": 320,
+      "height": 740,
+      "http": 200,
+      "overflow": false,
+      "images": 1,
+      "internal_links": 16
+    },
+    {
+      "page": "deployment",
+      "viewport": "small-mobile",
+      "width": 320,
+      "height": 740,
+      "http": 200,
+      "overflow": false,
+      "images": 0,
+      "internal_links": 17
+    }
+  ],
+  "interactions": [
+    "desktop: five solution layers and four real screenshot tabs",
+    "desktop: five map layers, all seven recorded cells, marker and input criteria disclosure",
+    "desktop: ten exact transcripts, verdicts and fact disclosure",
+    "desktop: command clipboard copy",
+    "mobile: five solution layers and four real screenshot tabs",
+    "mobile: five map layers, all seven recorded cells, marker and input criteria disclosure",
+    "mobile: ten exact transcripts, verdicts and fact disclosure",
+    "mobile: command clipboard copy",
+    "mobile: navigation open, route change, Escape close"
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "prefix": "/geomine-iocg-prospectivity/",
+  "mode": "Chromium HTTP navigation",
+  "http_paths_verified": 26,
+  "status": "PASS"
+}

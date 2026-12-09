@@ -5,6 +5,7 @@
 Build a reproducible, explainable, CPU-friendly IOCG mineral prospectivity prototype for the Tennant Creek-Mount Isa region of northern Australia. An exploration geologist needs to know where to explore next, why a cell ranks high or low, how much to trust the result, and what the data can answer in plain language. A score is a relative ranking, not a probability of an orebody, a reserve estimate, or proof of discovery.
 
 **Track:** AI/ML. **Current work:** repository organization and integrated product workflow,
+including local Git hook setup during `pipeline --download` and reviewer showcase animation updates,
 explicitly requested by the owner on 5 December 2026. The current source includes the
 regional scientific pipeline, Inspect V3 map, typed API, grounded analyst with explicit
 provider/fallback identity, one build command, Compose operation, and preserved serving
@@ -56,6 +57,19 @@ Validation and evaluation prioritize spatial honesty and reproducibility. Do not
 - Coordinator reports what actually worked, updates living state, and stops for owner approval.
 
 ## Living state (coordinator may update from verified evidence)
+
+- 2026-12-06 product refinement: branch `enh/ai-analyst-chat-interface` was created from
+  `enh/ghcr` and the donor product-refinement ZIP was merged file by file. The workspace now
+  has the settings/info chrome, evidence-first Analyst conversation, session-only provider
+  setup, request-scoped credential forwarding, candidate-spacing explanation, safer Docker
+  layers and local quality scripts. Verified: 119 Python tests plus 7 subtests, 178 frontend
+  tests plus integration, TypeScript, production build, Ruff, Compose rendering, and the app
+  image importing without a source copy as non-root. A read-only mount of the existing
+  validated bundle served 30,380 cells, `phase-b3-v1`, zero/positive evidence and 20
+  candidates; desktop, mobile and snapshot browser checks passed without console errors or
+  API calls in snapshot mode. Live providers, a fresh pipeline rebuild, CI and GHCR
+  publication remain unverified. See
+  `docs/product-refinement/qa/local-integration/README.md`.
 
 - 2026-12-05 local synchronization: the reorganized `geomine-organized-product.zip` was
   merged into a new branch `feat/sync-organized-product` (starting HEAD `b66fa9d`) without
@@ -139,3 +153,9 @@ When editing this section: include date, evidence paths, concise change and stat
   prompts are under `.agents/prompt/`. Original source bytes remain recoverable.
 
 - 2026-12-05: P1/P2 — Map intelligence extends the existing E2 product without changing the scientific contract. Implementation and fixture checks complete; production/locked-build verification blocked pending local checks. See `docs/product-next/p12/RELEASE.md`.
+
+- 2026-12-09: `feat/map-intelligence` integrates remote `main` through `e661366`, retaining
+  P1/P2 map intelligence and main's product refinement/analyst work. Frontend build and
+  63 selected Python tests, 30 frontend tests, and repository-wide Ruff checks passed locally. Generated snapshot,
+  full Python suite, pipeline, container, and live-provider checks remain unverified for this
+  merge; see the 2026-12-09 `WORK_LOG.md` entry. Scientific version remains `phase-b3-v1`.

@@ -1,0 +1,27 @@
+Initial: Component QA · recorded API response + adapter fixture · not production data
+Inspect
+Candidates
+Analyst
+Analyst
+Evidence only
+Context
+r-451_c175
+Explain
+Clear
+Understand the evidence
+
+Explore a selected cell’s model score and geological evidence. Connect a provider to ask other questions.
+
+Explain selected cell
+Enable conversational questions
+Use a hosted key or an installed local model.
+Set up errors: []
+Cell explanation and welcome removal: PASS
+Score explanation: PASS
+Settings, local model selection, live candidate rendering: PASS
+Map action callback: PASS
+Validation visual: PASS
+Live cell visual: PASS
+390px viewport overflow: PASS
+Settings categories, repository link, Escape: PASS
+Page errors: []

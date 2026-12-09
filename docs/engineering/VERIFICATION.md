@@ -21,6 +21,23 @@ delivery-environment run; see
 [local sync report](local-sync/20261205T091428Z/SYNC_REPORT.md) for the current machine's
 commands, evidence and remaining limits.
 
+## Product-refinement addendum (2026-12-06)
+
+The product-refinement donor was merged into branch `enh/ai-analyst-chat-interface` from
+`enh/ghcr`. Local checks used the locked environment and the existing validated serving
+bundle; no scientific values, model formula, ranking or candidate rule changed. Verified:
+Ruff format/check, 119 Python tests plus 7 subtests, 178 frontend tests plus integration,
+TypeScript, production build, Compose rendering, and an app image that imports the installed
+package without `/app/src` or `PYTHONPATH` as the non-root user. The 344,763,457-byte image
+served the validated `phase-b3-v1` bundle read-only, including zero and positive cell
+explanations, 20 candidates and a grounded deterministic answer. Desktop, mobile and
+snapshot browser checks passed; snapshot mode made no `/api/` requests. A test session key
+was absent from storage, cookies and URLs and cleared on reload.
+
+No live Groq/Ollama acceptance, fresh pipeline reproduction, GitHub Actions run or image
+publication is claimed. Commands, screenshots and limits are in
+[product-refinement local QA](../product-refinement/qa/local-integration/README.md).
+
 ## Outcome
 
 The repository now has one Python build command and one same-origin application. The

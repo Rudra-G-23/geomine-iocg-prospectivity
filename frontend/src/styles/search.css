@@ -31,6 +31,21 @@
   border-radius: 8px;
   box-shadow: 0 8px 26px #172b3a20;
 }
+.map-options-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px -4px 14px;
+}
+.map-options-heading strong {
+  font-size: 14px;
+}
+.map-options-heading .icon-button {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+}
 .map-options-form fieldset {
   padding: 0;
   margin: 0 0 16px;
@@ -46,6 +61,17 @@
   min-height: 32px;
   font-size: 13px;
   gap: 8px;
+}
+.map-overlay-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.map-overlay-row .checkbox-row {
+  flex: 1;
+}
+.map-overlay-row > .inspect-info-control {
+  flex: 0 0 auto;
 }
 .map-options-form .checkbox-row small {
   margin-left: auto;

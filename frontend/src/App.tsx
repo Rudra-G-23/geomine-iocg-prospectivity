@@ -55,9 +55,16 @@ import type { IconName } from "./components/Icon";
 import { CellDetails } from "./components/CellDetails";
 import { GuidePage, ModelPage } from "./components/ModelGuide";
 import { AnalystPanel } from "./components/AnalystPanel";
+import { ProductSettings } from "./components/ProductSettings";
+import type { SettingsSection } from "./components/ProductSettings";
+import { createLiveAnalystClient } from "./analyst/liveClient";
+import type { AnalystStatus } from "./analyst/liveClient";
+import { DEFAULT_SESSION } from "./analyst/session";
+import { InfoPopover } from "./components/InfoPopover";
 import "./styles/app.css";
 import "./styles/search.css";
 import "./styles/map-analysis.css";
+import "./styles/product.css";
 
 const LAYER_ITEMS: {
   id: Layer;
@@ -224,6 +231,7 @@ function TargetsPanel({
         <div className="panel-heading">
           <h2>Candidates</h2>
           <span className="count-label">{targets.length} cells</span>
+          <InfoPopover label="Explain candidate distance and spacing rules"><strong>How candidates are selected</strong><p>Exclusion distance is the minimum distance from coordinate-valid workbook deposit records across commodities, not only the visible IOCG markers. Spacing is the minimum distance between shortlisted cell centres. The rules reduce clustering and proximity to known records; they do not establish economic viability or discovery probability.</p></InfoPopover>
         </div>
         <p className="target-description">
           High-ranking cells selected for further assessment using distance and
@@ -511,6 +519,33 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false),
     [sourceOpen, setSourceOpen] = useState(false),
     [reload, setReload] = useState(0);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsSection, setSettingsSection] = useState<SettingsSection>("analyst");
+  const [analystSession, setAnalystSession] = useState(DEFAULT_SESSION);
+  const [analystStatus, setAnalystStatus] = useState<AnalystStatus | null>(null);
+  const [statusRefreshing, setStatusRefreshing] = useState(false);
+  const providerClient = useMemo(() => createLiveAnalystClient(import.meta.env.VITE_API_BASE || "/api"), []);
+  const statusRequest = useRef<AbortController | null>(null);
+  const providerTouched = useRef(false);
+  const refreshAnalyst = useCallback(() => {
+    statusRequest.current?.abort();
+    if (mode !== "api") { setAnalystStatus(null); setStatusRefreshing(false); return; }
+    const request = new AbortController();
+    statusRequest.current = request;
+    setStatusRefreshing(true);
+    void providerClient.status(request.signal).then(status => {
+      if (request.signal.aborted) return;
+      setAnalystStatus(status);
+      if (!providerTouched.current) setAnalystSession(previous => ({ ...previous, provider: status.configured_provider }));
+    }).catch(() => { if (!request.signal.aborted) setAnalystStatus(null); }).finally(() => { if (!request.signal.aborted) setStatusRefreshing(false); });
+  }, [mode, providerClient]);
+  useEffect(() => { refreshAnalyst(); return () => statusRequest.current?.abort(); }, [refreshAnalyst, reload]);
+  function openSettings(section: SettingsSection = "analyst") {
+    cancelTour(false);
+    setSettingsSection(section);
+    setSettingsOpen(true);
+    refreshAnalyst();
+  }
   const selectionController = useRef<AbortController | null>(null),
     selectionId = useRef(0),
     targetsController = useRef<AbortController | null>(null),
@@ -868,8 +903,8 @@ export default function App() {
     saveDisplayPreferences(preferences);
   }, [preferences]);
   useEffect(() => {
-    if (searchOpen || sourceOpen || page !== "explore") setOptionsOpen(false);
-  }, [searchOpen, sourceOpen, page]);
+    if (searchOpen || sourceOpen || settingsOpen || page !== "explore") setOptionsOpen(false);
+  }, [searchOpen, sourceOpen, settingsOpen, page]);
   const searchData = useMemo(() => {
     if (!grid || !meta) return { index: null, error: "" };
     try {
@@ -1218,6 +1253,10 @@ export default function App() {
           </span>
           <Icon name="chevron" size={12} />
         </button>
+        <div className="header-utilities">
+          <button type="button" className="header-utility" title="Settings · AI providers, model and data" aria-label="Open settings" onClick={() => openSettings("analyst")}><Icon name="settings" size={19}/><span>Settings</span></button>
+          <button type="button" className="header-utility" title="Info · help, project repository and limitations" aria-label="Project information" onClick={() => openSettings("about")}><Icon name="info" size={19}/><span>Info</span></button>
+        </div>
       </header>
       {loadError ? (
         <main id="main" className="load-failure">
@@ -1508,12 +1547,7 @@ export default function App() {
                         : next === "targets"
                           ? "Candidates"
                           : "Analyst"}
-                      {next === "analyst" && (
-                        <span className="analyst-tab-state">Demo</span>
-                      )}
-                      {next === "targets" && (
-                        <span className="tab-count">{targets.length}</span>
-                      )}
+
                     </button>
                   ))}
                 </div>
@@ -1601,6 +1635,9 @@ export default function App() {
                 >
                   {meta && (
                     <AnalystPanel
+                      session={analystSession}
+                      liveStatus={analystStatus}
+                      onOpenSettings={() => openSettings("analyst")}
                       adapter={adapter}
                       meta={meta}
                       selection={selection}
@@ -1677,6 +1714,7 @@ export default function App() {
           void select(latitude, longitude, undefined, "Coordinate search");
         }}
       />
+      <ProductSettings open={settingsOpen} section={settingsSection} onSection={setSettingsSection} onClose={() => setSettingsOpen(false)} mode={mode} status={analystStatus} refreshing={statusRefreshing} onRefresh={refreshAnalyst} session={analystSession} onSession={(session) => { providerTouched.current = true; setAnalystSession(session); }} onModel={() => { setSettingsOpen(false); navigate("model"); }} onGuide={() => { setSettingsOpen(false); navigate("guide"); }} onSource={() => { setSettingsOpen(false); setSourceOpen(true); }} />
       <dialog
         ref={sourceRef}
         className="source-dialog"
@@ -1706,7 +1744,7 @@ export default function App() {
         <dl className="source-definitions">
           <div>
             <dt>Interface</dt>
-            <dd>Inspect V3 · 4 December 2026</dd>
+            <dd>GeoMine Explorer · Product refinement</dd>
           </div>
           <div>
             <dt>Selected model</dt>

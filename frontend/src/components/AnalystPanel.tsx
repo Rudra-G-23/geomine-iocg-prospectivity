@@ -6,10 +6,8 @@ import {
   INITIAL_SCENARIOS,
   SCENARIOS,
   getScenario,
-  matchScenario,
 } from "../analyst/scenarios";
 import type { ScenarioId } from "../analyst/scenarios";
-import { resolveScenario } from "../analyst/resolve";
 import { presentReply } from "../analyst/presentation";
 import { resolveSelectedCell } from "../analyst/selectedCell";
 import type { SelectedCellRequest } from "../analyst/selectedCell";
@@ -18,11 +16,12 @@ import {
 } from "../analyst/liveClient";
 import type {
   AnalystIntent,
-  AnalystProvider,
   AnalystStatus,
   LiveAskResponse,
 } from "../analyst/liveClient";
-import { LiveAnalystControls } from "../analyst/LiveAnalystControls";
+import { canChat, requestHeaders } from "../analyst/session";
+import type { AnalystSession } from "../analyst/session";
+import type { SourceIdentity } from "../interactions/dataIdentity";
 import { LiveAnalystEvidence } from "../analyst/LiveAnalystEvidence";
 import {
   identityKey,
@@ -57,9 +56,20 @@ export interface AnalystPanelProps {
   onClearHighlights: () => void;
   onOpenModel: () => void;
   active?: boolean;
+  session: AnalystSession;
+  liveStatus: AnalystStatus | null;
+  onOpenSettings: () => void;
 }
 
-type LiveMessage = { id: number; question: string; result: LiveAskResponse };
+type LiveMessage = { id: number; question: string; timestamp: string; result: LiveAskResponse; identity: SourceIdentity };
+const EXPLAIN_THINKING_MS = 1800;
+function wait(ms: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
+function QuestionBubble({ question, timestamp }: { question: string; timestamp?: string }) {
+  const label = timestamp ? new Date(timestamp).toLocaleString() : undefined;
+  return <div className="analyst-question" tabIndex={0} title={label}><span><Icon name="user" size={13}/> You {timestamp && <time className="question-time" dateTime={timestamp}>{label}</time>}</span>{question}</div>;
+}
 
 const SCENARIO_INTENTS: Record<ScenarioId, AnalystIntent> = {
   cloncurry: "explain",
@@ -269,13 +279,7 @@ function ReplyCard({
       data-scenario={reply.scenarioId}
       data-message-cell={reply.context.answeredCellId ?? "none"}
     >
-      <p className="analyst-question">
-        <span>
-          <Icon name="user" size={14} />
-          You
-        </span>
-        {message.question}
-      </p>
+      <QuestionBubble question={message.question} timestamp={message.timestamp}/>
       <div className="analyst-answer">
         <div className="analyst-answer-heading">
           <span>
@@ -285,7 +289,7 @@ function ReplyCard({
                 ? "Not assessed"
                 : reply.capability === "unavailable"
                   ? "Unavailable"
-                  : "Prepared evidence"}
+                  : "Verified cell evidence"}
           </span>
         </div>
         <h3>{reply.title}</h3>
@@ -317,15 +321,15 @@ function ReplyCard({
             <small>{view.result.state}</small>
           </div>
         )}
+        {view.interpretation.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
         <ReplyVisual
           reply={reply}
           onSelectCell={onSelectCell}
           active={active}
           motionContext={`${message.id}:${currentCellId ?? "none"}:${sourceCompatible}`}
         />
-        {view.interpretation.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
         {view.materialCue && (
           <p className="analyst-material-cue">
             <Icon name="info" size={14} />
@@ -512,6 +516,7 @@ export function AnalystPanel({
   onClearHighlights,
   onOpenModel,
   active = true,
+  session, liveStatus, onOpenSettings,
 }: AnalystPanelProps) {
   const [messages, setMessages] = useState<DemoMessage[]>([]);
   const [liveMessages, setLiveMessages] = useState<LiveMessage[]>([]);
@@ -521,9 +526,8 @@ export function AnalystPanel({
   const [showExamples, setShowExamples] = useState(false);
   const [useSelection, setUseSelection] = useState(true);
   const [announcement, setAnnouncement] = useState("");
-  const [provider, setProvider] = useState<AnalystProvider>("deterministic");
-  const providerChosen = useRef(false);
-  const [liveStatus, setLiveStatus] = useState<AnalystStatus | null>(null);
+  const chatEnabled = canChat(session, liveStatus, adapter.mode);
+  const [pendingQuestion, setPendingQuestion] = useState<{ question: string; timestamp: string } | null>(null);
   const [mobile, setMobile] = useState(
     () => window.matchMedia("(max-width: 700px)").matches,
   );
@@ -547,23 +551,9 @@ export function AnalystPanel({
     controller.current?.abort();
     ++pendingId.current;
     setBusy(false);
+    setPendingQuestion(null);
   }
   useEffect(() => () => controller.current?.abort(), []);
-  useEffect(() => {
-    if (adapter.mode !== "api") {
-      setLiveStatus(null);
-      return;
-    }
-    const request = new AbortController();
-    void liveClient.current
-      .status(request.signal)
-      .then((status) => {
-        setLiveStatus(status);
-        if (!providerChosen.current) setProvider(status.configured_provider);
-      })
-      .catch(() => setLiveStatus(null));
-    return () => request.abort();
-  }, [adapter.mode, activeIdentity]);
   useEffect(() => {
     if (previousIdentity.current === activeIdentity) return;
     previousIdentity.current = activeIdentity;
@@ -585,8 +575,8 @@ export function AnalystPanel({
     if (returnFocus) examplesButton.current?.focus({ preventScroll: true });
   }
   useEffect(() => {
-    if (!active) setShowExamples(false);
-  }, [active]);
+    if (!active || !chatEnabled) setShowExamples(false);
+  }, [active, chatEnabled]);
   useEffect(() => {
     if (!showExamples || mobile) return;
     examplesList.current
@@ -619,17 +609,17 @@ export function AnalystPanel({
       ".analyst-message:last-child",
     );
     if (container && last)
-      container.scrollTop = Math.max(
-        0,
-        last.offsetTop - container.offsetTop - 12,
-      );
-  }, [messages.length, liveMessages.length]);
+      container.scrollTop = Math.max(0, container.scrollTop + last.getBoundingClientRect().top - container.getBoundingClientRect().top - 12);
+  }, [messages.length, liveMessages.length, pendingQuestion]);
   async function read(
     question: string,
     selected?: SelectedCellRequest,
     scenario?: ScenarioId,
   ) {
+    if (!selected && !chatEnabled) { onOpenSettings(); return; }
     cancelRead();
+    const timestamp = new Date().toISOString();
+    setPendingQuestion({question, timestamp});
     const request = new AbortController();
     controller.current = request;
     const requestId = ++pendingId.current;
@@ -639,40 +629,29 @@ export function AnalystPanel({
     setShowExamples(false);
     setText("");
     if (selected) setUseSelection(true);
+    if (selected)
+      setMessages((previous) =>
+        previous.filter((message) => message.reply.scenarioId !== "selected-cell"),
+      );
     const frozenSelection = effectiveSelection
       ? structuredClone(effectiveSelection)
       : null;
     try {
-      if (adapter.mode === "api") {
+      if (adapter.mode === "api" && !selected) {
         const liveRequestId = `${Date.now()}-${requestId}`;
-        const context = selected
-          ? {
-              lat: selected.latitude,
-              lon: selected.longitude,
-              cell_id: selected.cellId,
-              model_version: selected.identity.modelVersion,
-            }
-          : frozenSelection
-            ? {
-                lat: frozenSelection.latitude,
-                lon: frozenSelection.longitude,
-                cell_id: frozenSelection.cell_id,
-                model_version: frozenSelection.model_version,
-              }
-            : undefined;
+        const context = frozenSelection ? {
+          lat: frozenSelection.latitude, lon: frozenSelection.longitude,
+          cell_id: frozenSelection.cell_id, model_version: frozenSelection.model_version,
+        } : undefined;
         const result = await liveClient.current.ask(
           {
             question,
-            scenario: selected
-              ? "explain"
-              : scenario
-                ? SCENARIO_INTENTS[scenario]
-                : undefined,
+            scenario: scenario ? SCENARIO_INTENTS[scenario] : undefined,
             context,
-            provider,
+            provider: session.provider,
             request_id: liveRequestId,
           },
-          request.signal,
+          request.signal, requestHeaders(session),
         );
         if (
           result.focus_cells.some(
@@ -690,45 +669,46 @@ export function AnalystPanel({
           !sameSource(requestedIdentity, identityRef.current)
         )
           return;
+        const messageId = ++counter.current;
         setLiveMessages((previous) => [
           ...previous,
-          { id: ++counter.current, question, result },
+          { id: messageId, question, timestamp, result, identity: requestedIdentity },
         ]);
         setAnnouncement(
           `Live analyst answer received from ${result.provider}.`,
         );
         return;
       }
+      if (!selected) throw new Error("Select a cell in Inspect, or connect an answer provider.");
       const input = { adapter, meta, selection: effectiveSelection, targets };
-      const reply = selected
-        ? await resolveSelectedCell(selected, input, request.signal)
-        : await resolveScenario(
-            scenario ?? matchScenario(question),
-            input,
-            request.signal,
-          );
+      const [reply] = await Promise.all([
+        resolveSelectedCell(selected, input, request.signal),
+        wait(EXPLAIN_THINKING_MS),
+      ]);
       if (
         request.signal.aborted ||
         requestId !== pendingId.current ||
         !sameSource(requestedIdentity, identityRef.current)
       )
         return;
+      const messageId = ++counter.current;
       setMessages((previous) => [
         ...previous,
-        { id: ++counter.current, question, reply },
+        { id: messageId, question, timestamp, reply },
       ]);
       setAnnouncement(
-        `Prepared answer: ${reply.title}. ${reply.context.answeredCellId ?? reply.context.label}.`,
+        `Cell evidence: ${reply.title}. ${reply.context.answeredCellId ?? reply.context.label}.`,
       );
     } catch (reason) {
       if (request.signal.aborted || requestId !== pendingId.current) return;
+      if (!selected) setText(question);
       setError(
         reason instanceof Error
           ? reason.message
-          : "The prepared answer could not be read.",
+          : "The evidence could not be read.",
       );
     } finally {
-      if (requestId === pendingId.current) setBusy(false);
+      if (requestId === pendingId.current) { setBusy(false); setPendingQuestion(null); }
     }
   }
   useEffect(() => {
@@ -739,12 +719,13 @@ export function AnalystPanel({
     void read(`Explain this cell: ${cellRequest.cellId}`, cellRequest);
   }, [cellRequest]);
   function send(question: string, scenario?: ScenarioId) {
+    if (busy) return;
     const clean = question.trim();
     if (!clean || clean.length > 600) {
       setError(
         !clean
-          ? "Choose an example or enter its prepared question."
-          : "Keep this demo question to 600 characters or fewer.",
+          ? "Enter a question about project evidence."
+          : "Keep the question to 600 characters or fewer.",
       );
       composer.current?.focus();
       return;
@@ -791,7 +772,7 @@ export function AnalystPanel({
     setMessages([]);
     setLiveMessages([]);
     setError("");
-    setAnnouncement("Prepared answers cleared.");
+    setAnnouncement("Conversation cleared.");
     onClearHighlights();
   }
   const exampleItems = (
@@ -822,7 +803,7 @@ export function AnalystPanel({
   return (
     <section
       className="analyst-panel"
-      aria-label={adapter.mode === "snapshot" ? "Analyst saved scenarios" : "Grounded Analyst"}
+      aria-label="GeoMine Analyst"
       onKeyDown={(event) => {
         if (event.key === "Escape" && showExamples) {
           event.preventDefault();
@@ -831,26 +812,8 @@ export function AnalystPanel({
         }
       }}
     >
-      <div className="analyst-disclosure">
-        <div>
-          <Icon name="chat" size={17} />
-          <h2>
-            Analyst <span>· {adapter.mode === "snapshot" ? "Saved scenarios" : "Verified evidence"}</span>
-          </h2>
-        </div>
-        <p>
-          {adapter.mode === "snapshot"
-            ? "Prepared answers from saved project results. Live AI requires the local API."
-            : "Grounded answers use verified API evidence before optional model selection."}
-        </p>
-        {adapter.mode === "api" && (
-          <LiveAnalystControls
-            status={liveStatus}
-            provider={provider}
-            onChange={(choice) => { providerChosen.current = true; setProvider(choice); }}
-            disabled={busy}
-          />
-        )}
+      <div className="analyst-disclosure product-analyst-header">
+        <div className="analyst-header-title"><div><Icon name="chat" size={17}/><h2>Analyst</h2>{chatEnabled && <span className="analyst-mode"><i className="connection-dot is-ready"/>{'AI enabled'}</span>}</div></div>
       </div>
       <div className="analyst-context-strip">
         <div className="analyst-context-chip">
@@ -859,21 +822,29 @@ export function AnalystPanel({
           <strong>{effectiveSelection?.cell_id ?? "No cell context"}</strong>
         </div>
         {effectiveSelection ? (
-          <button
-            type="button"
-            aria-label="Clear analyst cell context; keep map selection"
-            onClick={() => {
-              setUseSelection(false);
-              setAnnouncement(
-                "Question context cleared. Map selection is unchanged.",
-              );
-            }}
-          >
-            Clear
-          </button>
+          <div className="analyst-context-actions">
+            <button type="button" disabled={busy} className="analyst-context-explain" onClick={() => {
+              const current = effectiveSelection;
+              void read(`Explain this cell: ${current.cell_id}`, {requestId: `analyst-${Date.now()}`, cellId: current.cell_id, latitude: current.latitude, longitude: current.longitude, identity: identityRef.current});
+            }}><Icon name="chat" size={13}/>Explain</button>
+            <button
+              type="button"
+              className="analyst-context-clear"
+              aria-label="Clear analyst cell context; keep map selection"
+              onClick={() => {
+                setUseSelection(false);
+                setAnnouncement(
+                  "Question context cleared. Map selection is unchanged.",
+                );
+              }}
+            >
+              Clear
+            </button>
+          </div>
         ) : selection ? (
           <button
             type="button"
+            className="analyst-context-use"
             onClick={() => setUseSelection(true)}
             aria-label={`Use map selection ${selection.cell_id} as question context`}
           >
@@ -887,87 +858,64 @@ export function AnalystPanel({
         className="analyst-scroll"
         ref={scrolling}
         tabIndex={0}
-        aria-label="Prepared answers"
+        aria-label="Conversation"
       >
-        {!messages.length && !busy && (
+        {!messages.length && !liveMessages.length && !busy && (
           <div className="analyst-welcome">
-            <h3>What would you like to understand?</h3>
-            <p>
-              Use “Explain this cell” in Inspect, or choose a prepared question.
-            </p>
-            <div className="analyst-suggestions">
-              {INITIAL_SCENARIOS.map((id) => (
-                <button
-                  type="button"
-                  key={id}
-                  onClick={() => choose(id)}
-                  disabled={busy}
-                >
-                  <span>{getScenario(id).label}</span>
-                  <Icon name="chevron" size={16} />
-                </button>
-              ))}
+            <div className="analyst-welcome-icon"><Icon name="chat" size={25}/></div>
+            <h3>Understand the evidence</h3>
+            <p>{chatEnabled ? 'Ask about a cell, candidates or model validation. Answers are grounded in the project data.' : 'Explore a selected cell’s model score and geological evidence. Connect a provider to ask other questions.'}</p>
+            {effectiveSelection && <button className="analyst-start-cell" type="button" onClick={() => {
+              const current = effectiveSelection;
+              void read(`Explain this cell: ${current.cell_id}`, {requestId: `analyst-${Date.now()}`, cellId: current.cell_id, latitude: current.latitude, longitude: current.longitude, identity: identityRef.current});
+            }}><Icon name="crosshair" size={17}/> Explain selected cell <Icon name="chevron" size={15}/></button>}
+            {chatEnabled ? <div className="analyst-suggestions">{INITIAL_SCENARIOS.map(id => <button type="button" key={id} onClick={() => choose(id)} disabled={busy}><span>{getScenario(id).label}</span><Icon name="chevron" size={15}/></button>)}</div> : null}
+          </div>
+        )}
+        <div className="analyst-transcript" aria-live="polite">
+          {[...liveMessages, ...messages].sort((a,b) => a.id - b.id).map(message => 'result' in message ? (
+            <article className="analyst-message" key={message.id}>
+              <QuestionBubble question={message.question} timestamp={message.timestamp}/>
+              {!sameSource(message.identity, identityRef.current) && <p className="analyst-context-notice">Earlier data source · map actions disabled.</p>}
+              <LiveAnalystEvidence result={message.result} status={liveStatus} onFocus={sameSource(message.identity, identityRef.current) ? (cell) => {
+                if (cell.model_version && cell.model_version !== meta.selected_model.version) { setError('This answer belongs to a different model version.'); return; }
+                onSelectCell(cell.lat, cell.lon, `Analyst focus · ${cell.cell_id ?? 'cell'}`, cell.cell_id);
+              } : undefined}/>
+            </article>
+          ) : (
+            <ReplyCard key={message.id} message={message} onAction={(action) => act(message.reply, action)} onSelectCell={(lat,lon,label,id) => guardMap(message.reply, () => onSelectCell(lat,lon,label,id))} active={active} currentCellId={selection?.cell_id ?? null} sourceCompatible={compatible(message.reply)}/>
+          ))}
+          {pendingQuestion && <article className="analyst-message"><QuestionBubble {...pendingQuestion}/></article>}
+        </div>
+        {busy && (
+          <div className="analyst-reading" role="status" aria-live="polite">
+            <div className="analyst-reading-status">
+              <span className="spinner" aria-hidden="true" />
+              <span>
+                {pendingQuestion?.question.startsWith("Explain this cell")
+                  ? "Preparing this cell’s explanation…"
+                  : "Reading the requested project evidence…"}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  cancelRead();
+                  setAnnouncement("Data read cancelled.");
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="analyst-reading-loop" aria-hidden="true">
+              <span />
+              <span />
+              <span />
             </div>
           </div>
         )}
-        <div className="analyst-transcript">
-          {liveMessages.map((message) => (
-            <article className="analyst-message" key={`live-${message.id}`}>
-              <p className="analyst-question">
-                <span>
-                  <Icon name="user" size={14} />
-                  You
-                </span>
-                {message.question}
-              </p>
-              <LiveAnalystEvidence
-                result={message.result}
-                onFocus={(cell) => {
-                  if (cell.model_version && cell.model_version !== meta.selected_model.version) {
-                    setError("This live answer belongs to a different model version.");
-                    return;
-                  }
-                  onSelectCell(
-                    cell.lat,
-                    cell.lon,
-                    `Analyst focus · ${cell.cell_id ?? "cell"}`,
-                    cell.cell_id,
-                  );
-                }}
-              />
-            </article>
-          ))}
-          {messages.map((message) => (
-            <ReplyCard
-              key={message.id}
-              message={message}
-              onAction={(action) => act(message.reply, action)}
-              onSelectCell={(lat, lon, label, id) =>
-                guardMap(message.reply, () => onSelectCell(lat, lon, label, id))
-              }
-              active={active}
-              currentCellId={selection?.cell_id ?? null}
-              sourceCompatible={compatible(message.reply)}
-            />
-          ))}
-        </div>
-        {busy && (
-          <div className="analyst-reading" role="status">
-            Reading the requested project evidence…
-            <button
-              type="button"
-              onClick={() => {
-                cancelRead();
-                setAnnouncement("Data read cancelled.");
-              }}
-            >
-              Cancel
-            </button>
-          </div>
-        )}
       </div>
-      <form className="analyst-composer" onSubmit={submit}>
-        <label htmlFor="analyst-question">Ask a prepared question</label>
+      {chatEnabled ? <form className="analyst-composer" onSubmit={submit}>
+        <label className="sr-only" htmlFor="analyst-question">Ask about project evidence</label>
         <div>
           <textarea
             id="analyst-question"
@@ -975,13 +923,13 @@ export function AnalystPanel({
             rows={1}
             value={text}
             maxLength={601}
-            placeholder="Choose an example or type its question…"
+            placeholder="Ask about project evidence…"
             onChange={(event) => {
               setText(event.target.value);
               if (error) setError("");
             }}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && !busy) {
                 event.preventDefault();
                 send(text);
               }
@@ -990,9 +938,7 @@ export function AnalystPanel({
               error ? "analyst-composer-error" : "analyst-composer-help"
             }
           />
-          <button type="submit" disabled={busy}>
-            Send
-          </button>
+          <button type="submit" disabled={busy || !text.trim()} aria-label="Send question"><Icon name="send" size={19}/></button>
         </div>
         {error ? (
           <p
@@ -1004,14 +950,12 @@ export function AnalystPanel({
           </p>
         ) : (
           <p id="analyst-composer-help">
-            {adapter.mode === "api"
-              ? "Free text and examples use the grounded /ask endpoint · Enter to send"
-              : "Prepared questions only · Enter to send"}
+            Project evidence only · Enter to send · Shift+Enter for a new line
           </p>
         )}
-      </form>
+      </form> : <div className="analyst-locked-composer"><div><strong>Enable conversational questions</strong><span>Use a hosted key or an installed local model.</span></div><button className="button secondary" onClick={onOpenSettings}>Set up <Icon name="chevron" size={14}/></button>{error && <p role="alert" className="analyst-form-error">{error}</p>}</div>}
       <div className="analyst-example-footer" ref={examplesSurface}>
-        <button
+        {chatEnabled && <button
           type="button"
           ref={examplesButton}
           onClick={() => setShowExamples((value) => !value)}
@@ -1019,12 +963,12 @@ export function AnalystPanel({
           aria-controls="analyst-example-list"
           aria-haspopup={mobile ? "dialog" : undefined}
         >
-          Examples ({SCENARIOS.length})
+          Example questions
           <Icon name={showExamples ? "close" : "chevron"} size={14} />
-        </button>
+        </button>}
         {(messages.length > 0 || liveMessages.length > 0) && (
           <button type="button" onClick={clearAnswers}>
-            Clear answers
+            Clear conversation
           </button>
         )}
         {showExamples && !mobile && (

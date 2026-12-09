@@ -357,6 +357,16 @@ and `git diff --check` passed. The root export requirements file is absent. The 
 validation attempt hit the sandbox's read-only default uv cache and was rerun successfully
 with the temporary project-specific cache.
 
+2026-12-07 provenance and README merge follow-up: hardened `git_revision()` so an artifact
+root nested inside a Git checkout is not mistaken for a Git checkout itself, preserving
+`None` for ZIP-style roots. Restored the Docker operations disclosure section that was
+present on `main` but omitted from the merged README.
+
+VERIFIED_LOCAL: `tests/test_pipeline.py` passed 16 tests; Ruff format/check and
+`git diff --check` passed. The selected pre-push suite still reaches the known API
+`TestClient` startup hang after partial progress; no new failure was observed in the
+focused pipeline tests.
+
 2026-12-06 development version and GHCR workflow readiness: changed the package version
 from `0.1.0` to `0.1.0.dev0` in `pyproject.toml` and `uv.lock`. Added `attestations: write`
 and `id-token: write` to the manual GHCR container job because it enables BuildKit
@@ -397,3 +407,240 @@ frontend `npm ci` 0, `npm run typecheck` 0, `npm test` **12/179** 0, `npm run bu
 real-map `frontend/e2e/verify_map_workflows.py --stage p12` PASS 0 (Playwright 1.65.3 + cached Chromium; no page errors);
 `git diff --check` clean. Full report + screenshots: `docs/product-next/local-verification/20261206T070252Z/P12_SYNC_REPORT.md`.
 Blocked/noted: product-refinement base not merged; no P34; no real before pair; no live-LLM claim; no push/merge. No remote actions.
+### 2026-12-06 UTC | Coordinator | Push and commit quality gates
+
+**Status:** Workflow and local-hook integration completed; full Python suite verification is blocked by an API TestClient startup hang in this environment.
+
+Updated `.github/workflows/ci.yml` so every branch push and pull request runs the complete
+Python test suite, Ruff format/lint, frontend lint/typecheck/unit tests/build, and a
+non-publishing container build. Documented automatic push checks and tag/manual GHCR behavior
+in `.github/workflows/README.md` and `docs/engineering/RELEASING.md`. Preserved the existing
+uncommitted local pre-commit and pre-push hooks, which run Ruff/frontend lint on commit and
+Python/frontend tests on push.
+
+Verification: frontend typecheck, lint, 175 unit tests, and production build passed. Ruff
+format and lint passed. Full `pytest -q` collected 117 tests but hangs at
+`tests/test_api.py::ApiTests::test_acceptance_coordinates_and_zero_explanation` during
+`TestClient(app).__enter__`; a 30-second focused timeout reproduced the hang. Direct API
+lifespan execution completed in 3.8 seconds. `git diff --check` passed before the latest edits.
+
+2026-12-06: added versioned `.githooks/pre-commit` and `.githooks/pre-push` scripts plus
+`scripts/install-git-hooks.sh`. Pre-commit runs Python Ruff format/lint checks and the
+frontend lint command; pre-push runs the Python tests, frontend typecheck, and frontend
+tests. Added the frontend `lint` script using the TypeScript compiler's no-output static
+check. The managed checkout's read-only `.git/config` prevented activating
+`core.hooksPath` locally; the installer remains available for normal writable checkouts.
+
+VERIFIED_LOCAL: Ruff format/check passed with `UV_CACHE_DIR=/tmp/geomine-uv-cache`; frontend
+lint and typecheck passed; frontend tests passed with 11 files and 175 tests. The full
+Python suite reached the first API test during verbose collection but did not complete
+within 90 seconds, so the pre-push Python test verification remains incomplete in this
+environment.
+
+2026-12-06 correction: normal CI and the local pre-push hook now run the existing
+dataset-independent Python test set. Full data-dependent tests remain in the manual
+`integration.yml` workflow after `geomine.py pipeline --download` creates the required
+artifacts. This prevents clean clones from failing on missing generated data.
+
+2026-12-06 product-refinement integration: branch `enh/ai-analyst-chat-interface`
+was created from `enh/ghcr`; the donor ZIP and sync prompt are preserved under
+`docs/archive/enh-analyst-chat-interface/`. The donor was extracted to a sibling temporary
+directory and merged file by file rather than copied wholesale. Newer local work was kept:
+GHCR release-tag automation, `docs/engineering/RELEASING.md`, canonical `.agents/prompts/`
+paths, the README dashboard image, and the local product report path. Added the settings and
+evidence conversation UI, session-only provider state, request-scoped credential forwarding,
+candidate-spacing explanation, Docker cache/ownership refinements, local quality scripts and
+product-refinement records. No raw data, generated bundle, model registry, notebook,
+snapshot, `.env` or donor duplicate path was committed.
+
+VERIFIED_LOCAL: `uv sync --frozen`; Ruff format/check; dataset-independent Python subset 65
+passed; full data-dependent suite 119 passed plus 7 subtests (using temporary copies of the
+existing validated artifacts and raw inputs); frontend typecheck; 178 frontend tests; `npm run test:integration`
+178 passed; production build 331 modules; `docker compose config --quiet`; app image
+`sha256:900eadb6f34d3458d72b2af3b8d4068bdcb71fe42d4cffe12e67545f63716356`
+(344,763,457 bytes). The image imported the installed package without `/app/src` or
+`PYTHONPATH` as non-root. A read-only mount of the existing bundle returned validated
+30,380 cells, model `phase-b3-v1`, run `20261205T091553703264Z`, zero cell `r-451_c175`,
+positive cell `r-332_c101` at 85.0, 20 candidates, and a grounded deterministic answer.
+Browser checks covered desktop/mobile widths, zero and positive evidence, timestamp
+disclosure, locked composer, Settings/Info, no console errors and no horizontal overflow;
+snapshot mode made zero `/api/` requests. A test Groq key stayed in the password field and
+was absent from storage, cookies, URLs and the page after reload; an invalid key returned
+HTTP 400 without echo. Evidence:
+`docs/product-refinement/qa/local-integration/README.md`.
+
+BLOCKED: no live Groq/Ollama answer, no fresh pipeline build, no GitHub Actions run and no
+GHCR publication. The worktree had no generated artifacts, so full data-dependent checks
+used the existing main-checkout bundle through temporary read-only copies/mounts, which were
+removed afterwards. These checks do not certify production hosting or scientific validity.
+
+### 2026-12-07 UTC | Analyst model details and Docker startup diagnosis
+
+Added a Model/API details disclosure below the live Analyst evidence disclosure. It reports
+the response provider/model, configured provider, backend state, Groq/Ollama availability and
+provider attempts without exposing credentials. The live provider status is passed from the
+existing Analyst panel contract. Improved missing serving-artifact startup errors to name the
+required pipeline and supported Compose command.
+
+VERIFIED_LOCAL: Ruff format/check and `git diff --check` passed; frontend typecheck, 26 tests
+with one expected generated-snapshot skip, and production build passed; `docker compose config
+--quiet` passed. `python3 geomine.py doctor` confirmed the raw archive, workbook, active model
+pointer and serving artifacts are absent in this checkout. Docker daemon access is denied here,
+so healthy container startup remains unverified; the API test startup check was stopped after
+reproducing the repository's known TestClient lifespan hang.
+
+VERIFIED_LOCAL follow-up: `python3 geomine.py pipeline --download` found/downloaded the official
+130587 archive and 149917 workbook, verified the extracted raw layout, reused valid cached
+stages, and reached validation. The active bundle `20261207T011921327412Z` is present with
+`phase-b3-v1`; `geomine.py doctor` and `geomine.py models list` report both raw inputs and the
+active model. A direct Uvicorn startup completed application lifespan, but local socket access
+is restricted in this environment. The validation command remains blocked by the known
+TestClient startup hang.
+
+### 2026-12-07 01:59 UTC | Frontend product refinement | Dashboard, Analyst and Settings cleanup
+
+**Status:** Completed
+**Summary:** Refined the dashboard chrome, Inspect cell action, Analyst feedback and Settings
+hierarchy without changing scientific logic, scoring, API contracts or provider behavior.
+
+- **Files:** `frontend/src/App.tsx`, `frontend/src/components/CellDetails.tsx`,
+  `frontend/src/components/AnalystPanel.tsx`, `frontend/src/components/ProductSettings.tsx`,
+  `frontend/src/styles/analyst.css`, `frontend/src/styles/inspect.css`,
+  `frontend/src/styles/product.css`.
+- **Changes:** Removed the redundant header `Explore` word/map icon and the Analyst settings
+  icon; hid the `Evidence only` badge next to the Analyst title; removed the Inspect `Demo`
+  badge; grouped and right-aligned the Analyst `Explain`/`Clear` context actions; added a
+  numbered provider hierarchy (Provider, Groq, Local Ollama) with status/type badges in
+  Settings. Selected-cell explanations now remove the previous selected-cell reply, show a
+  spinner plus looping shimmer while reading, enforce a minimum 1.8 s visible loading state,
+  and then append the fresh canonical explanation.
+- **Validation:** `npm run typecheck` passed; `npm test` passed 12 files / 178 tests;
+  `npm run build` passed (331 modules). Scoped `git diff --check -- frontend/src` passed; a
+  repository-wide `git diff --check` reports trailing whitespace in a concurrently modified
+  `.env.example`, which was left untouched.
+- **Browser check:** Headless Chromium smoke checks against `geomine_iocg_prospectivity.web_app`
+  at `127.0.0.1:8123` using the local serving bundle confirmed the revised desktop and mobile
+  dashboard header, Settings hierarchy, Analyst header, right-aligned context actions, and the
+  loading-to-answer transition for cell `r-332_c101`. This was a visual interaction check, not
+  a full scientific or accessibility audit.
+- **Uncertainty:** No live LLM provider answer was exercised because no provider was configured;
+  the deterministic canonical cell explanation path was checked. The screenshots were temporary
+  local QA captures and were not added to the repository.
+- **Next:** Owner review of the revised product surfaces; no commit, push or publication was
+  performed.
+
+### 2026-12-07 02:01 UTC | Server-side Groq key enforcement
+
+**Status:** Completed
+**Summary:** Diagnosed the configured-key issue: the local `.env` had a Groq key but
+`GEOMINE_ANALYST_PROVIDER=deterministic`, so Compose correctly started the API in
+evidence-only mode. Removed the Groq key field and browser credential header from the
+frontend, removed the backend session-key override, and set this local `.env` provider to
+`groq` without recording the secret.
+
+- **Validation:** Targeted Python analyst tests passed (31 tests); Ruff format/check passed;
+  frontend typecheck passed; frontend tests passed (12 files / 178 tests); production build
+  passed (331 modules); `docker compose config --quiet` passed and resolved the provider as
+  `groq` with the key redacted.
+- **Runtime limitation:** Docker/container startup and live Groq inference were not exercised
+  because this environment cannot access the local Docker/app socket. The owner should recreate
+  the app container and verify `/api/analyst/status` before claiming live provider success.
+
+### 2026-12-07 02:20 UTC | Overlay source information
+
+**Status:** Completed
+**Summary:** Added an info icon and accessible popover to each Map Options overlay: Known
+IOCG records now explain that they are original workbook coordinate locations, while positive
+cell centres explain the deduplicated serving-grid cell labels and their distinction from
+record locations. Added layout styling so the icons remain aligned with their controls.
+
+- **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
+  production build passed (331 modules).
+
+### 2026-12-07 02:34 UTC | Map Options close control
+
+**Status:** Completed
+**Summary:** Added a visible close/cancel X button to the open Map Options panel. It has
+an accessible label and title, closes the panel through the existing state handler, and
+preserves Escape and outside-click dismissal.
+
+- **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
+  production build passed (331 modules).
+
+### 2026-12-07 02:33 UTC | About & Help social links
+
+**Status:** Completed
+**Summary:** Updated Settings > About & Help with GitHub and LinkedIn links. Added reusable
+GitHub and LinkedIn line icons, retained the project repository link, and added a styled
+Connect section for the LinkedIn profile and GitHub project.
+
+- **Validation:** Frontend typecheck passed; frontend tests passed (12 files / 178 tests);
+  production build passed (331 modules).
+
+### 2026-12-07 02:38 UTC | Analyst answer hierarchy and Local Ollama setup split
+
+**Status:** Completed
+**Summary:** Refined the Analyst answer surface and split the Local Ollama setup guidance
+into two explicit, collapsible paths.
+
+- **Files:** `frontend/src/analyst/LiveAnalystEvidence.tsx`,
+  `frontend/src/components/ProductSettings.tsx`, `frontend/src/styles/product.css`.
+- **Changes:** Settings > AI & providers > Local Ollama now offers two toggle sections:
+  `Install manually with command` with the `ollama serve`/pull commands, copy action and
+  installer link, and `Prompt for installation` with the guided setup prompt and Docker note.
+  The Analyst `Read full grounded answer` control is now a highlighted card placed directly
+  above the `Show … on map` action, renders the answer as a point-wise bullet list, and no
+  longer draws a divider between the trigger and the answer text.
+- **Validation:** `npm run typecheck` passed; `npm test` passed (12 files / 178 tests);
+  `npm run build` passed (331 modules); scoped whitespace checks on the changed frontend
+  files and `WORK_LOG.md` passed.
+- **Browser check:** Headless Chromium against the local serving bundle confirmed both setup
+  toggles at desktop and mobile widths, and the highlighted grounded-answer card, bullets,
+  missing divider and placement above the map action on a real API response. The local ask
+  selected Ollama, but the model did not complete that request; the verified deterministic
+  API answer was displayed and labelled as such. No live model completion is claimed.
+- **Next:** Owner review; no commit, push or publication performed.
+
+### 2026-12-09 | Enable local Git hooks during download builds
+
+**Status:** Implemented
+**Summary:** `python geomine.py pipeline --download` now runs the existing hook installer
+before starting the pipeline. Hook setup failure is reported but does not block a build,
+which supports source ZIPs without Git metadata and repositories with existing hook conflicts.
+README, architecture, and setup guidance describe the behavior. Existing README edits were
+preserved.
+
+- **Validation:** Commit hooks passed Ruff format, Ruff lint, and frontend TypeScript lint.
+  The initially absent lockfile-pinned frontend dependencies were installed with `npm ci`.
+
+### 2026-12-09 | Reviewer showcase motion and latest image tag
+
+**Status:** Implemented
+**Summary:** Solution layer/gallery tabs and Case Study layer tabs now cycle automatically,
+pausing while hovered or keyboard-focused and respecting reduced-motion preferences. Showcase
+stat counters count up once on page load except on Evidence; the initial Case Study score also
+counts up once, and recorded AUC bars reveal from zero. Deployment commands now explicitly use
+the GHCR `latest` tag. Updated the source generator and regenerated the static pages.
+
+- **Validation:** Regenerated six pages with `./.venv/bin/python showcase/tools/build.py --repo .`;
+  `git diff --check` passed. Browser and automated tests were not run.
+
+### 2026-12-09 UTC | Merge remote main into map intelligence
+
+Merged fetched `origin/main` (`e661366`) into `feat/map-intelligence` from `8e19963`.
+Preserved both branches' history in this log and both README release references. Combined
+the P1/P2 Compare, lowest-component and range controls with main's product settings,
+analyst, and overlay information controls. Adjusted the mobile header to fit all four
+navigation actions, the source badge, and the settings/info actions. Six overlapping tracked
+files were backed up with hashes at `/tmp/geomine-main-merge-backup-20261209T171531Z`.
+The main-branch product refinement ZIP is a pre-existing full Git blob despite the new
+`*.zip` LFS attribute; it was left as received from main. No scientific model change.
+
+Fresh verification: frontend typecheck, lint, 30 unit tests (one skipped; generated
+snapshot absent), and production build passed; repository-wide Ruff format and lint passed
+with `uv run --no-sync`; `git diff --check` passed. After an unsandboxed `uv sync --frozen`
+fetched the new locked dependencies, `uv run --frozen pytest` passed 63 dataset-independent
+Python tests with the known hanging `test_real_router_on_synthetic_fastapi` deselected.
+Full Python and aggregate runs stalled after 34 and 25 tests, respectively, consistent
+with the recorded API TestClient startup hang, and were stopped. No pipeline, container,
+or live-provider verification was performed in this merge.

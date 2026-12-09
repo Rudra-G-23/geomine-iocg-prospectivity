@@ -73,5 +73,6 @@ export interface DemoRequest {
 export interface DemoMessage {
   id: number;
   question: string;
+  timestamp?: string;
   reply: DemoReply;
 }
